@@ -16,7 +16,7 @@ export default function Logo({
   className = "",
   href = "/",
 }) {
-  const imageSrc = "/MERIT.jpeg";
+  const imageSrc = "/MERIT-cropped.png";
 
   const imgElement = (
     <img

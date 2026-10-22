@@ -579,8 +579,8 @@ export default function OpportunityDetails() {
             {matchData ? (
               <div>
                 {/* Matched skills */}
-                <h4 style={{ fontSize: "14px", fontWeight: "800", color: "#059669", margin: "0 0 10px", textTransform: "uppercase" }}>
-                  ✓ Matched Skills ({matchData.matched?.length || 0})
+                <h4 style={{ fontSize: "14px", fontWeight: "800", color: "#059669", margin: "0 0 10px", textTransform: "uppercase", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <CheckCircle2 size={16} /> Matched Skills ({matchData.matched?.length || 0})
                 </h4>
                 <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginBottom: "24px" }}>
                   {matchData.matched?.map((m) => (

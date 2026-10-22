@@ -1,4 +1,13 @@
 import { Link } from "react-router-dom";
+import {
+  Home,
+  Users,
+  Building2,
+  Megaphone,
+  Bell,
+  AlertTriangle,
+  LogOut,
+} from "lucide-react";
 
 function AdminDashboard() {
   return (
@@ -11,38 +20,38 @@ function AdminDashboard() {
 
         <nav className="sidebar-nav">
           <Link to="/admin" className="active">
-            <span>🏠</span>
+            <Home size={18} />
             Dashboard
           </Link>
 
           <Link to="/admin/users">
-            <span>👥</span>
+            <Users size={18} />
             Users
           </Link>
 
           <Link to="/admin/providers">
-            <span>🏢</span>
+            <Building2 size={18} />
             Providers
           </Link>
 
           <Link to="/admin/opportunities">
-            <span>📢</span>
+            <Megaphone size={18} />
             Opportunities
           </Link>
 
           <Link to="/admin/channels">
-            <span>📣</span>
+            <Bell size={18} />
             Channels
           </Link>
 
           <Link to="/admin/reports">
-            <span>⚠️</span>
+            <AlertTriangle size={18} />
             Reports
           </Link>
         </nav>
 
         <Link to="/" className="logout">
-          <span>↪</span>
+          <LogOut size={18} />
           Logout
         </Link>
       </aside>
@@ -55,7 +64,7 @@ function AdminDashboard() {
             </p>
 
             <h1>
-              Welcome back, Admin 👋
+              Welcome back, Admin
             </h1>
 
             <p>
@@ -78,7 +87,7 @@ function AdminDashboard() {
         <section className="dashboard-stats">
           <div className="stat-card">
             <div className="stat-icon">
-              👥
+              <Users size={24} />
             </div>
 
             <div>
@@ -89,7 +98,7 @@ function AdminDashboard() {
 
           <div className="stat-card">
             <div className="stat-icon">
-              🏢
+              <Building2 size={24} />
             </div>
 
             <div>
@@ -100,7 +109,7 @@ function AdminDashboard() {
 
           <div className="stat-card">
             <div className="stat-icon">
-              📢
+              <Megaphone size={24} />
             </div>
 
             <div>
@@ -111,7 +120,7 @@ function AdminDashboard() {
 
           <div className="stat-card">
             <div className="stat-icon">
-              ⚠️
+              <AlertTriangle size={24} />
             </div>
 
             <div>
@@ -137,7 +146,7 @@ function AdminDashboard() {
           <div className="admin-overview-grid">
             <div className="admin-overview-card">
               <span className="admin-overview-icon">
-                🏢
+                <Building2 size={24} />
               </span>
 
               <div>
@@ -155,7 +164,7 @@ function AdminDashboard() {
 
             <div className="admin-overview-card">
               <span className="admin-overview-icon">
-                📢
+                <Megaphone size={24} />
               </span>
 
               <div>
@@ -173,7 +182,7 @@ function AdminDashboard() {
 
             <div className="admin-overview-card">
               <span className="admin-overview-icon">
-                ⚠️
+                <AlertTriangle size={24} />
               </span>
 
               <div>
@@ -191,7 +200,7 @@ function AdminDashboard() {
 
             <div className="admin-overview-card">
               <span className="admin-overview-icon">
-                👥
+                <Users size={24} />
               </span>
 
               <div>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { CheckCircle2, ExternalLink, RefreshCw } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { apiFetch, getCurrentUser } from "../lib/api";
 
@@ -121,8 +122,8 @@ export default function UniversityDashboard() {
 
         {/* Action success alert */}
         {actionSuccess && (
-          <div style={{ padding: "16px", background: "#ecfdf5", border: "1px solid #a7f3d0", borderRadius: "12px", color: "#065f46", marginBottom: "24px", fontWeight: "600" }}>
-            ✓ {actionSuccess}
+          <div style={{ padding: "16px", background: "#ecfdf5", border: "1px solid #a7f3d0", borderRadius: "12px", color: "#065f46", marginBottom: "24px", fontWeight: "600", display: "flex", alignItems: "center", gap: "8px" }}>
+            <CheckCircle2 size={16} color="#059669" /> {actionSuccess}
           </div>
         )}
 
@@ -139,9 +140,9 @@ export default function UniversityDashboard() {
             </div>
             <button
               onClick={loadQueue}
-              style={{ background: "#f8f9fe", border: "1px solid #e8ecf8", color: "#14325C", padding: "8px 16px", borderRadius: "9999px", fontSize: "13px", fontWeight: "700", cursor: "pointer" }}
+              style={{ background: "#f8f9fe", border: "1px solid #e8ecf8", color: "#14325C", padding: "8px 16px", borderRadius: "9999px", fontSize: "13px", fontWeight: "700", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "6px" }}
             >
-              ↻ Refresh Queue
+              <RefreshCw size={13} /> Refresh Queue
             </button>
           </div>
 
@@ -155,7 +156,9 @@ export default function UniversityDashboard() {
             </div>
           ) : queue.length === 0 ? (
             <div style={{ padding: "48px 20px", textAlign: "center", background: "#f8f9fe", borderRadius: "14px", border: "1px dashed #d6ddf3" }}>
-              <span style={{ fontSize: "36px" }}>🎉</span>
+              <div style={{ display: "inline-flex", padding: "14px", borderRadius: "50%", background: "#ecfdf5", color: "#059669", marginBottom: "8px" }}>
+                <CheckCircle2 size={36} />
+              </div>
               <h3 style={{ fontSize: "18px", fontWeight: "700", color: "#0e1326", margin: "12px 0 6px" }}>
                 All caught up!
               </h3>
@@ -224,9 +227,9 @@ export default function UniversityDashboard() {
                           href={item.evidence_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          style={{ fontSize: "13px", color: "#14325C", fontWeight: "700", display: "inline-flex", alignItems: "center", gap: "4px", textDecoration: "underline" }}
+                          style={{ fontSize: "13px", color: "#14325C", fontWeight: "700", display: "inline-flex", alignItems: "center", gap: "6px", textDecoration: "underline" }}
                         >
-                          🔗 Inspect Repository / Project Proof ({item.evidence_url}) &rarr;
+                          <ExternalLink size={14} /> Inspect Repository / Project Proof ({item.evidence_url}) &rarr;
                         </a>
                       </div>
                     )}
@@ -261,9 +264,15 @@ export default function UniversityDashboard() {
                       <button
                         onClick={() => handleReviewAction(item.verification_id, "approve")}
                         disabled={reviewingId === item.verification_id}
-                        style={{ background: "#14325C", border: "none", color: "#ffffff", padding: "8px 20px", borderRadius: "9999px", fontSize: "13px", fontWeight: "700", cursor: "pointer", boxShadow: "0 4px 12px rgba(20, 50, 92, 0.25)" }}
+                        style={{ background: "#14325C", border: "none", color: "#ffffff", padding: "8px 20px", borderRadius: "9999px", fontSize: "13px", fontWeight: "700", cursor: "pointer", boxShadow: "0 4px 12px rgba(20, 50, 92, 0.25)", display: "inline-flex", alignItems: "center", gap: "6px" }}
                       >
-                        {reviewingId === item.verification_id ? "Certifying..." : "✓ Certify Skill & Sign Off"}
+                        {reviewingId === item.verification_id ? (
+                          "Certifying..."
+                        ) : (
+                          <>
+                            <CheckCircle2 size={14} /> Certify Skill & Sign Off
+                          </>
+                        )}
                       </button>
                     </div>
                   </div>

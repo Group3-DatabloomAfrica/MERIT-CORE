@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Briefcase } from "lucide-react";
 
 function AdminOpportunities() {
   const opportunities = [
@@ -128,7 +129,7 @@ function AdminOpportunities() {
               key={opportunity.id}
             >
               <div className="admin-opportunity-icon">
-                📢
+                <Briefcase size={20} color="#14325C" />
               </div>
 
               <div className="admin-opportunity-info">

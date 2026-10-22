@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { FileText } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { apiFetch } from "../lib/api";
 
@@ -105,7 +106,9 @@ export default function Applications() {
             </div>
           ) : applications.length === 0 ? (
             <div style={{ padding: "48px 20px", textAlign: "center", background: "#f8f9fe", borderRadius: "14px", border: "1px dashed #d6ddf3" }}>
-              <span style={{ fontSize: "36px" }}>📄</span>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: "8px" }}>
+                <FileText size={42} color="#7882a4" />
+              </div>
               <h3 style={{ fontSize: "18px", fontWeight: "700", color: "#0e1326", margin: "12px 0 6px" }}>
                 No applications submitted yet
               </h3>

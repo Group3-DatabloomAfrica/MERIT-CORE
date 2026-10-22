@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { MapPin } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { getCurrentUser, apiFetch } from "../lib/api";
 
@@ -199,8 +200,8 @@ export default function ProviderDashboard() {
                     {opp.title}
                   </h3>
 
-                  <p style={{ fontSize: "13px", color: "#7882a4", margin: "0 0 12px 0" }}>
-                    📍 {opp.location} &bull; {opp.organization}
+                  <p style={{ fontSize: "13px", color: "#7882a4", margin: "0 0 12px 0", display: "flex", alignItems: "center", gap: "4px" }}>
+                    <MapPin size={13} /> {opp.location} &bull; {opp.organization}
                   </p>
 
                   {Array.isArray(opp.required_skills) && opp.required_skills.length > 0 && (

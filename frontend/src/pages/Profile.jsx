@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { CheckCircle2, Clock, FolderOpen, ExternalLink } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { getCurrentUser, apiFetch } from "../lib/api";
 
@@ -94,7 +95,7 @@ export default function Profile() {
   const getStatusBadge = (status) => {
     if (status === "verified") {
       return {
-        label: "✓ Verified by University",
+        label: "Verified by University",
         bg: "#ecfdf5",
         color: "#059669",
         border: "#a7f3d0",
@@ -102,7 +103,7 @@ export default function Profile() {
     }
     if (status === "pending") {
       return {
-        label: "⏳ Pending Faculty Review",
+        label: "Pending Faculty Review",
         bg: "#fff8e6",
         color: "#b45309",
         border: "#fde68a",
@@ -208,9 +209,13 @@ export default function Profile() {
               color: "#065f46",
               marginBottom: "24px",
               fontWeight: "600",
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
             }}
           >
-            ✓ {message}
+            <CheckCircle2 size={18} color="#059669" />
+            <span>{message}</span>
           </div>
         )}
 
@@ -249,7 +254,9 @@ export default function Profile() {
                 border: "1px dashed #d6ddf3",
               }}
             >
-              <span style={{ fontSize: "36px" }}>📂</span>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: "8px" }}>
+                <FolderOpen size={42} color="#7882a4" />
+              </div>
               <h3 style={{ fontSize: "18px", fontWeight: "700", color: "#0e1326", margin: "12px 0 6px" }}>
                 No verified skills added yet
               </h3>
@@ -305,8 +312,16 @@ export default function Profile() {
                             fontWeight: "700",
                             padding: "2px 8px",
                             borderRadius: "9999px",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "4px",
                           }}
                         >
+                          {s.verification_status === "verified" ? (
+                            <CheckCircle2 size={12} color="#059669" />
+                          ) : s.verification_status === "pending" ? (
+                            <Clock size={12} color="#b45309" />
+                          ) : null}
                           {badge.label}
                         </span>
                       </div>
@@ -341,7 +356,7 @@ export default function Profile() {
                               gap: "4px",
                             }}
                           >
-                            🔗 View Code Repository ({s.evidence_url}) &rarr;
+                            <ExternalLink size={13} /> View Code Repository ({s.evidence_url}) &rarr;
                           </a>
                         </div>
                       )}

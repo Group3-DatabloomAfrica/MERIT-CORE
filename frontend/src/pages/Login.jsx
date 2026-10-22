@@ -89,12 +89,9 @@ export default function Login() {
           <div style={{ marginBottom: "14px" }}>
             <Logo height={56} href="/" />
           </div>
-          <h1 style={{ fontSize: "24px", fontWeight: "800", color: "#0e1326", margin: "2px 0 6px" }}>
+          <h1 style={{ fontSize: "24px", fontWeight: "800", color: "#0e1326", margin: "2px 0 0" }}>
             Sign In
           </h1>
-          <p style={{ fontSize: "14px", color: "#7882a4", margin: 0 }}>
-            Hi! Welcome back, you&apos;ve been missed 👋
-          </p>
         </div>
 
         {error && (

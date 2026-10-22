@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { CheckCircle2, Users } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { apiFetch, getCurrentUser } from "../lib/api";
 
@@ -118,8 +119,9 @@ export default function ProviderApplications() {
         </div>
 
         {actionMessage && (
-          <div style={{ padding: "14px 18px", background: "#ecfdf5", border: "1px solid #a7f3d0", borderRadius: "12px", color: "#065f46", marginBottom: "20px", fontWeight: "600" }}>
-            ✓ {actionMessage}
+          <div style={{ padding: "14px 18px", background: "#ecfdf5", border: "1px solid #a7f3d0", borderRadius: "12px", color: "#065f46", marginBottom: "20px", fontWeight: "600", display: "flex", alignItems: "center", gap: "8px" }}>
+            <CheckCircle2 size={18} color="#059669" />
+            <span>{actionMessage}</span>
           </div>
         )}
 
@@ -157,7 +159,9 @@ export default function ProviderApplications() {
           </div>
         ) : filteredApps.length === 0 ? (
           <div style={{ padding: "48px 24px", textAlign: "center", background: "#ffffff", borderRadius: "20px", border: "1px dashed #d6ddf3" }}>
-            <span style={{ fontSize: "36px" }}>👥</span>
+            <div style={{ display: "flex", justifyContent: "center", marginBottom: "8px" }}>
+              <Users size={42} color="#7882a4" />
+            </div>
             <h3 style={{ fontSize: "18px", fontWeight: "700", color: "#0e1326", margin: "12px 0 6px" }}>
               No candidate submissions for this role yet
             </h3>

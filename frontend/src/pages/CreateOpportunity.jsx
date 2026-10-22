@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { CheckCircle2 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { apiFetch, getCurrentUser } from "../lib/api";
 
@@ -145,8 +146,9 @@ export default function CreateOpportunity() {
         )}
 
         {success && (
-          <div style={{ padding: "14px 18px", background: "#ecfdf5", border: "1px solid #a7f3d0", borderRadius: "12px", color: "#065f46", marginBottom: "20px", fontWeight: "600" }}>
-            ✓ {success}
+          <div style={{ padding: "14px 18px", background: "#ecfdf5", border: "1px solid #a7f3d0", borderRadius: "12px", color: "#065f46", marginBottom: "20px", fontWeight: "600", display: "flex", alignItems: "center", gap: "8px" }}>
+            <CheckCircle2 size={18} color="#059669" />
+            <span>{success}</span>
           </div>
         )}
 

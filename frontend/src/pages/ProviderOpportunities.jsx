@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { Briefcase, MapPin } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { apiFetch, getCurrentUser } from "../lib/api";
 
@@ -102,7 +103,9 @@ export default function ProviderOpportunities() {
           </div>
         ) : opportunities.length === 0 ? (
           <div style={{ padding: "48px 24px", textAlign: "center", background: "#ffffff", borderRadius: "20px", border: "1px dashed #d6ddf3" }}>
-            <span style={{ fontSize: "36px" }}>💼</span>
+            <div style={{ display: "flex", justifyContent: "center", marginBottom: "8px" }}>
+              <Briefcase size={42} color="#7882a4" />
+            </div>
             <h3 style={{ fontSize: "18px", fontWeight: "700", color: "#0e1326", margin: "12px 0 6px" }}>
               No opportunities published yet
             </h3>
@@ -154,9 +157,10 @@ export default function ProviderOpportunities() {
                     {opp.title}
                   </h3>
 
-                  <div style={{ fontSize: "13px", color: "#7882a4", marginBottom: "10px" }}>
-                    {opp.organization} &bull; 📍 {opp.location} &bull; Deadline:{" "}
-                    {opp.deadline ? new Date(opp.deadline).toLocaleDateString() : "Ongoing"}
+                  <div style={{ fontSize: "13px", color: "#7882a4", marginBottom: "10px", display: "flex", alignItems: "center", gap: "4px", flexWrap: "wrap" }}>
+                    <span>{opp.organization} &bull;</span>
+                    <MapPin size={13} />
+                    <span>{opp.location} &bull; Deadline: {opp.deadline ? new Date(opp.deadline).toLocaleDateString() : "Ongoing"}</span>
                   </div>
 
                   {Array.isArray(opp.required_skills) && opp.required_skills.length > 0 && (

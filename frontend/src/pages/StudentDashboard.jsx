@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { MapPin } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { getCurrentUser, apiFetch } from "../lib/api";
 
@@ -97,7 +98,7 @@ export default function StudentDashboard() {
               PROOF-BASED CAREER HUB
             </div>
             <h1 style={{ fontSize: "32px", fontWeight: "800", margin: "0 0 8px 0" }}>
-              Welcome back, {firstName} 👋
+              Welcome back, {firstName}
             </h1>
             <p style={{ fontSize: "16px", color: "#EEF1F6", margin: 0, maxWidth: "600px", lineHeight: "1.5" }}>
               Your verified skills are matched directly against live career roles at top Ghanaian employers like Hubtel, Zeepay, and mPharma.
@@ -311,7 +312,9 @@ export default function StudentDashboard() {
                     <span style={{ fontSize: "11px", fontWeight: "700", background: "#EEF1F6", color: "#14325C", padding: "3px 8px", borderRadius: "9999px" }}>
                       {opp.opportunity_type}
                     </span>
-                    <span style={{ fontSize: "12px", color: "#7882a4" }}>📍 {opp.location}</span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "12px", color: "#7882a4" }}>
+                      <MapPin size={13} color="#7882a4" /> {opp.location}
+                    </span>
                   </div>
 
                   <h3 style={{ fontSize: "17px", fontWeight: "800", color: "#0e1326", margin: "0 0 6px 0" }}>

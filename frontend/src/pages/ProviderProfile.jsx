@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { CheckCircle2 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { getCurrentUser } from "../lib/api";
 
@@ -51,8 +52,8 @@ export default function ProviderProfile() {
                 <h2 style={{ fontSize: "22px", fontWeight: "800", color: "#0e1326", margin: 0 }}>
                   {orgName}
                 </h2>
-                <span style={{ background: "#ecfdf5", color: "#059669", fontSize: "12px", fontWeight: "700", padding: "3px 10px", borderRadius: "9999px" }}>
-                  ✓ Verified Hiring Partner
+                <span style={{ background: "#ecfdf5", color: "#059669", fontSize: "12px", fontWeight: "700", padding: "3px 10px", borderRadius: "9999px", display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                  <CheckCircle2 size={13} color="#059669" /> Verified Hiring Partner
                 </span>
               </div>
               <p style={{ fontSize: "14px", color: "#7882a4", margin: "4px 0 0" }}>
