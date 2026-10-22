@@ -1,7 +1,11 @@
 
 /* =========================================================
-   UNIREACH - GLOBAL STYLES
+   MERIT-CORE — GLOBAL COMPONENT DEFAULTS
 ========================================================= */
+
+button {
+  cursor: pointer;
+}
 
 * {
   box-sizing: border-box;
@@ -36,10 +40,11 @@ button {
 nav {
   width: 100%;
   padding: 18px 60px;
-  background: #111827;
+  background: #0f2744;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 nav h2 {
@@ -50,26 +55,29 @@ nav h2 {
 }
 
 nav a {
-  color: white;
+  color: #e2e8f0;
   text-decoration: none;
   margin-left: 25px;
   font-size: 15px;
   font-weight: 600;
+  transition: color 150ms ease;
 }
 
 nav a:hover {
-  opacity: 0.8;
+  color: #EEF1F6;
 }
 
 .signup-button {
-  background: white;
-  color: #111827 !important;
+  background: #ffffff;
+  color: #0B2240 !important;
   padding: 10px 18px;
   border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .signup-button:hover {
-  opacity: 0.9;
+  background: #EEF1F6;
+  color: #0B2240 !important;
 }
 
 /* =========================================================
@@ -306,21 +314,28 @@ nav a:hover {
 }
 
 .login-card input:focus {
-  border-color: #111827;
+  border-color: #14325C;
+  box-shadow: 0 0 0 3px rgba(20, 50, 92, 0.18);
 }
 
 .login-card button {
-  margin-top: 5px;
-  padding: 12px;
+  margin-top: 10px;
+  padding: 14px;
   border: none;
-  border-radius: 8px;
-  background: #111827;
+  border-radius: 9999px;
+  background: #14325C;
   color: white;
   font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 4px 16px rgba(20, 50, 92, 0.3);
+  transition: all 160ms ease;
+  cursor: pointer;
 }
 
-.login-card button:hover {
-  background: #374151;
+.login-card button:hover:not(:disabled) {
+  background: #0B2240;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(20, 50, 92, 0.4);
 }
 
 .forgot-password {
@@ -329,18 +344,19 @@ nav a:hover {
 }
 
 .forgot-password a {
-  color: #374151;
+  color: #14325C;
   font-size: 13px;
+  font-weight: 600;
 }
 
 .signup-text {
   text-align: center;
   margin-top: 20px;
-  color: #6b7280;
+  color: #64748b;
 }
 
 .signup-text a {
-  color: #111827;
+  color: #0B2240;
   font-weight: 700;
 }
 
@@ -358,9 +374,10 @@ nav a:hover {
   width: 250px;
   min-height: 100vh;
   padding: 25px 15px;
-  background: #111827;
+  background: #0f2744;
   display: flex;
   flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .sidebar-logo {
@@ -371,13 +388,16 @@ nav a:hover {
   margin: 0;
   color: white;
   font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
 .sidebar-logo span {
   display: block;
   margin-top: 5px;
-  color: #9ca3af;
+  color: #EEF1F6;
   font-size: 12px;
+  font-weight: 500;
 }
 
 .sidebar-nav {
@@ -389,19 +409,27 @@ nav a:hover {
 .sidebar-nav a,
 .logout {
   padding: 12px;
-  color: #d1d5db;
+  color: #cbd5e1;
   text-decoration: none;
   border-radius: 8px;
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 14px;
+  font-weight: 500;
+  transition: all 140ms ease;
 }
 
-.sidebar-nav a:hover,
+.sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
 .sidebar-nav a.active {
-  background: #1f2937;
-  color: white;
+  background: #14325C;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  font-weight: 600;
 }
 
 .logout {
@@ -409,8 +437,8 @@ nav a:hover {
 }
 
 .logout:hover {
-  background: #1f2937;
-  color: white;
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
 }
 
 .dashboard-content {
@@ -599,10 +627,19 @@ nav a:hover {
 
 .opportunity-card,
 .feed-card {
-  padding: 22px;
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid var(--mc-color-border);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(20, 50, 92, 0.04);
+  transition: all 160ms ease;
+}
+
+.opportunity-card:hover,
+.feed-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--mc-color-border-subtle);
+  box-shadow: 0 10px 28px -4px rgba(20, 50, 92, 0.09);
 }
 
 .opportunity-card-top {
@@ -613,29 +650,38 @@ nav a:hover {
 
 .opportunity-category {
   display: inline-block;
-  padding: 5px 9px;
-  background: #f3f4f6;
-  color: #374151;
-  border-radius: 6px;
+  padding: 5px 12px;
+  background: var(--mc-color-brand-light);
+  color: var(--mc-color-brand);
+  border-radius: 9999px;
   font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.3px;
 }
 
 .bookmark-button {
   border: none;
   background: none;
-  font-size: 23px;
-  color: #6b7280;
+  font-size: 22px;
+  color: var(--mc-color-text-muted);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.bookmark-button:hover {
+  color: var(--mc-color-brand);
 }
 
 .opportunity-card h3 {
-  margin: 13px 0 8px;
-  color: #111827;
+  margin: 14px 0 8px;
+  color: var(--mc-color-text);
+  font-size: 18px;
+  font-weight: 700;
 }
 
 .opportunity-card p {
   margin: 0;
-  color: #6b7280;
+  color: var(--mc-color-text-muted);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -645,14 +691,14 @@ nav a:hover {
   flex-wrap: wrap;
   gap: 15px;
   margin-top: 17px;
-  color: #6b7280;
+  color: var(--mc-color-text-muted);
   font-size: 12px;
 }
 
 .opportunity-card-bottom {
   margin-top: 18px;
   padding-top: 15px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--mc-color-border);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -660,17 +706,25 @@ nav a:hover {
 }
 
 .opportunity-card-bottom small {
-  color: #9ca3af;
+  color: var(--mc-color-text-muted);
 }
 
 .small-view-button {
-  padding: 8px 13px;
-  background: #111827;
+  padding: 8px 18px;
+  background: var(--mc-color-brand);
   color: white;
-  border-radius: 7px;
+  border-radius: 9999px;
   text-decoration: none;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(20, 50, 92, 0.25);
+  transition: all 150ms ease;
+}
+
+.small-view-button:hover {
+  background: var(--mc-color-brand-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(20, 50, 92, 0.35);
 }
 
 .deadline-section {
@@ -1114,8 +1168,8 @@ nav a:hover {
 }
 
 .application-status.applied {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #EEF1F6;
+  color: #0B2240;
 }
 
 .application-status.under-review {
@@ -1950,8 +2004,8 @@ nav a:hover {
 }
 
 .provider-application-status.new {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #EEF1F6;
+  color: #0B2240;
 }
 
 .provider-application-status.under-review {
@@ -2229,8 +2283,8 @@ nav a:hover {
 }
 
 .admin-user-role.student {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: #EEF1F6;
+  color: #0B2240;
 }
 
 .admin-user-role.provider {
@@ -2461,8 +2515,8 @@ nav a:hover {
 }
 
 .admin-report-status.under-review {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #EEF1F6;
+  color: #0B2240;
 }
 
 .admin-report-status.resolved {
@@ -2911,10 +2965,493 @@ nav a:hover {
   border-color: #111827;
 }
 /* MERIT-CORE homepage refinements */
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:8px 12px;border:1px solid #dbeafe;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:800;letter-spacing:1.1px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:8px 12px;border:1px solid #EEF1F6;border-radius:999px;background:#EEF1F6;color:#0B2240;font-size:11px;font-weight:800;letter-spacing:1.1px}
 .hero-trust-note{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:24px;margin-top:34px;color:#64748b;font-size:13px;font-weight:600}
 .hero-trust-note span{display:inline-flex;align-items:center;gap:8px}
-.category-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:18px;border-radius:12px;background:#eff6ff;color:#1d4ed8}
+.category-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:18px;border-radius:12px;background:#EEF1F6;color:#0B2240}
 .category-card{transition:transform 180ms ease,box-shadow 180ms ease,border-color 180ms ease}
-.category-card:hover{transform:translateY(-4px);border-color:#bfdbfe;box-shadow:0 12px 28px rgba(15,23,42,.07)}
+.category-card:hover{transform:translateY(-4px);border-color:#EEF1F6;box-shadow:0 12px 28px rgba(15,23,42,.07)}
 @media(max-width:760px){nav{padding:16px 22px}.hero{min-height:auto;padding:76px 22px}.hero h1{font-size:clamp(34px,8vw,46px)}.hero-trust-note{gap:12px 18px}.steps,.category-grid{grid-template-columns:1fr}.how-it-works,.categories{padding:52px 22px}.hero-buttons{flex-wrap:wrap;justify-content:center}}
+/* =========================================================
+   MERIT-CORE — COMPANY ADMIN DASHBOARD THEME
+   Scoped to ProviderDashboard so other roles keep their themes.
+========================================================= */
+
+.company-admin-dashboard {
+  --company-primary: #15803d;
+  --company-primary-hover: #166534;
+  --company-primary-soft: #dcfce7;
+  --company-primary-tint: #f0fdf4;
+  --company-primary-border: #bbf7d0;
+
+  background: #f7faf8;
+}
+
+.company-admin-dashboard .sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e2e8e4;
+}
+
+.company-admin-dashboard .sidebar-logo h2 {
+  color: var(--company-primary);
+  letter-spacing: -0.04em;
+}
+
+.company-admin-dashboard .sidebar-logo span {
+  color: #64756a;
+}
+
+.company-admin-dashboard .sidebar-nav {
+  width: auto;
+  padding: 0;
+  background: transparent;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.company-admin-dashboard .sidebar-nav a {
+  margin-left: 0;
+  color: #47574d;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.company-admin-dashboard .sidebar-nav a:hover,
+.company-admin-dashboard .sidebar-nav a.active {
+  background: var(--company-primary-soft);
+  color: var(--company-primary-hover);
+}
+
+.company-admin-dashboard .logout {
+  color: #64756a;
+}
+
+.company-admin-dashboard .logout:hover {
+  background: #f0fdf4;
+  color: var(--company-primary-hover);
+}
+
+.company-admin-dashboard .dashboard-label {
+  color: var(--company-primary);
+}
+
+.company-admin-dashboard .dashboard-header h1 {
+  letter-spacing: -0.035em;
+}
+
+.company-admin-dashboard .profile-avatar {
+  background: var(--company-primary);
+}
+
+.company-admin-dashboard .dashboard-search {
+  background: linear-gradient(
+    115deg,
+    #166534 0%,
+    #15803d 58%,
+    #16a34a 100%
+  );
+  box-shadow: 0 12px 26px rgba(21, 128, 61, 0.12);
+}
+
+.company-admin-dashboard .dashboard-search-button {
+  color: var(--company-primary-hover);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.company-admin-dashboard .dashboard-search-button:hover {
+  background: #f0fdf4;
+  transform: translateY(-1px);
+}
+
+.company-admin-dashboard .stat-card {
+  border-color: #e2e8e4;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.company-admin-dashboard .stat-icon {
+  background: var(--company-primary-tint);
+  color: var(--company-primary);
+}
+
+.company-admin-dashboard .opportunity-card {
+  border-color: #e2e8e4;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.company-admin-dashboard .opportunity-card:hover {
+  border-color: var(--company-primary-border);
+  box-shadow: 0 10px 24px rgba(21, 128, 61, 0.07);
+  transform: translateY(-2px);
+}
+
+.company-admin-dashboard .opportunity-category {
+  background: var(--company-primary-tint);
+  color: var(--company-primary-hover);
+}
+
+.company-admin-dashboard .small-view-button,
+.company-admin-dashboard .view-button,
+.company-admin-dashboard .form-actions button {
+  background: var(--company-primary);
+  color: #ffffff;
+}
+
+.company-admin-dashboard .small-view-button:hover,
+.company-admin-dashboard .view-button:hover,
+.company-admin-dashboard .form-actions button:hover {
+  background: var(--company-primary-hover);
+}
+
+.company-admin-dashboard .section-heading > a {
+  color: var(--company-primary-hover);
+}
+
+.company-admin-dashboard .deadline-item {
+  border-color: #e2e8e4;
+}
+
+.company-admin-dashboard .deadline-date {
+  background: var(--company-primary-tint);
+}
+
+.company-admin-dashboard .deadline-date strong {
+  color: var(--company-primary-hover);
+}
+
+.company-admin-dashboard a:focus-visible,
+.company-admin-dashboard button:focus-visible {
+  outline: 3px solid #86efac;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .company-admin-dashboard .sidebar {
+    padding: 18px 15px;
+  }
+
+  .company-admin-dashboard .sidebar-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .company-admin-dashboard .sidebar-nav a {
+    min-width: 0;
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .company-admin-dashboard .sidebar-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .company-admin-dashboard .dashboard-profile {
+    white-space: normal;
+  }
+
+  .company-admin-dashboard .dashboard-header h1 {
+    font-size: 27px;
+  }
+
+  .company-admin-dashboard .dashboard-search {
+    padding: 20px;
+  }
+
+  .company-admin-dashboard .dashboard-search-button {
+    white-space: normal;
+  }
+}
+
+  
+/* ========================================
+   MERIT-CORE — Global Typography
+   Font: Montserrat
+======================================== */
+
+:root {
+  font-family: "Montserrat", sans-serif;
+  font-synthesis: none;
+}
+
+html,
+body,
+#root {
+  font-family: "Montserrat", sans-serif;
+}
+
+body,
+button,
+input,
+textarea,
+select,
+option {
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+}
+
+/* Buttons and common interactive elements */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Keep form controls consistent */
+input,
+textarea,
+select {
+  font-size: inherit;
+}
+
+/* Utility classes for consistent font weights */
+.font-regular {
+  font-weight: 400;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-extrabold {
+  font-weight: 800;
+}
+
+/* =========================================================
+   MERIT-CORE — SIGNUP / AUTH VISUAL PANEL
+   Added without replacing existing application styles.
+========================================================= */
+
+.signup-auth-page .auth-visual-panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 100%;
+  padding: 56px 40px 38px;
+  overflow: hidden;
+  text-align: center;
+  color: #14532d;
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(117, 220, 157, 0.3) 0%,
+      rgba(190, 250, 211, 0.2) 34%,
+      transparent 67%
+    ),
+    linear-gradient(145deg, #f0fff5 0%, #d9fbe5 52%, #b9f2cf 100%);
+}
+
+.signup-auth-page .auth-visual-glow {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: min(74%, 510px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(22, 128, 65, 0.07);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(69, 190, 112, 0.1) 52%,
+    rgba(69, 190, 112, 0.02) 72%,
+    transparent 73%
+  );
+  filter: blur(2px);
+  transform: translate(-50%, -53%);
+  pointer-events: none;
+}
+
+.signup-auth-page .auth-visual-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+
+.signup-auth-page .auth-visual-kicker {
+  margin-bottom: 28px;
+  color: #237342;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  line-height: 1.6;
+}
+
+.signup-auth-page .auth-visual-orbit {
+  position: relative;
+  display: grid;
+  width: 250px;
+  height: 250px;
+  flex-shrink: 0;
+  place-items: center;
+  margin-bottom: 24px;
+  border: 1px solid rgba(29, 139, 75, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 0 0 20px rgba(255, 255, 255, 0.2),
+    0 0 0 40px rgba(255, 255, 255, 0.1);
+}
+
+.signup-auth-page .auth-orbit-core {
+  display: block;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #229c53, #116b38);
+  box-shadow:
+    0 18px 38px rgba(19, 111, 56, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.signup-auth-page .auth-orbit-dot {
+  position: absolute;
+  top: 25px;
+  right: 27px;
+  width: 15px;
+  height: 15px;
+  border: 3px solid #f5fff8;
+  border-radius: 50%;
+  background: #188447;
+  box-shadow: 0 0 0 4px rgba(24, 132, 71, 0.08);
+}
+
+.signup-auth-page .auth-visual-content h2 {
+  max-width: 440px;
+  margin: 0;
+  color: #14532d;
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 650;
+  line-height: 1.17;
+  letter-spacing: -0.045em;
+}
+
+.signup-auth-page .auth-visual-content > p {
+  max-width: 330px;
+  margin: 17px 0 0;
+  color: #527762;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.signup-auth-page .auth-visual-footer {
+  display: block;
+  margin-top: 28px;
+  color: #527762;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+  .signup-auth-page .auth-visual-panel {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  .signup-auth-page .auth-visual-orbit {
+    width: 210px;
+    height: 210px;
+    margin-bottom: 28px;
+  }
+
+  .signup-auth-page .auth-orbit-core {
+    width: 88px;
+    height: 88px;
+  }
+
+  .signup-auth-page .auth-orbit-dot {
+    top: 20px;
+    right: 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .signup-auth-page .auth-visual-panel {
+    min-height: 440px;
+    padding: 48px 24px 28px;
+  }
+
+  .signup-auth-page .auth-visual-kicker {
+    margin-bottom: 25px;
+    font-size: 10px;
+  }
+
+  .signup-auth-page .auth-visual-orbit {
+    width: 174px;
+    height: 174px;
+    margin-bottom: 30px;
+    box-shadow:
+      0 0 0 14px rgba(255, 255, 255, 0.2),
+      0 0 0 28px rgba(255, 255, 255, 0.1);
+  }
+
+  .signup-auth-page .auth-orbit-core {
+    width: 74px;
+    height: 74px;
+  }
+
+  .signup-auth-page .auth-orbit-dot {
+    top: 16px;
+    right: 17px;
+    width: 13px;
+    height: 13px;
+  }
+
+  .signup-auth-page .auth-visual-content h2 {
+    font-size: 31px;
+  }
+
+  .signup-auth-page .auth-visual-content > p {
+    max-width: 300px;
+    font-size: 13px;
+  }
+
+  .signup-auth-page .auth-visual-footer {
+    margin-top: 26px;
+  }
+}
+
+
+/* Signup visual panel: keep only the main headline on the right */
+.signup-auth-page .auth-visual-kicker,
+.signup-auth-page .auth-visual-content > p,
+.signup-auth-page .auth-visual-footer {
+  display: none !important;
+}
+
+/* Center the remaining headline and illustration as one composition */
+.signup-auth-page .auth-visual-content {
+  justify-content: center;
+}
+
+.signup-auth-page .auth-visual-orbit {
+  margin-bottom: 30px;
+}

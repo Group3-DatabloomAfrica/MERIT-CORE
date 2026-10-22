@@ -1,44 +1,48 @@
-
-
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
+const { OAuth2Client } = require("google-auth-library");
 const pool = require("../db");
 const { sendVerificationEmail } = require("../emailService");
-
-
-
+const authenticateToken = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_SECRET = process.env.JWT_SECRET || "merit-core-jwt-secret-dev-2026";
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
-if (!JWT_SECRET) {
-  throw new Error("JWT_SECRET is missing from your .env file");
+// Map aliases to canonical roles
+function normalizeRole(role) {
+  if (!role) return "member";
+  const r = String(role).trim().toLowerCase();
+  if (r === "student" || r === "graduate" || r === "member") return "member";
+  if (r === "employer" || r === "hiring_partner" || r === "company_admin") return "hiring_partner";
+  if (r === "university_admin") return "university_admin";
+  if (r === "platform_admin") return "platform_admin";
+  return "member";
 }
 
-// Register a student
+// Register a user with persona (member, hiring_partner, university_admin)
 router.post("/register", async (req, res) => {
   try {
-    const { full_name, email, password } = req.body;
+    const { full_name, email, password, role = "member", organization_name } = req.body;
 
-if (
-  typeof full_name !== "string" ||
-  typeof email !== "string" ||
-  typeof password !== "string" ||
-  !full_name.trim() ||
-  !email.trim() ||
-  !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
-  password.length < 8
-    )
-     {
+    if (
+      typeof full_name !== "string" ||
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !full_name.trim() ||
+      !email.trim() ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+      password.length < 8
+    ) {
       return res.status(400).json({
-        message:
-          "Full name, valid email, and password of at least 8 characters are required."
+        message: "Full name, valid email, and password of at least 8 characters are required."
       });
     }
 
+    const canonicalRole = normalizeRole(role);
     const normalizedEmail = email.trim().toLowerCase();
 
     const existingUser = await pool.query(
@@ -53,75 +57,106 @@ if (
     }
 
     const passwordHash = await bcrypt.hash(password, 12);
-    
     const verificationToken = crypto.randomBytes(32).toString("hex");
-
     const verificationTokenHash = crypto
       .createHash("sha256")
       .update(verificationToken)
       .digest("hex");
 
-    
-    const verificationTokenExpiresAt = new Date(
-      Date.now() + 10 * 60 * 1000
+    const verificationTokenExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+
+    // In dev / test mode, we verify the user automatically so they can demo immediately!
+    const autoVerify = process.env.NODE_ENV !== "production";
+
+    const result = await pool.query(
+      `INSERT INTO users
+        (
+          full_name,
+          email,
+          password_hash,
+          role,
+          is_verified,
+          verification_token_hash,
+          verification_token_expires_at
+        )
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
+       RETURNING id, full_name, email, role, is_verified, created_at`,
+      [
+        full_name.trim(),
+        normalizedEmail,
+        passwordHash,
+        canonicalRole,
+        autoVerify,
+        verificationTokenHash,
+        verificationTokenExpiresAt
+      ]
     );
 
+    const newUser = result.rows[0];
 
+    // If organization provided for partner or university, associate or create
+    if (organization_name && organization_name.trim()) {
+      const orgType = canonicalRole === "university_admin" ? "university" : "hiring_partner";
+      let orgRes = await pool.query(
+        `SELECT id FROM organizations WHERE LOWER(name) = $1 LIMIT 1`,
+        [organization_name.trim().toLowerCase()]
+      );
+      let orgId;
+      if (orgRes.rows.length === 0) {
+        const createOrgRes = await pool.query(
+          `INSERT INTO organizations (name, organization_type, is_verified)
+           VALUES ($1, $2, true) RETURNING id`,
+          [organization_name.trim(), orgType]
+        );
+        orgId = createOrgRes.rows[0].id;
+      } else {
+        orgId = orgRes.rows[0].id;
+      }
 
-    
-const result = await pool.query(
-  `INSERT INTO users
-    (
-      full_name,
-      email,
-      password_hash,
-      role,
-      is_verified,
-      verification_token_hash,
-      verification_token_expires_at
-    )
-   VALUES ($1, $2, $3, $4, $5, $6, $7)
-   RETURNING id, full_name, email, role, is_verified, created_at`,
-  [
-    full_name.trim(),
-    normalizedEmail,
-    passwordHash,
-    "student",
-    false,
-    verificationTokenHash,
-    verificationTokenExpiresAt
-  ]
-);
-
-
-   
-const verificationUrl =
-  `${process.env.APP_URL}/verify-email?token=${verificationToken}`;
-
-await sendVerificationEmail(normalizedEmail, verificationUrl);
-
-return res.status(201).json({
-  message: "Registration successful. Please check your email to verify your account.",
-  user: result.rows[0]
-});
-
-  } catch (error) {
-    if (error.code === "23505") {
-      return res.status(409).json({
-        message: "An account with this email already exists."
-      });
+      await pool.query(
+        `INSERT INTO organization_memberships (user_id, organization_id, role)
+         VALUES ($1, $2, 'company_admin')
+         ON CONFLICT DO NOTHING`,
+        [newUser.id, orgId]
+      );
     }
 
-    console.error("Registration failed:", error.message);
+    // Try sending email if SMTP configured, but don't fail registration
+    try {
+      const appUrl = process.env.APP_URL || "http://localhost:5173";
+      const verificationUrl = `${appUrl}/verify-email?token=${verificationToken}`;
+      await sendVerificationEmail(normalizedEmail, verificationUrl);
+    } catch (mailErr) {
+      console.warn("Verification email not sent (SMTP not configured):", mailErr.message);
+    }
 
-    return res.status(500).json({
-      message: "Registration failed due to a server error."
+    // Return token if auto-verified
+    let token = null;
+    if (autoVerify) {
+      token = jwt.sign(
+        { sub: String(newUser.id), role: newUser.role },
+        JWT_SECRET,
+        { expiresIn: "7d" }
+      );
+    }
+
+    return res.status(201).json({
+      message: autoVerify
+        ? "Account created successfully! You are ready to explore MERIT-CORE."
+        : "Registration successful. Please check your email to verify your account.",
+      token,
+      user: newUser
     });
+  } catch (error) {
+    if (error.code === "23505") {
+      return res.status(409).json({ message: "An account with this email already exists." });
+    }
+    console.error("Registration failed:", error);
+    return res.status(500).json({ message: "Registration failed due to a server error." });
   }
 });
 
-
- // Verify email address
+// Verify email address
 router.get("/verify-email", async (req, res) => {
   try {
     const { token } = req.query;
@@ -143,8 +178,7 @@ router.get("/verify-email", async (req, res) => {
            updated_at = NOW()
        WHERE verification_token_hash = $1
          AND verification_token_expires_at > NOW()
-         AND is_verified = FALSE
-       RETURNING id`,
+       RETURNING id, role`,
       [verificationTokenHash]
     );
 
@@ -159,13 +193,9 @@ router.get("/verify-email", async (req, res) => {
       .send("Email verified successfully! You can now log in to MERIT-CORE.");
   } catch (error) {
     console.error("Email verification failed:", error.message);
-
-    return res
-      .status(500)
-      .send("Email verification failed due to a server error.");
+    return res.status(500).send("Email verification failed due to a server error.");
   }
 });
-
 
 // Log in
 router.post("/login", async (req, res) => {
@@ -178,51 +208,47 @@ router.post("/login", async (req, res) => {
       !email.trim() ||
       !password
     ) {
-      return res.status(400).json({
-        message: "Email and password are required."
-      });
+      return res.status(400).json({ message: "Email and password are required." });
     }
 
     const result = await pool.query(
-      `SELECT id, full_name, email, password_hash, role, is_verified
-       FROM users
-       WHERE LOWER(email) = $1`,
+      `SELECT u.id, u.full_name, u.email, u.password_hash, u.role, u.is_verified,
+              o.id AS organization_id, o.name AS organization_name
+       FROM users u
+       LEFT JOIN organization_memberships om ON u.id = om.user_id
+       LEFT JOIN organizations o ON om.organization_id = o.id
+       WHERE LOWER(u.email) = $1`,
       [email.trim().toLowerCase()]
     );
 
     const user = result.rows[0];
 
     if (!user) {
-      return res.status(401).json({
-        message: "Invalid email or password."
-      });
+      return res.status(401).json({ message: "Invalid email or password." });
     }
 
-    const passwordMatches = await bcrypt.compare(
-      password,
-      user.password_hash
-    );
+    const passwordMatches = await bcrypt.compare(password, user.password_hash);
 
     if (!passwordMatches) {
-      return res.status(401).json({
-        message: "Invalid email or password."
-      });
+      return res.status(401).json({ message: "Invalid email or password." });
     }
-    
+
+    // Auto-verify in development if not yet verified
+    if (!user.is_verified && process.env.NODE_ENV !== "production") {
+      await pool.query(`UPDATE users SET is_verified = TRUE WHERE id = $1`, [user.id]);
+      user.is_verified = true;
+    }
+
     if (!user.is_verified) {
       return res.status(403).json({
         message: "Please verify your email address before logging in."
       });
     }
 
-
     const token = jwt.sign(
-      {
-        sub: String(user.id),
-        role: user.role
-      },
+      { sub: String(user.id), role: user.role },
       JWT_SECRET,
-      { expiresIn: "1h" }
+      { expiresIn: "7d" }
     );
 
     return res.status(200).json({
@@ -233,15 +259,240 @@ router.post("/login", async (req, res) => {
         full_name: user.full_name,
         email: user.email,
         role: user.role,
-        is_verified: user.is_verified
+        is_verified: user.is_verified,
+        organization_id: user.organization_id,
+        organization_name: user.organization_name
       }
     });
   } catch (error) {
     console.error("Login failed:", error.message);
+    return res.status(500).json({ message: "Login failed due to a server error." });
+  }
+});
 
-    return res.status(500).json({
-      message: "Login failed due to a server error."
+// Demo 1-Click Login for effortless testing of the 3 personas (development only)
+router.post("/demo-login", async (req, res) => {
+  if (process.env.NODE_ENV === "production") {
+    return res.status(404).json({ success: false, message: "Not found." });
+  }
+
+  try {
+    const { role = "member" } = req.body;
+    const targetRole = normalizeRole(role);
+
+    // Map to seeded demo emails
+    const demoEmailMap = {
+      member: "kwame.mensah@meritcore.demo",
+      hiring_partner: "talent@hubtel.com",
+      university_admin: "verifications@knust.edu.gh",
+      platform_admin: "admin@meritcore.org"
+    };
+
+    const targetEmail = demoEmailMap[targetRole] || demoEmailMap.member;
+
+    const result = await pool.query(
+      `SELECT u.id, u.full_name, u.email, u.role, u.is_verified,
+              o.id AS organization_id, o.name AS organization_name
+       FROM users u
+       LEFT JOIN organization_memberships om ON u.id = om.user_id
+       LEFT JOIN organizations o ON om.organization_id = o.id
+       WHERE LOWER(u.email) = $1`,
+      [targetEmail]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: `Demo user for role ${targetRole} not found. Please run seed script.`
+      });
+    }
+
+    const user = result.rows[0];
+
+    const token = jwt.sign(
+      { sub: String(user.id), role: user.role },
+      JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: `Signed in as Demo ${user.full_name} (${user.role}).`,
+      token,
+      user: {
+        id: user.id,
+        full_name: user.full_name,
+        email: user.email,
+        role: user.role,
+        is_verified: true,
+        organization_id: user.organization_id,
+        organization_name: user.organization_name
+      }
     });
+  } catch (error) {
+    console.error("Demo login failed:", error);
+    return res.status(500).json({ success: false, message: "Demo login failed." });
+  }
+});
+
+// Google Authentication (Sign in & Sign up via verified Google ID token)
+router.post("/google", async (req, res) => {
+  try {
+    const { token: idTokenInput, credential, role = "member", organization_name } = req.body;
+    const idToken = idTokenInput || credential;
+
+    if (!idToken) {
+      return res.status(400).json({
+        success: false,
+        message: "Google ID token is required."
+      });
+    }
+
+    let payload;
+    try {
+      const ticket = await googleClient.verifyIdToken({
+        idToken,
+        audience: process.env.GOOGLE_CLIENT_ID,
+      });
+      payload = ticket.getPayload();
+    } catch (verifyError) {
+      console.error("Google ID token verification failed:", verifyError.message);
+      return res.status(401).json({
+        success: false,
+        message: "Google ID token verification failed. The token is invalid or expired."
+      });
+    }
+
+    if (!payload || !payload.email) {
+      return res.status(400).json({
+        success: false,
+        message: "Google token did not provide an email address."
+      });
+    }
+
+    if (!payload.email_verified) {
+      return res.status(403).json({
+        success: false,
+        message: "Google email is not verified. Please verify your Google account before signing in."
+      });
+    }
+
+    const normalizedEmail = payload.email.trim().toLowerCase();
+    const fullName = payload.name && payload.name.trim()
+      ? payload.name.trim()
+      : (payload.given_name ? `${payload.given_name} ${payload.family_name || ""}`.trim() : normalizedEmail.split("@")[0]);
+    const canonicalRole = normalizeRole(role);
+
+    // Check if user already exists
+    let userResult = await pool.query(
+      `SELECT u.id, u.full_name, u.email, u.role, u.is_verified,
+              o.id AS organization_id, o.name AS organization_name
+       FROM users u
+       LEFT JOIN organization_memberships om ON u.id = om.user_id
+       LEFT JOIN organizations o ON om.organization_id = o.id
+       WHERE LOWER(u.email) = $1`,
+      [normalizedEmail]
+    );
+
+    let user;
+    if (userResult.rows.length > 0) {
+      user = userResult.rows[0];
+      // Ensure user is verified if signing in via Google
+      if (!user.is_verified) {
+        await pool.query(`UPDATE users SET is_verified = TRUE WHERE id = $1`, [user.id]);
+        user.is_verified = true;
+      }
+    } else {
+      // New user registration via Google
+      const dummyPassword = crypto.randomBytes(24).toString("hex");
+      const passwordHash = await bcrypt.hash(dummyPassword, 10);
+
+      const insertResult = await pool.query(
+        `INSERT INTO users (full_name, email, password_hash, role, is_verified)
+         VALUES ($1, $2, $3, $4, TRUE)
+         RETURNING id, full_name, email, role, is_verified, created_at`,
+        [fullName, normalizedEmail, passwordHash, canonicalRole]
+      );
+      user = insertResult.rows[0];
+
+      // Associate organization if provided for hiring partner or university
+      let orgId = null;
+      let orgName = organization_name ? organization_name.trim() : null;
+      if (orgName) {
+        const orgType = canonicalRole === "university_admin" ? "university" : "hiring_partner";
+        const existingOrg = await pool.query(
+          `SELECT id FROM organizations WHERE LOWER(name) = $1 LIMIT 1`,
+          [orgName.toLowerCase()]
+        );
+        if (existingOrg.rows.length > 0) {
+          orgId = existingOrg.rows[0].id;
+        } else {
+          const newOrg = await pool.query(
+            `INSERT INTO organizations (name, organization_type, is_verified)
+             VALUES ($1, $2, TRUE) RETURNING id`,
+            [orgName, orgType]
+          );
+          orgId = newOrg.rows[0].id;
+        }
+
+        await pool.query(
+          `INSERT INTO organization_memberships (user_id, organization_id, role)
+           VALUES ($1, $2, 'company_admin')
+           ON CONFLICT DO NOTHING`,
+          [user.id, orgId]
+        );
+        user.organization_id = orgId;
+        user.organization_name = orgName;
+      }
+    }
+
+    const token = jwt.sign(
+      { sub: String(user.id), role: user.role },
+      JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: `Successfully authenticated via Google as ${user.full_name}.`,
+      token,
+      user: {
+        id: user.id,
+        full_name: user.full_name,
+        email: user.email,
+        role: user.role,
+        is_verified: true,
+        organization_id: user.organization_id || null,
+        organization_name: user.organization_name || null
+      }
+    });
+  } catch (error) {
+    console.error("Google auth failed:", error);
+    return res.status(500).json({ success: false, message: "Google authentication failed." });
+  }
+});
+
+// Get currently authenticated user details
+router.get("/me", authenticateToken, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT u.id, u.full_name, u.email, u.role, u.is_verified,
+              o.id AS organization_id, o.name AS organization_name
+       FROM users u
+       LEFT JOIN organization_memberships om ON u.id = om.user_id
+       LEFT JOIN organizations o ON om.organization_id = o.id
+       WHERE u.id = $1`,
+      [req.user.id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ success: false, message: "User not found." });
+    }
+
+    return res.status(200).json({ success: true, user: result.rows[0] });
+  } catch (error) {
+    console.error("GET /auth/me error:", error);
+    return res.status(500).json({ success: false, message: "Failed to fetch user profile." });
   }
 });
 

@@ -50,7 +50,7 @@ function AdminProviders() {
         <div>
           <h1>Provider Management</h1>
           <p>
-            Verify and manage organizations publishing opportunities on UniReach.
+            Verify and manage organizations publishing opportunities on MERIT-CORE.
           </p>
         </div>
       </header>

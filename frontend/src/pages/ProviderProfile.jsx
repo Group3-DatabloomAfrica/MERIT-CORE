@@ -1,140 +1,129 @@
 import { Link } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import { getCurrentUser } from "../lib/api";
 
-function ProviderProfile() {
+export default function ProviderProfile() {
+  const user = getCurrentUser();
+  const orgName = user?.organization_name || user?.full_name || "Hubtel Ghana";
+  const email = user?.email || "talent@hubtel.com";
+
   return (
-    <div className="provider-profile-page">
-      <header className="provider-page-header">
-        <Link to="/provider" className="back-home">
-          ← Provider Dashboard
-        </Link>
+    <div style={{ minHeight: "100vh", background: "#f8f9fe" }}>
+      <Navbar />
 
-        <div>
-          <h1>Organization Profile</h1>
-          <p>
-            Manage your organization information displayed on UniReach.
+      <main style={{ maxWidth: "1000px", margin: "0 auto", padding: "36px 24px" }}>
+        <div style={{ marginBottom: "28px" }}>
+          <Link
+            to="/provider"
+            style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#14325C", textDecoration: "none", fontSize: "14px", fontWeight: "700", marginBottom: "12px" }}
+          >
+            &larr; Partner Dashboard
+          </Link>
+          <h1 style={{ fontSize: "28px", fontWeight: "800", color: "#0e1326", margin: "0 0 6px" }}>
+            Hiring Partner Profile
+          </h1>
+          <p style={{ fontSize: "15px", color: "#7882a4", margin: 0 }}>
+            Manage your organization information and verification status on MERIT-CORE.
           </p>
         </div>
-      </header>
 
-      <section className="provider-profile-card">
-        <div className="provider-profile-top">
-          <div className="organization-avatar">
-            TC
+        <section style={{ background: "#ffffff", borderRadius: "20px", border: "1px solid #e8ecf8", padding: "32px", boxShadow: "0 8px 24px rgba(20, 50, 92, 0.04)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "20px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid #f1f4fa" }}>
+            <div
+              style={{
+                width: "64px",
+                height: "64px",
+                borderRadius: "16px",
+                background: "#14325C",
+                color: "#ffffff",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "22px",
+                fontWeight: "800",
+              }}
+            >
+              {orgName.slice(0, 2).toUpperCase()}
+            </div>
+
+            <div>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                <h2 style={{ fontSize: "22px", fontWeight: "800", color: "#0e1326", margin: 0 }}>
+                  {orgName}
+                </h2>
+                <span style={{ background: "#ecfdf5", color: "#059669", fontSize: "12px", fontWeight: "700", padding: "3px 10px", borderRadius: "9999px" }}>
+                  ✓ Verified Hiring Partner
+                </span>
+              </div>
+              <p style={{ fontSize: "14px", color: "#7882a4", margin: "4px 0 0" }}>
+                Ghana Tech & Financial Services Ecosystem
+              </p>
+            </div>
           </div>
 
-          <div>
-            <h2>Tech Company Ghana</h2>
-            <p>Technology & Software</p>
-            <span className="verified-badge">
-              ✓ Verified Provider
-            </span>
-          </div>
-        </div>
-
-        <div className="provider-profile-section">
-          <h3>Organization Information</h3>
-
-          <div className="provider-profile-grid">
-            <div className="provider-profile-field">
-              <label>Organization Name</label>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", marginBottom: "28px" }}>
+            <div>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: "700", textTransform: "uppercase", color: "#7882a4", marginBottom: "6px" }}>
+                Organization Name
+              </label>
               <input
                 type="text"
-                value="Tech Company Ghana"
+                value={orgName}
                 readOnly
+                style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid #e8ecf8", background: "#f8f9fe", color: "#0e1326", fontWeight: "600" }}
               />
             </div>
 
-            <div className="provider-profile-field">
-              <label>Industry</label>
-              <input
-                type="text"
-                value="Technology & Software"
-                readOnly
-              />
-            </div>
-
-            <div className="provider-profile-field">
-              <label>Email Address</label>
+            <div>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: "700", textTransform: "uppercase", color: "#7882a4", marginBottom: "6px" }}>
+                Partner Contact Email
+              </label>
               <input
                 type="email"
-                value="info@techcompanyghana.com"
+                value={email}
                 readOnly
+                style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid #e8ecf8", background: "#f8f9fe", color: "#0e1326", fontWeight: "600" }}
               />
             </div>
 
-            <div className="provider-profile-field">
-              <label>Phone Number</label>
-              <input
-                type="tel"
-                value="+233 24 000 0000"
-                readOnly
-              />
-            </div>
-
-            <div className="provider-profile-field">
-              <label>Location</label>
+            <div>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: "700", textTransform: "uppercase", color: "#7882a4", marginBottom: "6px" }}>
+                Headquarters
+              </label>
               <input
                 type="text"
                 value="Accra, Ghana"
                 readOnly
+                style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid #e8ecf8", background: "#f8f9fe", color: "#0e1326", fontWeight: "600" }}
               />
             </div>
 
-            <div className="provider-profile-field">
-              <label>Website</label>
+            <div>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: "700", textTransform: "uppercase", color: "#7882a4", marginBottom: "6px" }}>
+                Partner Type
+              </label>
               <input
-                type="url"
-                value="https://example.com"
+                type="text"
+                value="Technology / Fintech Enterprise"
                 readOnly
+                style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid #e8ecf8", background: "#f8f9fe", color: "#0e1326", fontWeight: "600" }}
               />
             </div>
           </div>
-        </div>
 
-        <div className="provider-profile-section">
-          <h3>About Organization</h3>
-
-          <textarea
-            rows="5"
-            value="Tech Company Ghana provides technology solutions and creates opportunities for students, graduates and early-career professionals."
-            readOnly
-          />
-        </div>
-
-        <div className="provider-profile-section">
-          <h3>Provider Statistics</h3>
-
-          <div className="provider-profile-stats">
-            <div>
-              <strong>12</strong>
-              <span>Opportunities Posted</span>
-            </div>
-
-            <div>
-              <strong>1,248</strong>
-              <span>Total Views</span>
-            </div>
-
-            <div>
-              <strong>86</strong>
-              <span>Applications</span>
-            </div>
-
-            <div>
-              <strong>735</strong>
-              <span>Subscribers</span>
-            </div>
+          <div>
+            <label style={{ display: "block", fontSize: "12px", fontWeight: "700", textTransform: "uppercase", color: "#7882a4", marginBottom: "6px" }}>
+              About Organization
+            </label>
+            <textarea
+              rows={4}
+              readOnly
+              value={`${orgName} hires early-career and experienced technology talent based on verifiable skill proof, practical repositories, and university verification.`}
+              style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid #e8ecf8", background: "#f8f9fe", color: "#2a324b", lineHeight: "1.6", boxSizing: "border-box" }}
+            />
           </div>
-        </div>
-
-        <div className="provider-profile-actions">
-          <button type="button">
-            Edit Profile
-          </button>
-        </div>
-      </section>
+        </section>
+      </main>
     </div>
   );
 }
-
-export default ProviderProfile;

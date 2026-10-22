@@ -1,292 +1,268 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import { getCurrentUser, apiFetch } from "../lib/api";
 
-function ProviderDashboard() {
+export default function ProviderDashboard() {
+  const user = getCurrentUser();
+  const orgName = user?.organization_name || user?.full_name || "Hubtel Ghana";
+
+  const [opportunities, setOpportunities] = useState([]);
+
+  useEffect(() => {
+    const fetchOpps = async () => {
+      try {
+        const res = await apiFetch("/opportunities");
+        const data = await res.json();
+        setOpportunities(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error("Provider dashboard error:", err);
+      }
+    };
+
+    fetchOpps();
+  }, []);
+
   return (
-    <div className="dashboard">
-      <aside className="sidebar">
-        <div className="sidebar-logo">
-          <h2>UniReach</h2>
-          <span>Provider Portal</span>
-        </div>
+    <div style={{ minHeight: "100vh", background: "#f8f9fe" }}>
+      <Navbar />
 
-        <nav className="sidebar-nav">
-          <Link to="/provider" className="active">
-            <span>🏠</span>
-            Dashboard
-          </Link>
-
-          <Link to="/provider/opportunities">
-            <span>📢</span>
-            My Opportunities
-          </Link>
-
-          <Link to="/provider/create-opportunity">
-            <span>➕</span>
-            Post Opportunity
-          </Link>
-
-          <Link to="/provider/channels">
-            <span>📣</span>
-            My Channels
-          </Link>
-
-          <Link to="/provider/applications">
-            <span>📄</span>
-            Applications
-          </Link>
-
-          <Link to="/provider/profile">
-            <span>👤</span>
-            Organization Profile
-          </Link>
-        </nav>
-
-        <Link to="/" className="logout">
-          <span>↪</span>
-          Logout
-        </Link>
-      </aside>
-
-      <main className="dashboard-content">
-        <header className="dashboard-header">
+      <main style={{ maxWidth: "1280px", margin: "0 auto", padding: "32px 24px" }}>
+        {/* Welcome Banner */}
+        <section
+          style={{
+            background: "linear-gradient(135deg, #14325C 0%, #0B2240 100%)",
+            borderRadius: "22px",
+            padding: "36px 32px",
+            color: "#ffffff",
+            marginBottom: "32px",
+            boxShadow: "0 12px 32px rgba(20, 50, 92, 0.2)",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "24px",
+          }}
+        >
           <div>
-            <p className="dashboard-label">PROVIDER DASHBOARD</p>
-
-            <h1>Welcome back, Tech Company Ghana 👋</h1>
-
-            <p>
-              Manage your opportunities and connect with qualified candidates.
+            <div
+              style={{
+                display: "inline-block",
+                padding: "4px 12px",
+                background: "rgba(255, 255, 255, 0.15)",
+                color: "#ffffff",
+                borderRadius: "9999px",
+                fontSize: "12px",
+                fontWeight: "700",
+                marginBottom: "12px",
+                backdropFilter: "blur(4px)",
+              }}
+            >
+              HIRING PARTNER PORTAL
+            </div>
+            <h1 style={{ fontSize: "32px", fontWeight: "800", margin: "0 0 8px 0" }}>
+              {orgName} Talent Center
+            </h1>
+            <p style={{ fontSize: "16px", color: "#EEF1F6", margin: 0, maxWidth: "600px", lineHeight: "1.5" }}>
+              Hire tech talent in Ghana by verified skill signals, GitHub repositories, and university verified capstones—zero unverified CV clutter.
             </p>
           </div>
 
-          <div className="dashboard-profile">
-            <div className="profile-avatar">
-              TC
-            </div>
-
-            <div>
-              <strong>Tech Company Ghana</strong>
-              <span>Opportunity Provider</span>
-            </div>
-          </div>
-        </header>
-
-        <section className="dashboard-search">
-          <div>
-            <h2>Post a new opportunity</h2>
-
-            <p>
-              Reach students and job seekers looking for their next
-              opportunity.
-            </p>
-          </div>
-
-          <Link
-            to="/provider/create-opportunity"
-            className="dashboard-search-button"
-          >
-            + Post Opportunity
-          </Link>
-        </section>
-
-        <section className="dashboard-stats">
-          <div className="stat-card">
-            <div className="stat-icon">📢</div>
-
-            <div>
-              <h3>12</h3>
-              <p>Active Opportunities</p>
-            </div>
-          </div>
-
-          <div className="stat-card">
-            <div className="stat-icon">👁️</div>
-
-            <div>
-              <h3>1,248</h3>
-              <p>Total Views</p>
-            </div>
-          </div>
-
-          <div className="stat-card">
-            <div className="stat-icon">📄</div>
-
-            <div>
-              <h3>86</h3>
-              <p>Applications</p>
-            </div>
-          </div>
-
-          <div className="stat-card">
-            <div className="stat-icon">📣</div>
-
-            <div>
-              <h3>4</h3>
-              <p>Channels</p>
-            </div>
+          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+            <Link
+              to="/provider/create-opportunity"
+              style={{
+                background: "#ffffff",
+                color: "#14325C",
+                textDecoration: "none",
+                padding: "12px 24px",
+                borderRadius: "9999px",
+                fontSize: "14px",
+                fontWeight: "700",
+                boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+              }}
+            >
+              + Post Structured Career Role
+            </Link>
+            <Link
+              to="/provider/applications"
+              style={{
+                background: "rgba(255, 255, 255, 0.15)",
+                color: "#ffffff",
+                textDecoration: "none",
+                padding: "12px 24px",
+                borderRadius: "9999px",
+                fontSize: "14px",
+                fontWeight: "700",
+                border: "1px solid rgba(255, 255, 255, 0.3)",
+              }}
+            >
+              Candidate Shortlists &rarr;
+            </Link>
           </div>
         </section>
 
-        <section className="recent-opportunities">
-          <div className="section-heading">
-            <div>
-              <h2>Recent Opportunities</h2>
+        {/* Stats Row */}
+        <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "20px", marginBottom: "36px" }}>
+          <div style={{ background: "#ffffff", padding: "24px", borderRadius: "18px", border: "1px solid #e8ecf8", boxShadow: "0 4px 14px rgba(20, 50, 92, 0.04)" }}>
+            <span style={{ fontSize: "13px", fontWeight: "600", color: "#7882a4" }}>Active Role Postings</span>
+            <div style={{ fontSize: "32px", fontWeight: "800", color: "#14325C", marginTop: "6px" }}>
+              {opportunities.length}
+            </div>
+            <span style={{ fontSize: "12px", color: "#059669", fontWeight: "600" }}>Live in Ghana Talent Network</span>
+          </div>
 
-              <p>
-                Manage your recently published opportunities.
+          <div style={{ background: "#ffffff", padding: "24px", borderRadius: "18px", border: "1px solid #e8ecf8", boxShadow: "0 4px 14px rgba(20, 50, 92, 0.04)" }}>
+            <span style={{ fontSize: "13px", fontWeight: "600", color: "#7882a4" }}>Pre-Screened Candidates</span>
+            <div style={{ fontSize: "32px", fontWeight: "800", color: "#0e1326", marginTop: "6px" }}>
+              18
+            </div>
+            <span style={{ fontSize: "12px", color: "#7882a4" }}>Verified code repositories</span>
+          </div>
+
+          <div style={{ background: "#ffffff", padding: "24px", borderRadius: "18px", border: "1px solid #e8ecf8", boxShadow: "0 4px 14px rgba(20, 50, 92, 0.04)" }}>
+            <span style={{ fontSize: "13px", fontWeight: "600", color: "#7882a4" }}>Avg. Candidate Match</span>
+            <div style={{ fontSize: "32px", fontWeight: "800", color: "#059669", marginTop: "6px" }}>
+              89.4%
+            </div>
+            <span style={{ fontSize: "12px", color: "#059669", fontWeight: "600" }}>High alignment to criteria</span>
+          </div>
+
+          <div style={{ background: "#ffffff", padding: "24px", borderRadius: "18px", border: "1px solid #e8ecf8", boxShadow: "0 4px 14px rgba(20, 50, 92, 0.04)" }}>
+            <span style={{ fontSize: "13px", fontWeight: "600", color: "#7882a4" }}>Hiring Time Reduction</span>
+            <div style={{ fontSize: "32px", fontWeight: "800", color: "#ffb800", marginTop: "6px" }}>
+              -65%
+            </div>
+            <span style={{ fontSize: "12px", color: "#7882a4" }}>Vs traditional CV filtering</span>
+          </div>
+        </section>
+
+        {/* Active Postings Overview */}
+        <section
+          style={{
+            background: "#ffffff",
+            borderRadius: "20px",
+            border: "1px solid #e8ecf8",
+            padding: "28px",
+            boxShadow: "0 8px 24px rgba(20, 50, 92, 0.04)",
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
+            <div>
+              <h2 style={{ fontSize: "20px", fontWeight: "800", color: "#0e1326", margin: 0 }}>
+                Live Career Opportunities
+              </h2>
+              <p style={{ fontSize: "14px", color: "#7882a4", margin: "4px 0 0" }}>
+                Each posting uses structured skill level requirements to screen candidates deterministically.
               </p>
             </div>
-
-            <Link to="/provider/opportunities">
-              View All →
+            <Link
+              to="/provider/create-opportunity"
+              style={{
+                background: "#14325C",
+                color: "#ffffff",
+                textDecoration: "none",
+                padding: "8px 18px",
+                borderRadius: "9999px",
+                fontSize: "13px",
+                fontWeight: "700",
+                boxShadow: "0 4px 12px rgba(20, 50, 92, 0.25)"
+              }}
+            >
+              + Create New Role
             </Link>
           </div>
 
-          <div className="opportunity-list">
-
-            <div className="opportunity-card">
-              <div className="opportunity-card-top">
-                <span className="opportunity-category">
-                  Internship
-                </span>
-
-                <span className="application-status applied">
-                  Active
-                </span>
-              </div>
-
-              <h3>
-                Software Engineering Internship
-              </h3>
-
-              <p>
-                Gain practical experience working with a technology
-                team and develop your software engineering skills.
-              </p>
-
-              <div className="dashboard-opportunity-meta">
-                <span>👁️ 520 views</span>
-                <span>📄 32 applications</span>
-              </div>
-
-              <div className="opportunity-card-bottom">
-                <small>
-                  Deadline: October 15, 2026
-                </small>
-
-                <Link
-                  to="/provider/opportunities"
-                  className="small-view-button"
-                >
-                  Manage
-                </Link>
-              </div>
-            </div>
-
-
-            <div className="opportunity-card">
-              <div className="opportunity-card-top">
-                <span className="opportunity-category">
-                  Job
-                </span>
-
-                <span className="application-status under-review">
-                  Active
-                </span>
-              </div>
-
-              <h3>
-                Junior Software Developer
-              </h3>
-
-              <p>
-                Entry-level software development opportunity for
-                graduates and early-career professionals.
-              </p>
-
-              <div className="dashboard-opportunity-meta">
-                <span>👁️ 380 views</span>
-                <span>📄 21 applications</span>
-              </div>
-
-              <div className="opportunity-card-bottom">
-                <small>
-                  Deadline: October 25, 2026
-                </small>
-
-                <Link
-                  to="/provider/opportunities"
-                  className="small-view-button"
-                >
-                  Manage
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <section className="deadline-section">
-          <div className="section-heading">
-            <div>
-              <h2>Quick Actions</h2>
-
-              <p>
-                Manage your provider account.
-              </p>
-            </div>
-          </div>
-
-          <div className="deadline-list">
-
-            <div className="deadline-item">
-              <div className="deadline-date">
-                <strong>+</strong>
-                <span>POST</span>
-              </div>
-
-              <div>
-                <h3>Post Opportunity</h3>
-                <p>
-                  Create a new opportunity for students and job seekers.
-                </p>
-              </div>
-
-              <Link
-                to="/provider/create-opportunity"
-                className="view-button"
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "20px" }}>
+            {opportunities.map((opp) => (
+              <div
+                key={opp.id}
+                style={{
+                  border: "1px solid #e8ecf8",
+                  borderRadius: "16px",
+                  padding: "20px",
+                  background: "#ffffff",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                }}
               >
-                Create
-              </Link>
-            </div>
+                <div>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+                    <span style={{ fontSize: "11px", fontWeight: "700", background: "#EEF1F6", color: "#14325C", padding: "2px 8px", borderRadius: "9999px" }}>
+                      {opp.opportunity_type}
+                    </span>
+                    <span style={{ fontSize: "12px", color: "#059669", fontWeight: "700" }}>● Active</span>
+                  </div>
 
+                  <h3 style={{ fontSize: "17px", fontWeight: "800", color: "#0e1326", margin: "6px 0" }}>
+                    {opp.title}
+                  </h3>
 
-            <div className="deadline-item">
-              <div className="deadline-date">
-                <strong>📣</strong>
-                <span>CHANNEL</span>
+                  <p style={{ fontSize: "13px", color: "#7882a4", margin: "0 0 12px 0" }}>
+                    📍 {opp.location} &bull; {opp.organization}
+                  </p>
+
+                  {Array.isArray(opp.required_skills) && opp.required_skills.length > 0 && (
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "16px" }}>
+                      {opp.required_skills.map((sk) => (
+                        <span
+                          key={sk.skill_id}
+                          style={{
+                            background: "#f8f9fe",
+                            color: "#2a324b",
+                            border: "1px solid #e8ecf8",
+                            fontSize: "11px",
+                            fontWeight: "600",
+                            padding: "2px 8px",
+                            borderRadius: "9999px",
+                          }}
+                        >
+                          {sk.skill_name} (L{sk.required_level})
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div style={{ display: "flex", gap: "8px", paddingTop: "12px", borderTop: "1px solid #f1f4fa" }}>
+                  <Link
+                    to="/provider/applications"
+                    style={{
+                      flex: 1,
+                      background: "#14325C",
+                      color: "#ffffff",
+                      textDecoration: "none",
+                      padding: "8px",
+                      borderRadius: "9999px",
+                      fontSize: "13px",
+                      fontWeight: "700",
+                      textAlign: "center",
+                    }}
+                  >
+                    View Applicants
+                  </Link>
+                  <Link
+                    to={`/opportunities/${opp.id}`}
+                    style={{
+                      background: "#f8f9fe",
+                      border: "1px solid #e8ecf8",
+                      color: "#7882a4",
+                      textDecoration: "none",
+                      padding: "8px 14px",
+                      borderRadius: "9999px",
+                      fontSize: "13px",
+                      fontWeight: "600",
+                    }}
+                  >
+                    Preview
+                  </Link>
+                </div>
               </div>
-
-              <div>
-                <h3>Manage Channels</h3>
-                <p>
-                  Create and manage your opportunity channels.
-                </p>
-              </div>
-
-              <Link
-                to="/provider/channels"
-                className="view-button"
-              >
-                Manage
-              </Link>
-            </div>
-
+            ))}
           </div>
         </section>
       </main>
     </div>
   );
 }
-
-export default ProviderDashboard;

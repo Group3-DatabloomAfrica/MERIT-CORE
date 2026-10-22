@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { apiFetch } from "../lib/api";
+import Navbar from "../components/Navbar";
 
 function Reminders() {
-  // Temporary test user until real authentication is added
-  const userId = 1;
-
   const [reminders, setReminders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -16,9 +15,7 @@ function Reminders() {
         setLoading(true);
         setError("");
 
-        const response = await fetch(
-          `http://localhost:5000/api/reminders/${userId}`
-        );
+        const response = await apiFetch("/reminders");
 
         if (!response.ok) {
           throw new Error("Failed to load reminders.");
@@ -50,12 +47,7 @@ function Reminders() {
     try {
       setDeletingId(reminderId);
 
-      const response = await fetch(
-        `http://localhost:5000/api/reminders/${reminderId}`,
-        {
-          method: "DELETE",
-        }
-      );
+      const response = await apiFetch(`/reminders/${reminderId}`, { method: "DELETE" });
 
       const data = await response.json();
 
@@ -176,6 +168,7 @@ function Reminders() {
 
   return (
     <div className="reminders-page">
+      <Navbar />
       <header className="reminders-header">
         <Link to="/dashboard" className="back-home">
           ← Dashboard

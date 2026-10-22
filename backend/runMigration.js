@@ -1,32 +1,62 @@
-
-require("dotenv").config();
-
-const fs = require("fs");
 const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, ".env") });
+const fs = require("fs");
 const { Pool } = require("pg");
 
 async function runMigration() {
-  if (!process.env.DATABASE_URL) {
-    throw new Error("DATABASE_URL is missing from backend/.env");
+  const connectionString = process.env.NEON_DATABASE_URL;
+
+  if (!connectionString) {
+    throw new Error(
+      "NEON_DATABASE_URL is missing from backend/.env"
+    );
+  }
+
+  if (!connectionString.includes("neon.tech")) {
+    throw new Error(
+      "Safety check failed: expected a Neon connection URL. No migration was run."
+    );
   }
 
   const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: {
-    rejectUnauthorized: false,
-  },
-});
+    connectionString,
+    ssl: {
+      rejectUnauthorized: false,
+    },
+  });
+
+  const migrations = [
+    "add_email_verification.sql",
+    "add_organization_memberships.sql",
+    "003_merit_core_proof_schema.sql",
+  ];
+
   try {
-    const migrationPath = path.join(
-      __dirname,
-      "migrations",
-      "add_email_verification.sql"
+    const identity = await pool.query(`
+      SELECT current_database() AS database_name,
+             current_user AS database_user,
+             inet_server_addr()::text AS server_address;
+    `);
+
+    console.log("Migration target:");
+    console.table(identity.rows);
+
+    console.log(
+      "Confirm this is your Neon development database before proceeding."
     );
 
-    const sql = fs.readFileSync(migrationPath, "utf8");
+    for (const migration of migrations) {
+      const migrationPath = path.join(
+        __dirname,
+        "migrations",
+        migration
+      );
 
-    await pool.query(sql);
-    console.log("Email verification migration completed successfully.");
+      const sql = fs.readFileSync(migrationPath, "utf8");
+
+      await pool.query(sql);
+      console.log(`${migration} completed successfully.`);
+    }
   } finally {
     await pool.end();
   }

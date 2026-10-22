@@ -17,6 +17,9 @@ const savedOpportunitiesRoutes = require("./routes/savedOpportunities");
 const remindersRoutes = require("./routes/reminders");
 const studentProfilesRoutes = require("./routes/studentProfiles");
 const authRoutes = require("./routes/auth");
+const skillsRoutes = require("./routes/skills");
+const verificationsRoutes = require("./routes/verifications");
+const applicationsRoutes = require("./routes/applications");
 
 // Register API routes
 app.use("/api/opportunities", opportunitiesRoutes);
@@ -24,40 +27,35 @@ app.use("/api/saved-opportunities", savedOpportunitiesRoutes);
 app.use("/api/reminders", remindersRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/student-profiles", studentProfilesRoutes);
+app.use("/api/skills", skillsRoutes);
+app.use("/api/verifications", verificationsRoutes);
+app.use("/api/applications", applicationsRoutes);
 
 // Swagger API documentation
 const swaggerDocument = {
   openapi: "3.0.0",
-
   info: {
     title: "MERIT-CORE API",
     version: "1.0.0",
     description:
-      "API for managing opportunities, saved opportunities, reminders, and student profiles."
+      "API for managing opportunities, saved opportunities, reminders, and student profiles.",
   },
-
   servers: [
     {
       url: "http://localhost:5000",
-      description: "Local development server"
-    }
+      description: "Local development server",
+    },
   ],
-
   paths: {
     "/api/opportunities": {
       get: {
         summary: "Get all opportunities",
         tags: ["Opportunities"],
         responses: {
-          200: {
-            description: "List of opportunities"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
+          200: { description: "List of opportunities" },
+          500: { description: "Server error" },
+        },
       },
-
       post: {
         summary: "Create an opportunity",
         tags: ["Opportunities"],
@@ -68,126 +66,73 @@ const swaggerDocument = {
               schema: {
                 type: "object",
                 properties: {
-                  title: {
-                    type: "string"
-                  },
-                  description: {
-                    type: "string"
-                  },
-                  organization_id: {
-                    type: "integer"
-                  },
-                  deadline: {
-                    type: "string",
-                    format: "date"
-                  },
-                  location: {
-                    type: "string"
-                  },
-                  type: {
-                    type: "string"
-                  },
-                  eligibility: {
-                    type: "string"
-                  },
-                  application_link: {
-                    type: "string"
-                  }
-                }
-              }
-            }
-          }
+                  title: { type: "string" },
+                  description: { type: "string" },
+                  organization_id: { type: "integer" },
+                  deadline: { type: "string", format: "date" },
+                  location: { type: "string" },
+                  type: { type: "string" },
+                  eligibility: { type: "string" },
+                  application_link: { type: "string" },
+                },
+              },
+            },
+          },
         },
         responses: {
-          201: {
-            description: "Opportunity created"
-          },
-          400: {
-            description: "Invalid request"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
-      }
+          201: { description: "Opportunity created" },
+          400: { description: "Invalid request" },
+          500: { description: "Server error" },
+        },
+      },
     },
-
     "/api/opportunities/{id}": {
       parameters: [
         {
           name: "id",
           in: "path",
           required: true,
-          schema: {
-            type: "integer"
-          },
-          description: "Opportunity ID"
-        }
+          schema: { type: "integer" },
+          description: "Opportunity ID",
+        },
       ],
-
       get: {
         summary: "Get an opportunity by ID",
         tags: ["Opportunities"],
         responses: {
-          200: {
-            description: "Opportunity found"
-          },
-          404: {
-            description: "Opportunity not found"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
+          200: { description: "Opportunity found" },
+          404: { description: "Opportunity not found" },
+          500: { description: "Server error" },
+        },
       },
-
       put: {
         summary: "Update an opportunity",
         tags: ["Opportunities"],
         responses: {
-          200: {
-            description: "Opportunity updated"
-          },
-          404: {
-            description: "Opportunity not found"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
+          200: { description: "Opportunity updated" },
+          404: { description: "Opportunity not found" },
+          500: { description: "Server error" },
+        },
       },
-
       delete: {
         summary: "Delete an opportunity",
         tags: ["Opportunities"],
         responses: {
-          200: {
-            description: "Opportunity deleted"
-          },
-          404: {
-            description: "Opportunity not found"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
-      }
+          200: { description: "Opportunity deleted" },
+          404: { description: "Opportunity not found" },
+          500: { description: "Server error" },
+        },
+      },
     },
-
     "/api/saved-opportunities": {
       get: {
         summary: "Get saved opportunities",
         tags: ["Saved Opportunities"],
         responses: {
-          200: {
-            description: "List of saved opportunities"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
+          200: { description: "List of saved opportunities" },
+          500: { description: "Server error" },
+        },
       },
-
       post: {
         summary: "Save an opportunity",
         tags: ["Saved Opportunities"],
@@ -199,75 +144,49 @@ const swaggerDocument = {
                 type: "object",
                 required: ["user_id", "opportunity_id"],
                 properties: {
-                  user_id: {
-                    type: "integer"
-                  },
-                  opportunity_id: {
-                    type: "integer"
-                  }
-                }
-              }
-            }
-          }
+                  user_id: { type: "integer" },
+                  opportunity_id: { type: "integer" },
+                },
+              },
+            },
+          },
         },
         responses: {
-          201: {
-            description: "Opportunity saved"
-          },
-          400: {
-            description: "Invalid request"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
-      }
+          201: { description: "Opportunity saved" },
+          400: { description: "Invalid request" },
+          500: { description: "Server error" },
+        },
+      },
     },
-
     "/api/saved-opportunities/{id}": {
       parameters: [
         {
           name: "id",
           in: "path",
           required: true,
-          schema: {
-            type: "integer"
-          },
-          description: "Saved opportunity ID"
-        }
+          schema: { type: "integer" },
+          description: "Saved opportunity ID",
+        },
       ],
-
       delete: {
         summary: "Remove a saved opportunity",
         tags: ["Saved Opportunities"],
         responses: {
-          200: {
-            description: "Saved opportunity removed"
-          },
-          404: {
-            description: "Saved opportunity not found"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
-      }
+          200: { description: "Saved opportunity removed" },
+          404: { description: "Saved opportunity not found" },
+          500: { description: "Server error" },
+        },
+      },
     },
-
     "/api/reminders": {
       get: {
         summary: "Get reminders",
         tags: ["Reminders"],
         responses: {
-          200: {
-            description: "List of reminders"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
+          200: { description: "Get reminders" },
+          500: { description: "Server error" },
+        },
       },
-
       post: {
         summary: "Create a reminder",
         tags: ["Reminders"],
@@ -278,113 +197,70 @@ const swaggerDocument = {
               schema: {
                 type: "object",
                 properties: {
-                  user_id: {
-                    type: "integer"
-                  },
-                  opportunity_id: {
-                    type: "integer"
-                  },
-                  reminder_date: {
-                    type: "string",
-                    format: "date-time"
-                  },
-                  message: {
-                    type: "string"
-                  }
-                }
-              }
-            }
-          }
+                  user_id: { type: "integer" },
+                  opportunity_id: { type: "integer" },
+                  reminder_date: { type: "string", format: "date-time" },
+                  message: { type: "string" },
+                },
+              },
+            },
+          },
         },
         responses: {
-          201: {
-            description: "Reminder created"
-          },
-          400: {
-            description: "Invalid request"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
-      }
+          201: { description: "Reminder created" },
+          400: { description: "Invalid request" },
+          500: { description: "Server error" },
+        },
+      },
     },
-
     "/api/reminders/{reminderId}": {
       parameters: [
         {
           name: "reminderId",
           in: "path",
           required: true,
-          schema: {
-            type: "integer"
-          },
-          description: "Reminder ID"
-        }
+          schema: { type: "integer" },
+          description: "Reminder ID",
+        },
       ],
-
       put: {
         summary: "Update a reminder",
         tags: ["Reminders"],
         responses: {
-          200: {
-            description: "Reminder updated"
-          },
-          404: {
-            description: "Reminder not found"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
+          200: { description: "Reminder updated" },
+          404: { description: "Reminder not found" },
+          500: { description: "Server error" },
+        },
       },
-
       delete: {
         summary: "Delete a reminder",
         tags: ["Reminders"],
         responses: {
-          200: {
-            description: "Reminder deleted"
-          },
-          404: {
-            description: "Reminder not found"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
-      }
+          200: { description: "Reminder deleted" },
+          404: { description: "Reminder not found" },
+          500: { description: "Server error" },
+        },
+      },
     },
-
     "/api/student-profiles/{userId}": {
       parameters: [
         {
           name: "userId",
           in: "path",
           required: true,
-          schema: {
-            type: "integer"
-          },
-          description: "Student user ID"
-        }
+          schema: { type: "integer" },
+          description: "Student user ID",
+        },
       ],
-
       get: {
         summary: "Get a student profile",
         tags: ["Student Profiles"],
         responses: {
-          200: {
-            description: "Student profile retrieved"
-          },
-          404: {
-            description: "Student profile not found"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
+          200: { description: "Student profile retrieved" },
+          404: { description: "Student profile not found" },
+          500: { description: "Server error" },
+        },
       },
-
       put: {
         summary: "Update a student profile",
         tags: ["Student Profiles"],
@@ -395,52 +271,25 @@ const swaggerDocument = {
               schema: {
                 type: "object",
                 properties: {
-                  institution: {
-                    type: "string"
-                  },
-                  field_of_study: {
-                    type: "string"
-                  },
-                  study_level: {
-                    type: "string"
-                  },
-                  graduation_year: {
-                    type: "integer"
-                  },
-                  gpa: {
-                    type: "number"
-                  },
-                  skills: {
-                    type: "array",
-                    items: {
-                      type: "string"
-                    }
-                  },
-                  interests: {
-                    type: "array",
-                    items: {
-                      type: "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
+                  institution: { type: "string" },
+                  field_of_study: { type: "string" },
+                  study_level: { type: "string" },
+                  graduation_year: { type: "integer" },
+                  gpa: { type: "number" },
+                  skills: { type: "array", items: { type: "string" } },
+                  interests: { type: "array", items: { type: "string" } },
+                },
+              },
+            },
+          },
         },
         responses: {
-          200: {
-            description: "Student profile updated"
-          },
-          404: {
-            description: "Student profile not found"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
-      }
+          200: { description: "Student profile updated" },
+          404: { description: "Student profile not found" },
+          500: { description: "Server error" },
+        },
+      },
     },
-
     "/api/student-profiles": {
       post: {
         summary: "Create a student profile",
@@ -453,55 +302,27 @@ const swaggerDocument = {
                 type: "object",
                 required: ["user_id"],
                 properties: {
-                  user_id: {
-                    type: "integer"
-                  },
-                  institution: {
-                    type: "string"
-                  },
-                  field_of_study: {
-                    type: "string"
-                  },
-                  study_level: {
-                    type: "string"
-                  },
-                  graduation_year: {
-                    type: "integer"
-                  },
-                  gpa: {
-                    type: "number"
-                  },
-                  skills: {
-                    type: "array",
-                    items: {
-                      type: "string"
-                    }
-                  },
-                  interests: {
-                    type: "array",
-                    items: {
-                      type: "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
+                  user_id: { type: "integer" },
+                  institution: { type: "string" },
+                  field_of_study: { type: "string" },
+                  study_level: { type: "string" },
+                  graduation_year: { type: "integer" },
+                  gpa: { type: "number" },
+                  skills: { type: "array", items: { type: "string" } },
+                  interests: { type: "array", items: { type: "string" } },
+                },
+              },
+            },
+          },
         },
         responses: {
-          201: {
-            description: "Student profile created"
-          },
-          400: {
-            description: "Invalid request"
-          },
-          500: {
-            description: "Server error"
-          }
-        }
-      }
-    }
-  }
+          201: { description: "Student profile created" },
+          400: { description: "Invalid request" },
+          500: { description: "Server error" },
+        },
+      },
+    },
+  },
 };
 
 // Swagger documentation endpoint
@@ -523,18 +344,13 @@ app.get("/", (req, res) => {
             padding: 0 20px;
             line-height: 1.6;
           }
-          h1 {
-            color: #243b64;
-          }
-          li {
-            margin-bottom: 8px;
-          }
+          h1 { color: #243b64; }
+          li { margin-bottom: 8px; }
         </style>
       </head>
       <body>
         <h1>MERIT-CORE API is running</h1>
         <p>Use the links below to test the backend.</p>
-
         <ul>
           <li><a href="/api-docs">API documentation (Swagger)</a></li>
           <li><a href="/api/test-db">Test database connection</a></li>
@@ -550,19 +366,27 @@ app.get("/", (req, res) => {
 // Database connection test endpoint
 app.get("/api/test-db", async (req, res) => {
   try {
-    const result = await pool.query("SELECT NOW()");
+    const result = await pool.query(`
+      SELECT
+        current_database() AS database_name,
+        current_user AS database_user,
+        NOW() AS connected_at
+    `);
 
     res.json({
       success: true,
       message: "Database connected successfully",
-      time: result.rows[0].now
+      database: result.rows[0].database_name,
+      user: result.rows[0].database_user,
+      connectedAt: result.rows[0].connected_at,
+      environment: process.env.NODE_ENV,
     });
   } catch (error) {
     console.error("Database connection test failed:", error.message);
 
     res.status(500).json({
       success: false,
-      message: "Database connection failed"
+      message: "Database connection failed",
     });
   }
 });

@@ -1,6 +1,65 @@
 
 @import "tailwindcss";
 
+/* MERIT-CORE — Vibrant Cobalt Blue & Pure White Design System (from Reference UI Kit) */
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #0e1326;
+  background: #f8f9fe;
+
+  /* Primary Vibrant Cobalt Blue Palette (from reference image) */
+  --mc-color-brand: #14325C;
+  --mc-color-brand-hover: #0B2240;
+  --mc-color-brand-active: #0B2240;
+  --mc-color-brand-accent: #F0AB00;
+  --mc-color-brand-sky: #F0AB00;
+  --mc-color-brand-light: #EEF1F6;
+  --mc-color-brand-subtle: #EEF1F6;
+  --mc-color-brand-navy: #0B2240;
+
+  /* Pure White & Neutral Surfaces */
+  --mc-color-surface: #ffffff;
+  --mc-color-surface-alt: #f3f5fd;
+  --mc-color-background: #f8f9fe;
+  --mc-color-border: #e8ecf8;
+  --mc-color-border-subtle: #d6ddf3;
+
+  /* High-Contrast Typography */
+  --mc-color-text: #0e1326;
+  --mc-color-text-secondary: #2a324b;
+  --mc-color-text-muted: #7882a4;
+  --mc-color-focus: #14325C;
+
+  /* Accent & Status Colors (Warm Gold rating, Success Green, Danger Red) */
+  --mc-color-accent-yellow: #ffb800;
+  --mc-color-accent-yellow-bg: #fff8e6;
+  --mc-color-verified: #14325C;
+  --mc-color-verified-bg: #EEF1F6;
+  --mc-color-success: #059669;
+  --mc-color-success-bg: #ecfdf5;
+  --mc-color-warning: #ffb800;
+  --mc-color-warning-bg: #fff8e6;
+  --mc-color-error: #ef4444;
+  --mc-color-error-bg: #fef2f2;
+
+  /* Modern Soft Shape & Elevation */
+  --mc-radius-control: 12px;
+  --mc-radius-card: 18px;
+  --mc-radius-panel: 22px;
+  --mc-radius-pill: 9999px;
+
+  --mc-shadow-sm: 0 2px 4px rgba(20, 50, 92, 0.04);
+  --mc-shadow-card: 0 10px 28px -4px rgba(20, 50, 92, 0.08), 0 2px 8px rgba(0, 0, 0, 0.03);
+  --mc-shadow-float: 0 16px 36px -6px rgba(20, 50, 92, 0.16), 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  --mc-space-1: 4px;
+  --mc-space-2: 8px;
+  --mc-space-3: 12px;
+  --mc-space-4: 16px;
+  --mc-space-6: 24px;
+  --mc-space-8: 32px;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -10,9 +69,259 @@ html {
 }
 
 body {
-  margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0;
+  font-family: inherit;
+  color: var(--mc-color-text);
+  background: var(--mc-color-background);
   -webkit-font-smoothing: antialiased;
 }
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mc-color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================================
+   MERIT-CORE — NAVBAR & LAYOUT STYLING (Blue & White UI Kit)
+======================================================== */
+.mc-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--mc-color-surface);
+  border-bottom: 1px solid var(--mc-color-border);
+  box-shadow: 0 2px 8px rgba(20, 50, 92, 0.04);
+}
+
+.mc-nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.mc-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mc-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.mc-brand-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--mc-color-brand);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 18px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(20, 50, 92, 0.3);
+}
+
+.mc-brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--mc-color-brand);
+  letter-spacing: -0.5px;
+}
+
+.mc-brand-tag {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--mc-color-text-muted);
+  background: var(--mc-color-surface-alt);
+  padding: 3px 8px;
+  border-radius: 9999px;
+  border: 1px solid var(--mc-color-border);
+}
+
+.mc-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mc-nav-item {
+  color: var(--mc-color-text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  transition: all 150ms ease;
+}
+
+.mc-nav-item:hover {
+  color: var(--mc-color-brand);
+  background: var(--mc-color-brand-light);
+}
+
+.mc-nav-item.active {
+  color: var(--mc-color-brand);
+  background: var(--mc-color-brand-light);
+  font-weight: 700;
+}
+
+.mc-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mc-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--mc-color-surface-alt);
+  padding: 4px 12px 4px 6px;
+  border-radius: 9999px;
+  border: 1px solid var(--mc-color-border);
+}
+
+.mc-user-avatar {
+  width: 32px;
+  height: 32px;
+  background: var(--mc-color-brand);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mc-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.mc-user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mc-color-text);
+  line-height: 1.2;
+}
+
+.mc-user-role-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.mc-logout-btn {
+  background: transparent;
+  border: 1px solid var(--mc-color-border);
+  color: var(--mc-color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.mc-logout-btn:hover {
+  background: var(--mc-color-error-bg);
+  border-color: var(--mc-color-error);
+  color: var(--mc-color-error);
+}
+
+.mc-btn-signup-pill {
+  background: var(--mc-color-brand);
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  transition: all 150ms ease;
+  box-shadow: 0 4px 12px rgba(20, 50, 92, 0.25);
+}
+
+.mc-btn-signup-pill:hover {
+  background: var(--mc-color-brand-hover);
+}
+
+.mc-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.mc-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--mc-color-text);
+  margin: 4px 0;
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .mc-brand-tag {
+    display: none;
+  }
+  .mc-nav-links {
+    display: none;
+  }
+  .mc-hamburger {
+    display: block;
+  }
+  .mc-nav-links.mc-mobile-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--mc-color-border);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  }
+}
+

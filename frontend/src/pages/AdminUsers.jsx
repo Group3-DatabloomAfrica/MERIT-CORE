@@ -85,7 +85,7 @@ function AdminUsers() {
         <div className="admin-users-toolbar">
           <div>
             <h2>Registered Users</h2>
-            <p>Manage accounts registered on UniReach.</p>
+            <p>Manage accounts registered on MERIT-CORE.</p>
           </div>
 
           <div className="admin-user-filters">

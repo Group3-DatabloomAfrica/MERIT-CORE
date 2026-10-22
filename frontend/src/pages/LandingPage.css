@@ -1,0 +1,838 @@
+/* ==========================================================================
+   MERIT-CORE — LANDING PAGE STYLES
+   Brand Colors:
+     - Navy Primary: #081028
+     - Deep Royal Navy: #14325C
+     - Gold Accent / CTA: #F0AB00
+     - Background Tint: #EEF1F6
+     - Pure White: #FFFFFF
+   ========================================================================== */
+
+.landing-page {
+  width: 100%;
+  min-height: 100vh;
+  color: #081028;
+  background: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.landing-page *,
+.landing-page *::before,
+.landing-page *::after {
+  box-sizing: border-box;
+}
+
+.landing-page a {
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   SECTION 1 & 2: HERO WRAPPER & HEADER NAVIGATION (Navy #081028)
+   ========================================================================== */
+
+.hero-wrapper {
+  background: #081028;
+  background-image: radial-gradient(circle at 85% 15%, rgba(240, 171, 0, 0.06) 0%, transparent 45%);
+  color: #ffffff;
+  padding: 0 0 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px clamp(20px, 6vw, 100px);
+  max-width: 1360px;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+.hero-nav-brand {
+  display: flex;
+  align-items: center;
+}
+
+.hero-nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.hero-nav-menu a {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 150ms ease;
+}
+
+.hero-nav-menu a:hover {
+  color: #F0AB00;
+}
+
+.hero-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-nav-login {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 20px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 150ms ease;
+}
+
+.btn-nav-login:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn-nav-enroll {
+  background: #F0AB00;
+  color: #081028;
+  border: none;
+  padding: 8px 22px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(240, 171, 0, 0.25);
+  transition: all 150ms ease;
+}
+
+.btn-nav-enroll:hover {
+  background: #e5a300;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   HERO CONTENT
+   ========================================================================== */
+
+.hero-content-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 40px clamp(20px, 6vw, 100px) 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-col-left {
+  max-width: 620px;
+}
+
+.hero-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(240, 171, 0, 0.12);
+  color: #F0AB00;
+  border: 1px solid rgba(240, 171, 0, 0.3);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hero-pill-dot {
+  color: #F0AB00;
+  font-size: 10px;
+}
+
+.hero-headline {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+  margin: 20px 0 18px;
+  letter-spacing: -0.5px;
+}
+
+.hero-subheadline {
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 0 32px;
+}
+
+.hero-button-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn-primary-gold {
+  background: #F0AB00;
+  color: #081028;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  border: none;
+  box-shadow: 0 8px 20px rgba(240, 171, 0, 0.25);
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 150ms ease;
+  cursor: pointer;
+}
+
+.btn-primary-gold:hover {
+  background: #e5a300;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(240, 171, 0, 0.32);
+}
+
+.btn-secondary-outline {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 150ms ease;
+  cursor: pointer;
+}
+
+.btn-secondary-outline:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.hero-trust-text {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 18px;
+  margin-bottom: 0;
+}
+
+/* Hero Right Column: Floating Verified Skill Card */
+.hero-col-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-card-floating {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  width: 100%;
+  max-width: 360px;
+  transform: rotate(-3deg);
+  transition: transform 300ms ease, box-shadow 300ms ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-card-floating:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+}
+
+.skill-card-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.skill-card-gold-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(240, 171, 0, 0.15);
+  color: #F0AB00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skill-card-badge-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #F0AB00;
+}
+
+.skill-card-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #081028;
+  margin: 0 0 16px;
+}
+
+.skill-card-level-section {
+  background: #f8f9fe;
+  border: 1px solid #e8ecf8;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.skill-card-level-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #7882a4;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.skill-card-level-header strong {
+  color: #14325C;
+  font-weight: 700;
+}
+
+.skill-card-bars {
+  display: flex;
+  gap: 5px;
+}
+
+.skill-bar {
+  flex: 1;
+  height: 7px;
+  border-radius: 9999px;
+}
+
+.skill-bar.filled {
+  background: #14325C;
+}
+
+.skill-bar.unfilled {
+  background: #EEF1F6;
+}
+
+.skill-card-caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: #7882a4;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.skill-card-caption-icon {
+  color: #14325C;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.skill-card-audit-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #14325C;
+  background: #EEF1F6;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  border: 1px solid #d6ddf3;
+}
+
+/* ==========================================================================
+   SECTION 3: TRUST BAR (White Background)
+   ========================================================================= */
+
+.trustbar-section {
+  background: #ffffff;
+  padding: 40px 24px;
+  border-bottom: 1px solid #e8ecf8;
+}
+
+.trustbar-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.trustbar-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #7882a4;
+  margin-bottom: 16px;
+}
+
+.trustbar-items {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  font-size: 16px;
+  font-weight: 700;
+  color: #14325C;
+}
+
+.trustbar-dot {
+  color: #d6ddf3;
+  font-size: 20px;
+}
+
+/* ==========================================================================
+   SECTION 4: THE PROBLEM → THE SOLUTION (#EEF1F6 Background)
+   ========================================================================= */
+
+.comparison-section {
+  background: #EEF1F6;
+  padding: 80px 24px;
+}
+
+.comparison-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.comparison-heading {
+  font-size: 32px;
+  font-weight: 800;
+  color: #081028;
+  text-align: center;
+  margin: 0 0 48px;
+  line-height: 1.3;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.comparison-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 36px 32px;
+}
+
+.card-old-way {
+  border: 1.5px solid #e2e8f0;
+}
+
+.card-merit-way {
+  border: 1.5px solid #F0AB00;
+  box-shadow: 0 12px 32px rgba(240, 171, 0, 0.12);
+}
+
+.card-tag {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 22px;
+}
+
+.tag-old-way {
+  color: #b91c1c;
+}
+
+.tag-merit-way {
+  color: #F0AB00;
+}
+
+.comparison-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comparison-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2a324b;
+  line-height: 1.4;
+}
+
+.list-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SECTION 5: HOW IT WORKS (White Background)
+   ========================================================================= */
+
+.how-it-works-section {
+  background: #ffffff;
+  padding: 80px 24px;
+}
+
+.how-it-works-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-heading {
+  font-size: 32px;
+  font-weight: 800;
+  color: #081028;
+  margin: 0 0 48px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.step-card {
+  text-align: center;
+  padding: 16px;
+}
+
+.step-number-badge {
+  width: 56px;
+  height: 56px;
+  background: #081028;
+  color: #F0AB00;
+  font-size: 22px;
+  font-weight: 800;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(8, 16, 40, 0.15);
+}
+
+.step-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #081028;
+  margin: 0 0 10px;
+}
+
+.step-body {
+  font-size: 14px;
+  color: #7882a4;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 6: CAPABILITY STATS BAR (Full-width Navy #081028)
+   ========================================================================= */
+
+.stats-bar-section {
+  background: #081028;
+  padding: 60px 24px;
+  color: #ffffff;
+}
+
+.stats-bar-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  text-align: center;
+}
+
+.stat-item {
+  padding: 12px;
+}
+
+.stat-number {
+  font-size: 36px;
+  font-weight: 800;
+  color: #F0AB00;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   SECTION 7: FOR HIRING PARTNERS (#EEF1F6 Background)
+   ========================================================================= */
+
+.partners-section {
+  background: #EEF1F6;
+  padding: 80px 24px;
+}
+
+.partners-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.partners-grid {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.partners-col-left {
+  max-width: 500px;
+}
+
+.partners-tag {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #F0AB00;
+  margin-bottom: 12px;
+}
+
+.partners-heading {
+  font-size: 30px;
+  font-weight: 800;
+  color: #081028;
+  margin: 0 0 16px;
+  line-height: 1.25;
+}
+
+.partners-body {
+  font-size: 16px;
+  color: #525c76;
+  line-height: 1.6;
+  margin: 0 0 28px;
+}
+
+/* Scaled-down Verified Skill Card Mockup for Partners */
+.partners-col-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.partner-skill-card-scaled {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 16px 40px rgba(8, 16, 40, 0.08);
+  width: 100%;
+  max-width: 340px;
+  border: 1px solid #e2e8f0;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.partner-skill-card-scaled:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 48px rgba(8, 16, 40, 0.12);
+}
+
+.partner-skill-card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #081028;
+  margin: 0 0 14px;
+}
+
+/* ==========================================================================
+   SECTION 8: FINAL CTA (Navy #081028)
+   ========================================================================= */
+
+.final-cta-section {
+  background: #081028;
+  padding: 100px 24px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.final-cta-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.final-cta-heading {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+
+.final-cta-subtext {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0 0 32px;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   SECTION 9: FOOTER (Dark Navy #091a30)
+   ========================================================================= */
+
+.landing-footer {
+  background: #091a30;
+  padding: 60px clamp(16px, 6vw, 100px) 32px;
+  color: rgba(255, 255, 255, 0.7);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.landing-footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.landing-footer-brand {
+  max-width: 320px;
+}
+
+.landing-footer-brand p {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+}
+
+.landing-footer-links-group {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.landing-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.landing-footer-col h4 {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 6px;
+}
+
+.landing-footer-col a {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  transition: color 150ms ease;
+}
+
+.landing-footer-col a:hover {
+  color: #F0AB00;
+}
+
+.landing-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 24px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Mobile & Tablet Breakpoints)
+   ========================================================================= */
+
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-col-left {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero-subheadline {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-button-row {
+    justify-content: center;
+  }
+
+  .partners-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .partners-col-left {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .partners-body {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-nav-menu {
+    display: none;
+  }
+
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .stats-bar-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .landing-footer-top {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .landing-footer-links-group {
+    gap: 32px;
+  }
+
+  .landing-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+}

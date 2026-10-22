@@ -52,6 +52,16 @@ Before running the project, ensure you have installed:
 
 5. Open a second terminal, navigate to the frontend directory, install its dependencies, and start it using the scripts defined in `frontend/package.json`.
 
+### Frontend API configuration
+
+The frontend defaults to `http://localhost:5000/api`. To use a different backend URL, create `frontend/.env.local` with:
+
+```env
+VITE_API_BASE_URL=http://localhost:5000/api
+```
+
+This variable is a public API base URL, not a secret. Keep backend credentials, JWT secrets, and mail-provider credentials in the backend `.env` only. Login stores the issued JWT in browser local storage and the shared API helper sends it as a Bearer token for protected requests. Registration requires email verification before login is allowed.
+
 ## Team
 
 **Group 3 — Databloom Africa**

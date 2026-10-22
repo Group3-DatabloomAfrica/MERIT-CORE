@@ -5,8 +5,8 @@ function AdminDashboard() {
     <div className="dashboard">
       <aside className="sidebar">
         <div className="sidebar-logo">
-          <h2>UniReach</h2>
-          <span>Admin Portal</span>
+          <h2>MERIT-CORE</h2>
+          <span>Platform Admin</span>
         </div>
 
         <nav className="sidebar-nav">
@@ -59,17 +59,17 @@ function AdminDashboard() {
             </h1>
 
             <p>
-              Monitor and manage the UniReach opportunity platform.
+              Monitor and manage the MERIT-CORE proof-based hiring platform.
             </p>
           </div>
 
           <div className="dashboard-profile">
             <div className="profile-avatar">
-              AD
+              MC
             </div>
 
             <div>
-              <strong>UniReach Admin</strong>
+              <strong>Platform Admin</strong>
               <span>Administrator</span>
             </div>
           </div>
@@ -129,7 +129,7 @@ function AdminDashboard() {
               </h2>
 
               <p>
-                Review important activity across UniReach.
+                Review important activity across MERIT-CORE.
               </p>
             </div>
           </div>

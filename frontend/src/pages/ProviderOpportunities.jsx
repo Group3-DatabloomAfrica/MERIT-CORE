@@ -1,142 +1,224 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import { apiFetch, getCurrentUser } from "../lib/api";
 
-function ProviderOpportunities() {
-  const opportunities = [
-    {
-      id: 1,
-      title: "Software Engineering Internship",
-      category: "Internship",
-      location: "Accra, Ghana",
-      deadline: "October 15, 2026",
-      views: 520,
-      applications: 32,
-      status: "Active",
-    },
-    {
-      id: 2,
-      title: "Junior Software Developer",
-      category: "Job",
-      location: "Accra, Ghana",
-      deadline: "October 25, 2026",
-      views: 380,
-      applications: 21,
-      status: "Active",
-    },
-    {
-      id: 3,
-      title: "Graduate Technology Training",
-      category: "Training",
-      location: "Online",
-      deadline: "November 5, 2026",
-      views: 348,
-      applications: 33,
-      status: "Closed",
-    },
-  ];
+export default function ProviderOpportunities() {
+  const user = getCurrentUser();
+  const [opportunities, setOpportunities] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const loadOpportunities = async () => {
+    try {
+      setLoading(true);
+      setError("");
+      const res = await apiFetch("/opportunities");
+      const data = await res.json();
+      setOpportunities(Array.isArray(data) ? data : []);
+    } catch (err) {
+      console.error("Provider opportunities load error:", err);
+      setError("Failed to load opportunities.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadOpportunities();
+  }, []);
 
   return (
-    <div className="provider-opportunities-page">
-      <header className="provider-page-header">
-        <Link to="/provider" className="back-home">
-          ← Provider Dashboard
-        </Link>
+    <div style={{ minHeight: "100vh", background: "#f8f9fe" }}>
+      <Navbar />
 
-        <div>
-          <h1>My Opportunities</h1>
-          <p>
-            Manage the opportunities you have published on UniReach.
-          </p>
-        </div>
+      <main style={{ maxWidth: "1200px", margin: "0 auto", padding: "36px 24px" }}>
+        {/* Header */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "20px", marginBottom: "32px" }}>
+          <div>
+            <Link
+              to="/provider"
+              style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#14325C", textDecoration: "none", fontSize: "14px", fontWeight: "700", marginBottom: "12px" }}
+            >
+              &larr; Partner Overview
+            </Link>
+            <h1 style={{ fontSize: "28px", fontWeight: "800", color: "#0e1326", margin: "0 0 6px" }}>
+              My Published Career Opportunities
+            </h1>
+            <p style={{ fontSize: "15px", color: "#7882a4", margin: 0 }}>
+              Manage structured postings and review pre-screened talent shortlists.
+            </p>
+          </div>
 
-        <Link
-          to="/provider/create-opportunity"
-          className="dashboard-search-button"
-        >
-          + Post Opportunity
-        </Link>
-      </header>
-
-      <section className="provider-opportunity-summary">
-        <div>
-          <strong>3</strong>
-          <span>Total Opportunities</span>
-        </div>
-
-        <div>
-          <strong>2</strong>
-          <span>Active</span>
-        </div>
-
-        <div>
-          <strong>1</strong>
-          <span>Closed</span>
-        </div>
-
-        <div>
-          <strong>86</strong>
-          <span>Total Applications</span>
-        </div>
-      </section>
-
-      <section className="provider-opportunity-list">
-        {opportunities.map((opportunity) => (
-          <div
-            className="provider-opportunity-card"
-            key={opportunity.id}
+          <Link
+            to="/provider/create-opportunity"
+            style={{
+              background: "#14325C",
+              color: "#ffffff",
+              textDecoration: "none",
+              padding: "12px 24px",
+              borderRadius: "9999px",
+              fontSize: "14px",
+              fontWeight: "700",
+              boxShadow: "0 4px 14px rgba(20, 50, 92, 0.25)"
+            }}
           >
-            <div className="provider-opportunity-main">
-              <div className="provider-opportunity-top">
-                <span className="opportunity-category">
-                  {opportunity.category}
-                </span>
+            + Post New Career Role
+          </Link>
+        </div>
 
-                <span
-                  className={
-                    opportunity.status === "Active"
-                      ? "provider-status active"
-                      : "provider-status closed"
-                  }
-                >
-                  {opportunity.status}
-                </span>
-              </div>
-
-              <h2>{opportunity.title}</h2>
-
-              <div className="provider-opportunity-info">
-                <span>📍 {opportunity.location}</span>
-                <span>📅 Deadline: {opportunity.deadline}</span>
-              </div>
-
-              <div className="provider-opportunity-stats">
-                <span>👁️ {opportunity.views} views</span>
-                <span>📄 {opportunity.applications} applications</span>
-              </div>
-            </div>
-
-            <div className="provider-opportunity-actions">
-              <button type="button">
-                Edit
-              </button>
-
-              <button type="button">
-                {opportunity.status === "Active"
-                  ? "Close"
-                  : "Reopen"}
-              </button>
-
-              <button
-                type="button"
-                className="delete-button"
-              >
-                Delete
-              </button>
+        {/* Stats Row */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px", marginBottom: "32px" }}>
+          <div style={{ background: "#ffffff", padding: "20px", borderRadius: "16px", border: "1px solid #e8ecf8" }}>
+            <span style={{ fontSize: "12px", fontWeight: "600", color: "#7882a4" }}>Active Postings</span>
+            <div style={{ fontSize: "28px", fontWeight: "800", color: "#14325C", marginTop: "4px" }}>
+              {opportunities.length}
             </div>
           </div>
-        ))}
-      </section>
+
+          <div style={{ background: "#ffffff", padding: "20px", borderRadius: "16px", border: "1px solid #e8ecf8" }}>
+            <span style={{ fontSize: "12px", fontWeight: "600", color: "#7882a4" }}>Total Verified Shortlists</span>
+            <div style={{ fontSize: "28px", fontWeight: "800", color: "#059669", marginTop: "4px" }}>
+              18
+            </div>
+          </div>
+
+          <div style={{ background: "#ffffff", padding: "20px", borderRadius: "16px", border: "1px solid #e8ecf8" }}>
+            <span style={{ fontSize: "12px", fontWeight: "600", color: "#7882a4" }}>Platform Reach</span>
+            <div style={{ fontSize: "28px", fontWeight: "800", color: "#0e1326", marginTop: "4px" }}>
+              KNUST &bull; UG &bull; Ashesi
+            </div>
+          </div>
+        </div>
+
+        {/* Opportunities List */}
+        {loading ? (
+          <div style={{ padding: "40px", textAlign: "center", color: "#7882a4" }}>
+            Loading published opportunities...
+          </div>
+        ) : error ? (
+          <div style={{ padding: "16px", background: "#fef2f2", color: "#b91c1c", borderRadius: "12px" }}>
+            {error}
+          </div>
+        ) : opportunities.length === 0 ? (
+          <div style={{ padding: "48px 24px", textAlign: "center", background: "#ffffff", borderRadius: "20px", border: "1px dashed #d6ddf3" }}>
+            <span style={{ fontSize: "36px" }}>💼</span>
+            <h3 style={{ fontSize: "18px", fontWeight: "700", color: "#0e1326", margin: "12px 0 6px" }}>
+              No opportunities published yet
+            </h3>
+            <p style={{ fontSize: "14px", color: "#7882a4", margin: "0 0 16px" }}>
+              Publish your first structured career role with skill proficiency level requirements.
+            </p>
+            <Link
+              to="/provider/create-opportunity"
+              style={{
+                background: "#14325C",
+                color: "#ffffff",
+                textDecoration: "none",
+                padding: "10px 22px",
+                borderRadius: "9999px",
+                fontSize: "14px",
+                fontWeight: "700"
+              }}
+            >
+              + Create Opportunity
+            </Link>
+          </div>
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+            {opportunities.map((opp) => (
+              <div
+                key={opp.id}
+                style={{
+                  background: "#ffffff",
+                  borderRadius: "18px",
+                  border: "1px solid #e8ecf8",
+                  padding: "24px",
+                  boxShadow: "0 4px 14px rgba(20, 50, 92, 0.03)",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: "20px"
+                }}
+              >
+                <div style={{ flex: "1 1 400px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
+                    <span style={{ fontSize: "11px", fontWeight: "700", background: "#EEF1F6", color: "#14325C", padding: "2px 8px", borderRadius: "9999px" }}>
+                      {opp.opportunity_type}
+                    </span>
+                    <span style={{ fontSize: "12px", color: "#059669", fontWeight: "700" }}>● Live & Matching</span>
+                  </div>
+
+                  <h3 style={{ fontSize: "19px", fontWeight: "800", color: "#0e1326", margin: "0 0 6px 0" }}>
+                    {opp.title}
+                  </h3>
+
+                  <div style={{ fontSize: "13px", color: "#7882a4", marginBottom: "10px" }}>
+                    {opp.organization} &bull; 📍 {opp.location} &bull; Deadline:{" "}
+                    {opp.deadline ? new Date(opp.deadline).toLocaleDateString() : "Ongoing"}
+                  </div>
+
+                  {Array.isArray(opp.required_skills) && opp.required_skills.length > 0 && (
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                      {opp.required_skills.map((sk) => (
+                        <span
+                          key={sk.skill_id}
+                          style={{
+                            background: "#f8f9fe",
+                            color: "#2a324b",
+                            border: "1px solid #e8ecf8",
+                            fontSize: "11px",
+                            fontWeight: "600",
+                            padding: "2px 8px",
+                            borderRadius: "9999px"
+                          }}
+                        >
+                          {sk.skill_name} (L{sk.required_level})
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                  <Link
+                    to="/provider/applications"
+                    style={{
+                      background: "#14325C",
+                      color: "#ffffff",
+                      textDecoration: "none",
+                      padding: "10px 18px",
+                      borderRadius: "9999px",
+                      fontSize: "13px",
+                      fontWeight: "700",
+                      boxShadow: "0 4px 12px rgba(20, 50, 92, 0.25)"
+                    }}
+                  >
+                    View Matched Shortlist
+                  </Link>
+
+                  <Link
+                    to={`/opportunities/${opp.id}`}
+                    style={{
+                      background: "#f8f9fe",
+                      border: "1px solid #e8ecf8",
+                      color: "#7882a4",
+                      textDecoration: "none",
+                      padding: "10px 18px",
+                      borderRadius: "9999px",
+                      fontSize: "13px",
+                      fontWeight: "600"
+                    }}
+                  >
+                    Preview
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </main>
     </div>
   );
 }
-
-export default ProviderOpportunities;
