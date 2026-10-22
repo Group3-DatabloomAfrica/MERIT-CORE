@@ -7,7 +7,7 @@ const router = express.Router();
 // All saved-opportunity operations belong to the authenticated student.
 router.use(authenticateToken);
 router.use((req, res, next) => {
-  if (req.user.role !== "student" && req.user.role !== "graduate") {
+  if (req.user.role !== "student" && req.user.role !== "graduate" && req.user.role !== "member") {
     return res.status(403).json({ success: false, message: "Only student accounts can manage saved opportunities." });
   }
   next();

@@ -137,9 +137,6 @@ export default function GoogleAuthModal({ isOpen, onClose, initialRole = "member
               <h2 style={{ fontSize: "18px", fontWeight: "800", color: "#0e1326", margin: 0 }}>
                 Sign in with Google
               </h2>
-              <p style={{ fontSize: "12px", color: "#7882a4", margin: "2px 0 0" }}>
-                Continue to MERIT-CORE with your verified Google account
-              </p>
             </div>
           </div>
           <button
