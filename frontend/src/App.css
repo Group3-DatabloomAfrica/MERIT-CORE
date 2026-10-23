@@ -69,7 +69,7 @@ nav a:hover {
 
 .signup-button {
   background: #ffffff;
-  color: #0B2240 !important;
+  color: #14325C !important;
   padding: 10px 18px;
   border-radius: 8px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
@@ -77,7 +77,7 @@ nav a:hover {
 
 .signup-button:hover {
   background: #EEF1F6;
-  color: #0B2240 !important;
+  color: #14325C !important;
 }
 
 /* =========================================================
@@ -127,18 +127,18 @@ nav a:hover {
 }
 
 .hero-primary-button {
-  background: #111827;
+  background: #14325C;
   color: white;
 }
 
 .hero-primary-button:hover {
-  background: #374151;
+  background: #081028;
 }
 
 .hero-secondary-button {
   border: 1px solid #d1d5db;
   background: white;
-  color: #374151;
+  color: #081028;
 }
 
 .hero-secondary-button:hover {
@@ -271,7 +271,7 @@ nav a:hover {
 }
 
 .back-home {
-  color: #374151;
+  color: #081028;
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
@@ -299,7 +299,7 @@ nav a:hover {
 
 .login-card label {
   margin-bottom: 7px;
-  color: #374151;
+  color: #081028;
   font-size: 14px;
   font-weight: 600;
 }
@@ -333,7 +333,7 @@ nav a:hover {
 }
 
 .login-card button:hover:not(:disabled) {
-  background: #0B2240;
+  background: #14325C;
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(20, 50, 92, 0.4);
 }
@@ -356,7 +356,7 @@ nav a:hover {
 }
 
 .signup-text a {
-  color: #0B2240;
+  color: #14325C;
   font-weight: 700;
 }
 
@@ -891,7 +891,7 @@ nav a:hover {
 .feed-actions button {
   border: 1px solid #d1d5db;
   background: white;
-  color: #374151;
+  color: #081028;
 }
 
 .feed-actions button:hover {
@@ -899,9 +899,9 @@ nav a:hover {
 }
 
 .feed-actions .saved-button {
-  background: #111827;
+  background: #14325C;
   color: white;
-  border-color: #111827;
+  border-color: #14325C;
 }
 
 /* Reminder Cancel Button */
@@ -929,17 +929,17 @@ nav a:hover {
 
 .view-button {
   display: inline-block;
-  background: #111827;
+  background: #14325C;
   color: white;
   text-decoration: none;
 }
 
 .view-button:hover {
-  background: #374151;
+  background: #081028;
 }
 
 .apply-button {
-  background: #111827;
+  background: #14325C;
 }
 
 .no-results {
@@ -1060,7 +1060,7 @@ nav a:hover {
 .channel-footer button {
   padding: 9px 15px;
   border: none;
-  background: #111827;
+  background: #14325C;
   color: white;
   border-radius: 7px;
   font-weight: 600;
@@ -1169,7 +1169,7 @@ nav a:hover {
 
 .application-status.applied {
   background: #EEF1F6;
-  color: #0B2240;
+  color: #14325C;
 }
 
 .application-status.under-review {
@@ -1450,7 +1450,7 @@ nav a:hover {
 }
 
 .profile-field label {
-  color: #374151;
+  color: #081028;
   font-size: 13px;
   font-weight: 600;
 }
@@ -1472,7 +1472,7 @@ nav a:hover {
   padding: 8px 12px;
   background: #f3f4f6;
   border-radius: 20px;
-  color: #374151;
+  color: #081028;
   font-size: 12px;
 }
 
@@ -1484,7 +1484,7 @@ nav a:hover {
 .profile-actions button {
   padding: 12px 20px;
   border: none;
-  background: #111827;
+  background: #14325C;
   color: white;
   border-radius: 8px;
   font-weight: 600;
@@ -1669,7 +1669,7 @@ nav a:hover {
   padding: 9px 14px;
   border: 1px solid #d1d5db;
   background: white;
-  color: #374151;
+  color: #081028;
   border-radius: 7px;
   font-size: 12px;
   font-weight: 600;
@@ -1745,7 +1745,7 @@ nav a:hover {
 }
 
 .form-field label {
-  color: #374151;
+  color: #081028;
   font-size: 14px;
   font-weight: 600;
 }
@@ -1791,13 +1791,13 @@ nav a:hover {
 
 .form-actions button {
   border: none;
-  background: #111827;
+  background: #14325C;
   color: white;
 }
 
 .cancel-button {
   border: 1px solid #d1d5db;
-  color: #374151;
+  color: #081028;
   background: white;
 }
 
@@ -1982,7 +1982,7 @@ nav a:hover {
 
 .application-opportunity {
   margin: 0 0 6px;
-  color: #374151;
+  color: #081028;
   font-size: 14px;
 }
 
@@ -2005,7 +2005,7 @@ nav a:hover {
 
 .provider-application-status.new {
   background: #EEF1F6;
-  color: #0B2240;
+  color: #14325C;
 }
 
 .provider-application-status.under-review {
@@ -2097,7 +2097,7 @@ nav a:hover {
 }
 
 .provider-profile-field label {
-  color: #374151;
+  color: #081028;
   font-size: 14px;
   font-weight: 600;
 }
@@ -2149,7 +2149,7 @@ nav a:hover {
 .provider-profile-actions button {
   padding: 12px 20px;
   border: none;
-  background: #111827;
+  background: #14325C;
   color: white;
   border-radius: 8px;
   font-weight: 600;
@@ -2284,7 +2284,7 @@ nav a:hover {
 
 .admin-user-role.student {
   background: #EEF1F6;
-  color: #0B2240;
+  color: #14325C;
 }
 
 .admin-user-role.provider {
@@ -2326,7 +2326,7 @@ nav a:hover {
 
 .admin-user-joined span,
 .admin-provider-joined span {
-  color: #374151;
+  color: #081028;
   font-size: 12px;
 }
 
@@ -2370,7 +2370,7 @@ nav a:hover {
 }
 
 .admin-provider-actions .verify-button {
-  background: #111827;
+  background: #14325C;
   color: white;
 }
 
@@ -2424,7 +2424,7 @@ nav a:hover {
 }
 
 .admin-opportunity-dates span {
-  color: #374151;
+  color: #081028;
   font-size: 12px;
 }
 
@@ -2496,7 +2496,7 @@ nav a:hover {
 .admin-report-type {
   padding: 5px 9px;
   background: #f3f4f6;
-  color: #374151;
+  color: #081028;
   border-radius: 6px;
   font-size: 10px;
   font-weight: 700;
@@ -2516,7 +2516,7 @@ nav a:hover {
 
 .admin-report-status.under-review {
   background: #EEF1F6;
-  color: #0B2240;
+  color: #14325C;
 }
 
 .admin-report-status.resolved {
@@ -2547,9 +2547,9 @@ nav a:hover {
 }
 
 .admin-report-actions .review-button {
-  background: #111827;
+  background: #14325C;
   color: white;
-  border-color: #111827;
+  border-color: #14325C;
 }
 
 .admin-report-actions .resolve-button {
@@ -2950,7 +2950,7 @@ nav a:hover {
   border: 1px solid #d1d5db;
   border-radius: 7px;
   background: white;
-  color: #374151;
+  color: #081028;
   font-size: 13px;
   font-weight: 600;
 }
@@ -2960,210 +2960,19 @@ nav a:hover {
 }
 
 .channel-footer .following-button {
-  background: #111827;
+  background: #14325C;
   color: white;
-  border-color: #111827;
+  border-color: #14325C;
 }
 /* MERIT-CORE homepage refinements */
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:8px 12px;border:1px solid #EEF1F6;border-radius:999px;background:#EEF1F6;color:#0B2240;font-size:11px;font-weight:800;letter-spacing:1.1px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:8px 12px;border:1px solid #EEF1F6;border-radius:999px;background:#EEF1F6;color:#14325C;font-size:11px;font-weight:800;letter-spacing:1.1px}
 .hero-trust-note{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:24px;margin-top:34px;color:#64748b;font-size:13px;font-weight:600}
 .hero-trust-note span{display:inline-flex;align-items:center;gap:8px}
-.category-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:18px;border-radius:12px;background:#EEF1F6;color:#0B2240}
+.category-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:18px;border-radius:12px;background:#EEF1F6;color:#14325C}
 .category-card{transition:transform 180ms ease,box-shadow 180ms ease,border-color 180ms ease}
 .category-card:hover{transform:translateY(-4px);border-color:#EEF1F6;box-shadow:0 12px 28px rgba(15,23,42,.07)}
 @media(max-width:760px){nav{padding:16px 22px}.hero{min-height:auto;padding:76px 22px}.hero h1{font-size:clamp(34px,8vw,46px)}.hero-trust-note{gap:12px 18px}.steps,.category-grid{grid-template-columns:1fr}.how-it-works,.categories{padding:52px 22px}.hero-buttons{flex-wrap:wrap;justify-content:center}}
-/* =========================================================
-   MERIT-CORE — COMPANY ADMIN DASHBOARD THEME
-   Scoped to ProviderDashboard so other roles keep their themes.
-========================================================= */
 
-.company-admin-dashboard {
-  --company-primary: #15803d;
-  --company-primary-hover: #166534;
-  --company-primary-soft: #dcfce7;
-  --company-primary-tint: #f0fdf4;
-  --company-primary-border: #bbf7d0;
-
-  background: #f7faf8;
-}
-
-.company-admin-dashboard .sidebar {
-  background: #ffffff;
-  border-right: 1px solid #e2e8e4;
-}
-
-.company-admin-dashboard .sidebar-logo h2 {
-  color: var(--company-primary);
-  letter-spacing: -0.04em;
-}
-
-.company-admin-dashboard .sidebar-logo span {
-  color: #64756a;
-}
-
-.company-admin-dashboard .sidebar-nav {
-  width: auto;
-  padding: 0;
-  background: transparent;
-  align-items: stretch;
-  justify-content: flex-start;
-}
-
-.company-admin-dashboard .sidebar-nav a {
-  margin-left: 0;
-  color: #47574d;
-  transition: background-color 160ms ease, color 160ms ease;
-}
-
-.company-admin-dashboard .sidebar-nav a:hover,
-.company-admin-dashboard .sidebar-nav a.active {
-  background: var(--company-primary-soft);
-  color: var(--company-primary-hover);
-}
-
-.company-admin-dashboard .logout {
-  color: #64756a;
-}
-
-.company-admin-dashboard .logout:hover {
-  background: #f0fdf4;
-  color: var(--company-primary-hover);
-}
-
-.company-admin-dashboard .dashboard-label {
-  color: var(--company-primary);
-}
-
-.company-admin-dashboard .dashboard-header h1 {
-  letter-spacing: -0.035em;
-}
-
-.company-admin-dashboard .profile-avatar {
-  background: var(--company-primary);
-}
-
-.company-admin-dashboard .dashboard-search {
-  background: linear-gradient(
-    115deg,
-    #166534 0%,
-    #15803d 58%,
-    #16a34a 100%
-  );
-  box-shadow: 0 12px 26px rgba(21, 128, 61, 0.12);
-}
-
-.company-admin-dashboard .dashboard-search-button {
-  color: var(--company-primary-hover);
-  transition: transform 160ms ease, background-color 160ms ease;
-}
-
-.company-admin-dashboard .dashboard-search-button:hover {
-  background: #f0fdf4;
-  transform: translateY(-1px);
-}
-
-.company-admin-dashboard .stat-card {
-  border-color: #e2e8e4;
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
-}
-
-.company-admin-dashboard .stat-icon {
-  background: var(--company-primary-tint);
-  color: var(--company-primary);
-}
-
-.company-admin-dashboard .opportunity-card {
-  border-color: #e2e8e4;
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
-  transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease;
-}
-
-.company-admin-dashboard .opportunity-card:hover {
-  border-color: var(--company-primary-border);
-  box-shadow: 0 10px 24px rgba(21, 128, 61, 0.07);
-  transform: translateY(-2px);
-}
-
-.company-admin-dashboard .opportunity-category {
-  background: var(--company-primary-tint);
-  color: var(--company-primary-hover);
-}
-
-.company-admin-dashboard .small-view-button,
-.company-admin-dashboard .view-button,
-.company-admin-dashboard .form-actions button {
-  background: var(--company-primary);
-  color: #ffffff;
-}
-
-.company-admin-dashboard .small-view-button:hover,
-.company-admin-dashboard .view-button:hover,
-.company-admin-dashboard .form-actions button:hover {
-  background: var(--company-primary-hover);
-}
-
-.company-admin-dashboard .section-heading > a {
-  color: var(--company-primary-hover);
-}
-
-.company-admin-dashboard .deadline-item {
-  border-color: #e2e8e4;
-}
-
-.company-admin-dashboard .deadline-date {
-  background: var(--company-primary-tint);
-}
-
-.company-admin-dashboard .deadline-date strong {
-  color: var(--company-primary-hover);
-}
-
-.company-admin-dashboard a:focus-visible,
-.company-admin-dashboard button:focus-visible {
-  outline: 3px solid #86efac;
-  outline-offset: 3px;
-}
-
-@media (max-width: 768px) {
-  .company-admin-dashboard .sidebar {
-    padding: 18px 15px;
-  }
-
-  .company-admin-dashboard .sidebar-nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .company-admin-dashboard .sidebar-nav a {
-    min-width: 0;
-    padding: 10px;
-    font-size: 13px;
-  }
-}
-
-@media (max-width: 480px) {
-  .company-admin-dashboard .sidebar-nav {
-    grid-template-columns: 1fr;
-  }
-
-  .company-admin-dashboard .dashboard-profile {
-    white-space: normal;
-  }
-
-  .company-admin-dashboard .dashboard-header h1 {
-    font-size: 27px;
-  }
-
-  .company-admin-dashboard .dashboard-search {
-    padding: 20px;
-  }
-
-  .company-admin-dashboard .dashboard-search-button {
-    white-space: normal;
-  }
-}
 
   
 /* ========================================

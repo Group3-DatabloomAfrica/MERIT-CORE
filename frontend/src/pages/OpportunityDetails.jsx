@@ -682,7 +682,7 @@ export default function OpportunityDetails() {
                   gap: "6px",
                 }}
               >
-                <Star size={14} color="#ffb800" fill="#ffb800" />
+                <Star size={14} color="#F0AB00" fill="#F0AB00" />
                 Write Review
               </button>
             </div>
@@ -709,7 +709,7 @@ export default function OpportunityDetails() {
                 </div>
                 <div style={{ display: "flex", gap: "2px", margin: "6px 0 2px" }}>
                   {[1, 2, 3, 4, 5].map((s) => (
-                    <Star key={s} size={15} color="#ffb800" fill="#ffb800" />
+                    <Star key={s} size={15} color="#F0AB00" fill="#F0AB00" />
                   ))}
                 </div>
                 <span style={{ fontSize: "11px", color: "#7882a4" }}>Based on 42 reviews</span>
@@ -898,8 +898,8 @@ export default function OpportunityDetails() {
                 >
                   <Star
                     size={32}
-                    color="#ffb800"
-                    fill={star <= rating ? "#ffb800" : "transparent"}
+                    color="#F0AB00"
+                    fill={star <= rating ? "#F0AB00" : "transparent"}
                   />
                 </button>
               ))}

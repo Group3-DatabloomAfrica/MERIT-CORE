@@ -9,13 +9,13 @@
 
   /* Primary Vibrant Cobalt Blue Palette (from reference image) */
   --mc-color-brand: #14325C;
-  --mc-color-brand-hover: #0B2240;
-  --mc-color-brand-active: #0B2240;
+  --mc-color-brand-hover: #14325C;
+  --mc-color-brand-active: #14325C;
   --mc-color-brand-accent: #F0AB00;
   --mc-color-brand-sky: #F0AB00;
   --mc-color-brand-light: #EEF1F6;
   --mc-color-brand-subtle: #EEF1F6;
-  --mc-color-brand-navy: #0B2240;
+  --mc-color-brand-navy: #14325C;
 
   /* Pure White & Neutral Surfaces */
   --mc-color-surface: #ffffff;
@@ -31,13 +31,13 @@
   --mc-color-focus: #14325C;
 
   /* Accent & Status Colors (Warm Gold rating, Success Green, Danger Red) */
-  --mc-color-accent-yellow: #ffb800;
+  --mc-color-accent-yellow: #F0AB00;
   --mc-color-accent-yellow-bg: #fff8e6;
   --mc-color-verified: #14325C;
   --mc-color-verified-bg: #EEF1F6;
   --mc-color-success: #059669;
   --mc-color-success-bg: #ecfdf5;
-  --mc-color-warning: #ffb800;
+  --mc-color-warning: #F0AB00;
   --mc-color-warning-bg: #fff8e6;
   --mc-color-error: #ef4444;
   --mc-color-error-bg: #fef2f2;

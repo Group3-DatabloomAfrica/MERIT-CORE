@@ -289,7 +289,7 @@ export default function Notifications() {
                             width: "8px",
                             height: "8px",
                             borderRadius: "50%",
-                            background: "#ffb800",
+                            background: "#F0AB00",
                           }}
                         />
                       )}

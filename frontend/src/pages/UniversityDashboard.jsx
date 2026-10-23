@@ -105,7 +105,7 @@ export default function UniversityDashboard() {
 
           <div style={{ background: "#ffffff", padding: "24px", borderRadius: "18px", border: "1px solid #e8ecf8", boxShadow: "0 4px 14px rgba(20, 50, 92, 0.04)" }}>
             <span style={{ fontSize: "13px", fontWeight: "600", color: "#7882a4" }}>Market Alignment Score</span>
-            <div style={{ fontSize: "32px", fontWeight: "800", color: "#ffb800", marginTop: "8px" }}>
+            <div style={{ fontSize: "32px", fontWeight: "800", color: "#F0AB00", marginTop: "8px" }}>
               91%
             </div>
             <span style={{ fontSize: "12px", color: "#7882a4" }}>Aligned to Hubtel, Zeepay & Paystack demand</span>

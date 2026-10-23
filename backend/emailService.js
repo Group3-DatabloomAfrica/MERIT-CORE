@@ -31,4 +31,4 @@ async function sendVerificationEmail(email, verificationUrl) {
   });
 }
 
-module.exports = { sendVerificationEmail };
+module.exports = { sendVerificationEmail, transporter };

@@ -20,6 +20,9 @@ const authRoutes = require("./routes/auth");
 const skillsRoutes = require("./routes/skills");
 const verificationsRoutes = require("./routes/verifications");
 const applicationsRoutes = require("./routes/applications");
+const memberSurveyRoutes = require("./routes/memberSurvey");
+const hiringPartnerRegistrationRoutes = require("./routes/hiringPartnerRegistration");
+const contactRoutes = require("./routes/contact");
 
 // Register API routes
 app.use("/api/opportunities", opportunitiesRoutes);
@@ -30,6 +33,9 @@ app.use("/api/student-profiles", studentProfilesRoutes);
 app.use("/api/skills", skillsRoutes);
 app.use("/api/verifications", verificationsRoutes);
 app.use("/api/applications", applicationsRoutes);
+app.use("/api/member-survey", memberSurveyRoutes);
+app.use("/api/hiring-partner-registration", hiringPartnerRegistrationRoutes);
+app.use("/api/contact", contactRoutes);
 
 // Swagger API documentation
 const swaggerDocument = {

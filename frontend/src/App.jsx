@@ -4,6 +4,8 @@ import { Routes, Route } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
 import LandingPage from "./pages/LandingPage";
+import HowItWorks from "./pages/HowItWorks";
+import ContactUs from "./pages/ContactUs";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 
@@ -36,6 +38,8 @@ function App() {
       <Routes>
         {/* Public pages */}
       <Route path="/" element={<LandingPage />} />
+      <Route path="/how-it-works" element={<HowItWorks />} />
+      <Route path="/contact" element={<ContactUs />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
 

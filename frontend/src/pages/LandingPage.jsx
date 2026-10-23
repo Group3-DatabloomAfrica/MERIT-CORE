@@ -5,18 +5,18 @@ import {
   CheckCircle2,
   ShieldCheck,
   Code2,
-  Search,
-  ShoppingBag,
+  Mail,
+  User,
+  Building2,
   Menu,
   X,
-  Upload,
-  Target,
 } from "lucide-react";
 import "./LandingPage.css";
 
 export default function LandingPage() {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [registerModalOpen, setRegisterModalOpen] = useState(false);
 
   return (
     <div className="landing-page">
@@ -35,12 +35,8 @@ export default function LandingPage() {
             Home
           </Link>
 
-          <a href="#how-it-works" className="nav-item-link">
+          <Link to="/how-it-works" className="nav-item-link">
             How It Works
-          </a>
-
-          <Link to="/opportunities" className="nav-item-link">
-            Explore Roles
           </Link>
 
           <Link to="/signup" className="nav-item-link">
@@ -51,26 +47,26 @@ export default function LandingPage() {
         {/* Right: Slanted Brand Gold Wedge */}
         <div className="edumon-nav-right-wedge">
           <div className="wedge-actions">
+            <Link
+              to="/contact"
+              className="wedge-action-icon"
+              title="Contact Us"
+              aria-label="Contact Us"
+            >
+              <Mail size={19} strokeWidth={2.4} />
+            </Link>
+
+            <Link to="/login" className="btn-login-ghost">
+              Login
+            </Link>
+
             <button
               type="button"
-              className="wedge-action-icon"
-              title="Search opportunities"
-              onClick={() => navigate("/opportunities")}
+              className="btn-register-pill"
+              onClick={() => setRegisterModalOpen(true)}
             >
-              <Search size={19} strokeWidth={2.4} />
+              Register
             </button>
-
-            <Link
-              to="/saved"
-              className="wedge-action-icon"
-              title="Saved & Matched Roles"
-            >
-              <ShoppingBag size={19} strokeWidth={2.4} />
-            </Link>
-
-            <Link to="/login" className="btn-login-register">
-              Login / Register
-            </Link>
           </div>
         </div>
 
@@ -95,19 +91,12 @@ export default function LandingPage() {
           >
             Home
           </Link>
-          <a
-            href="#how-it-works"
+          <Link
+            to="/how-it-works"
             onClick={() => setMobileMenuOpen(false)}
             className="mobile-nav-link"
           >
             How It Works
-          </a>
-          <Link
-            to="/opportunities"
-            onClick={() => setMobileMenuOpen(false)}
-            className="mobile-nav-link"
-          >
-            Explore Roles
           </Link>
           <Link
             to="/signup"
@@ -116,14 +105,31 @@ export default function LandingPage() {
           >
             Hiring Partners
           </Link>
+          <Link
+            to="/contact"
+            onClick={() => setMobileMenuOpen(false)}
+            className="mobile-nav-link"
+          >
+            Contact Us
+          </Link>
           <div className="mobile-drawer-footer">
             <Link
               to="/login"
               onClick={() => setMobileMenuOpen(false)}
               className="mobile-login-btn"
             >
-              Login / Register
+              Login
             </Link>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setRegisterModalOpen(true);
+              }}
+              className="mobile-register-btn"
+            >
+              Register
+            </button>
           </div>
         </div>
       )}
@@ -203,36 +209,6 @@ export default function LandingPage() {
       </div>
 
       {/* =========================================================================
-          SECTION: HOW IT WORKS (Compact Row)
-          ========================================================================= */}
-      <section id="how-it-works" className="how-it-works-section">
-        <div className="how-it-works-container">
-          <div className="how-it-works-row">
-            <div className="how-it-works-item">
-              <div className="how-it-works-icon-box">
-                <Upload size={28} strokeWidth={2.2} />
-              </div>
-              <span className="how-it-works-label">Submit Evidence</span>
-            </div>
-
-            <div className="how-it-works-item">
-              <div className="how-it-works-icon-box">
-                <ShieldCheck size={28} strokeWidth={2.2} />
-              </div>
-              <span className="how-it-works-label">Get Verified</span>
-            </div>
-
-            <div className="how-it-works-item">
-              <div className="how-it-works-icon-box">
-                <Target size={28} strokeWidth={2.2} />
-              </div>
-              <span className="how-it-works-label">Match to Roles</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
           SECTION: FINAL CTA (Navy #081028)
           ========================================================================= */}
       <section className="final-cta-section">
@@ -258,54 +234,111 @@ export default function LandingPage() {
               <Logo height={44} href="/" />
             </div>
             <p className="wewire-footer-tagline">
-              Verifying real skills through evidence so employers can hire with confidence.
+              Proof-based hiring and verified skill certification for industry.
             </p>
           </div>
 
-          {/* Grid of Columns Below */}
-          <div className="wewire-footer-grid">
-            {/* Column 1: Platform */}
-            <div className="footer-col-links">
-              <h4 className="footer-heading">Platform</h4>
-              <Link to="/opportunities">Skill Verification</Link>
-              <Link to="/opportunities">Evidence-Based Hiring</Link>
-            </div>
+          <div className="footer-horizontal-divider"></div>
 
-            {/* Column 2: Industries */}
-            <div className="footer-col-links">
-              <h4 className="footer-heading">Industries</h4>
-              <Link to="/opportunities">Fintech</Link>
-              <Link to="/opportunities">Healthtech</Link>
-              <Link to="/opportunities">E-Commerce</Link>
-              <Link to="/opportunities">Payments</Link>
-              <Link to="/opportunities">SaaS</Link>
-            </div>
-
-            {/* Column 3: Explore */}
-            <div className="footer-col-links">
-              <h4 className="footer-heading">Explore</h4>
-              <Link to="/opportunities">Explore Roles</Link>
-              <a href="#how-it-works">How It Works</a>
-            </div>
-
-            {/* Column 4: Company */}
-            <div className="footer-col-links">
-              <h4 className="footer-heading">Company</h4>
-              <Link to="/signup">Hiring Partners</Link>
-              <Link to="/signup">Get Verified</Link>
-              <Link to="/login">Sign In</Link>
-            </div>
-          </div>
-
-          <div className="footer-horizontal-divider" />
-
-          <div className="footer-bottom-row">
-            <div className="footer-copyright">
-              &copy; {new Date().getFullYear()} MERIT-CORE. All Rights Reserved.
+          {/* Bottom Block: Minimal Clean Row */}
+          <div className="wewire-footer-bottom">
+            <span className="footer-copyright">
+              &copy; {new Date().getFullYear()} MERIT-CORE. All rights reserved.
+            </span>
+            <div className="wewire-footer-links">
+              <Link to="/signup" className="wewire-footer-link">
+                Hiring Partners
+              </Link>
             </div>
           </div>
         </div>
       </footer>
+
+      {/* =========================================================================
+          POPUP MODAL: REGISTER SELECTION (Member vs. Hiring Partner)
+          ========================================================================= */}
+      {registerModalOpen && (
+        <div
+          className="landing-modal-overlay"
+          onClick={() => setRegisterModalOpen(false)}
+        >
+          <div
+            className="landing-modal-dialog"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="register-modal-title"
+          >
+            <div className="landing-modal-header">
+              <div>
+                <h2 id="register-modal-title" className="landing-modal-title">
+                  Create Your Account
+                </h2>
+                <p className="landing-modal-subtitle">
+                  Choose how you would like to join MERIT-CORE:
+                </p>
+              </div>
+              <button
+                type="button"
+                className="landing-modal-close"
+                onClick={() => setRegisterModalOpen(false)}
+                aria-label="Close modal"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="landing-register-cards">
+              <button
+                type="button"
+                className="landing-register-card"
+                onClick={() => {
+                  setRegisterModalOpen(false);
+                  navigate("/signup");
+                }}
+              >
+                <div className="landing-register-card-icon">
+                  <User size={24} />
+                </div>
+                <div className="landing-register-card-text">
+                  <h3>Register as Member</h3>
+                  <p>
+                    For candidates, students, and professionals to verify skills
+                    through audited project code and get hired on merit.
+                  </p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                className="landing-register-card"
+                onClick={() => {
+                  setRegisterModalOpen(false);
+                  navigate("/signup");
+                }}
+              >
+                <div className="landing-register-card-icon">
+                  <Building2 size={24} />
+                </div>
+                <div className="landing-register-card-text">
+                  <h3>Register as Hiring Partner</h3>
+                  <p>
+                    For employers, recruiters, and companies looking to discover,
+                    benchmark, and hire pre-screened, verified talent.
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            <div className="landing-modal-footer">
+              <span>Already have an account?</span>{" "}
+              <Link to="/login" onClick={() => setRegisterModalOpen(false)}>
+                Sign In &rarr;
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -29,6 +29,7 @@ async function runMigration() {
     "add_email_verification.sql",
     "add_organization_memberships.sql",
     "003_merit_core_proof_schema.sql",
+    "004_product_pivot_schema.sql",
   ];
 
   try {

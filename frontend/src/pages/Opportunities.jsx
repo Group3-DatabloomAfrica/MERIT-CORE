@@ -177,7 +177,7 @@ export default function Opportunities() {
       {/* Blue Top Hero Banner (matching the mobile search screen in the screenshot) */}
       <div
         style={{
-          background: "linear-gradient(135deg, #14325C 0%, #0B2240 100%)",
+          background: "linear-gradient(135deg, #14325C 0%, #14325C 100%)",
           color: "#ffffff",
           padding: "32px 24px 44px",
           boxShadow: "0 10px 24px rgba(20, 50, 92, 0.15)",
@@ -273,7 +273,7 @@ export default function Opportunities() {
                 if (q) setSearch(q);
               }}
               style={{
-                background: "#ffb800",
+                background: "#F0AB00",
                 color: "#0e1326",
                 border: "none",
                 borderRadius: "9999px",
@@ -641,7 +641,7 @@ export default function Opportunities() {
                           gap: "4px",
                         }}
                       >
-                        <Sparkles size={12} color="#ffb800" />
+                        <Sparkles size={12} color="#F0AB00" />
                         Explainable Match
                       </span>
                     </div>

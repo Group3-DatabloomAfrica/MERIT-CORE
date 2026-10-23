@@ -68,7 +68,7 @@ export default function StudentDashboard() {
         {/* Welcome Banner */}
         <section
           style={{
-            background: "linear-gradient(135deg, #14325C 0%, #0B2240 100%)",
+            background: "linear-gradient(135deg, #14325C 0%, #14325C 100%)",
             borderRadius: "22px",
             padding: "36px 32px",
             color: "#ffffff",
@@ -167,7 +167,7 @@ export default function StudentDashboard() {
 
           <div style={{ background: "#ffffff", padding: "24px", borderRadius: "18px", border: "1px solid #e8ecf8", boxShadow: "0 4px 14px rgba(20, 50, 92, 0.04)" }}>
             <span style={{ fontSize: "13px", fontWeight: "600", color: "#7882a4" }}>Open Industry Roles</span>
-            <div style={{ fontSize: "32px", fontWeight: "800", color: "#ffb800", marginTop: "6px" }}>
+            <div style={{ fontSize: "32px", fontWeight: "800", color: "#F0AB00", marginTop: "6px" }}>
               {opportunities.length}
             </div>
             <span style={{ fontSize: "12px", color: "#7882a4" }}>Accra & Remote Hybrid</span>

@@ -143,7 +143,7 @@ export default function Profile() {
               style={{
                 width: "72px",
                 height: "72px",
-                background: "linear-gradient(135deg, #14325C 0%, #0B2240 100%)",
+                background: "linear-gradient(135deg, #14325C 0%, #14325C 100%)",
                 color: "#ffffff",
                 fontSize: "26px",
                 fontWeight: "800",
@@ -369,7 +369,7 @@ export default function Profile() {
                             background: "#EEF1F6",
                             borderRadius: "8px",
                             fontSize: "12px",
-                            color: "#0B2240",
+                            color: "#14325C",
                           }}
                         >
                           <strong>Faculty Sign-off:</strong> {s.verifier_notes}
