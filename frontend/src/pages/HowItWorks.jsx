@@ -33,7 +33,7 @@ export default function HowItWorks() {
   const faqs = [
     {
       q: "What is proof-based hiring and how does it differ from traditional CVs?",
-      a: "Traditional resumes rely on self-reported claims, keyword stuffing, and unverified credentials that force employers to guess. Proof-based hiring requires candidates to submit live project repositories, capstones, and deployed applications. These are independently evaluated by university faculty and industry engineers, giving employers verified evidence before interview scheduling.",
+      a: "Traditional resumes rely on self-reported claims and unverified credentials that force employers to guess. Proof-based hiring requires members to submit real project repositories, capstones, and deployed applications as Skill Proof. The MERIT-CORE team reviews this evidence directly, so Hiring Partners see verified, evidence-backed skills — not just claims.",
     },
     {
       q: "Who evaluates and certifies candidate code evidence?",
@@ -174,7 +174,7 @@ export default function HowItWorks() {
             <span className="hiw-tag">THE VERIFICATION PIPELINE</span>
             <h2>Four Steps from Code to Career</h2>
             <p>
-              Designed with university faculty and top engineering employers across Ghana.
+              A clear path from building real work to getting discovered by hiring partners.
             </p>
           </div>
 
@@ -185,11 +185,9 @@ export default function HowItWorks() {
               <div className="hiw-step-icon">
                 <FileCode size={26} />
               </div>
-              <h3>1. Submit Verifiable Evidence</h3>
+              <h3>1. Create Your Profile</h3>
               <p>
-                Members link authentic code repositories (GitHub, GitLab), capstones,
-                and deployed systems. Every submission includes commit history,
-                database schemas, and architectural context.
+                Members complete a short survey covering their background, skillset, and qualifications — then link real code repositories, capstone projects, or deployed systems as Skill Proof.
               </p>
               <div className="hiw-step-pill">
                 <Code2 size={13} />
@@ -203,15 +201,13 @@ export default function HowItWorks() {
               <div className="hiw-step-icon">
                 <ShieldCheck size={26} />
               </div>
-              <h3>2. Faculty & Industry Audit</h3>
+              <h3>2. Skill Proof Review</h3>
               <p>
-                Accredited university computer science faculty and industry evaluators
-                conduct structured code reviews against standardized competency rubrics,
-                inspecting structure, security, and scalability.
+                The MERIT-CORE team reviews submitted Skill Proof for authenticity, code quality, and real‑world functionality. No self‑claimed skills — only evidence.
               </p>
               <div className="hiw-step-pill">
                 <ShieldCheck size={13} />
-                <span>Standardized Rubrics • Faculty Sign-off</span>
+                <span>Human Reviewed • Authenticity Checked</span>
               </div>
             </div>
 
@@ -221,15 +217,13 @@ export default function HowItWorks() {
               <div className="hiw-step-icon">
                 <Award size={26} />
               </div>
-              <h3>3. Earn Certified Badges</h3>
+              <h3>3. Earn Verified Skill Status</h3>
               <p>
-                Approved skills receive Level 1 (Foundational) through Level 4 (Production-Ready)
-                certifications. Badges are anchored to the member profile with full audit
-                transparency.
+                Approved Skill Proof earns a Verified Skill badge on the member's profile, giving Hiring Partners clear, evidence‑backed confirmation of real ability.
               </p>
               <div className="hiw-step-pill">
                 <CheckCircle2 size={13} />
-                <span>Level 1 to 4 Badges • Tamper-Proof</span>
+                <span>Verified Skill Badge • Profile Boost</span>
               </div>
             </div>
 
@@ -239,15 +233,13 @@ export default function HowItWorks() {
               <div className="hiw-step-icon">
                 <Briefcase size={26} />
               </div>
-              <h3>4. Proof-Based Role Matching</h3>
+              <h3>4. Hiring Partner Discovery</h3>
               <p>
-                Employers post opportunities with clear required proficiency levels.
-                Our algorithm matches candidates on certified capabilities, allowing
-                employers to hire with total confidence.
+                Registered Hiring Partners browse verified member profiles to identify candidates whose proven skills match their roles.
               </p>
               <div className="hiw-step-pill">
                 <Layers size={13} />
-                <span>Explainable Matches • Fast Interviews</span>
+                <span>Curated Discovery • Real Profiles Only</span>
               </div>
             </div>
           </div>
