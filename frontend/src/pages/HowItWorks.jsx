@@ -37,11 +37,11 @@ export default function HowItWorks() {
     },
     {
       q: "Who evaluates and certifies candidate code evidence?",
-      a: "Submissions are reviewed by accredited university computer science faculty (including KNUST, University of Ghana Legon, and Ashesi) and vetted senior software engineers. Evaluators use standardized, transparent rubrics assessing code cleanliness, architecture, security, and real-world system design.",
+      a: "The MERIT-CORE team reviews submitted Skill Proof directly, checking for authenticity, functionality, and real-world code quality. As the platform grows, we plan to expand this into a broader review network — but every review today is a genuine human evaluation, not an automated or outsourced process.",
     },
     {
       q: "Is MERIT-CORE free for candidates, students, and job seekers?",
-      a: "Yes. Creating an account, submitting project evidence, receiving faculty audit feedback, earning verified skill badges, and matching with employers is completely free for individual members, students, and graduates.",
+      a: "Yes. Creating an account, completing your profile, submitting Skill Proof, and earning Verified Skill status is completely free for individual members, students, and graduates.",
     },
     {
       q: "What programming languages and technology stacks are supported?",
@@ -49,11 +49,11 @@ export default function HowItWorks() {
     },
     {
       q: "How do hiring partners discover and evaluate candidates?",
-      a: "Hiring partners (such as Hubtel, Zeepay, mPharma, and Paystack) post opportunities with specific required skill levels. The platform's algorithm computes an explainable match score based on certified evidence. Employers view the candidate's verified proof and can shortlist or invite them to interview with one click.",
+      a: "Registered Hiring Partners can browse member profiles that have earned Verified Skill status, reviewing real project evidence instead of self-reported resumes. MERIT-CORE does not currently use automated matching — Hiring Partners evaluate and reach out to candidates directly based on verified skills relevant to their roles.",
     },
     {
       q: "How is candidate code privacy and intellectual property protected?",
-      a: "Your project repositories remain your intellectual property. Submissions are reviewed under strict academic and evaluation confidentiality. Furthermore, your personal contact information is only shared with an employer when you explicitly apply or grant consent.",
+      a: "Your project repositories and submitted work remain your intellectual property. Submissions are reviewed confidentially by the MERIT-CORE team. Your personal contact information is only shared with a Hiring Partner when you've registered and your profile is made visible to them — never without your knowledge.",
     },
   ];
 
