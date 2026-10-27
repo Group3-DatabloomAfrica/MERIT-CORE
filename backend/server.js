@@ -15,6 +15,8 @@ app.use(express.json());
 const authRoutes = require("./routes/auth");
 const skillsRoutes = require("./routes/skills");
 const memberSurveyRoutes = require("./routes/memberSurvey");
+const presignupSurveyRoutes = require("./routes/presignupSurvey");
+const assessmentRoutes = require("./routes/assessments");
 const hiringPartnerRegistrationRoutes = require("./routes/hiringPartnerRegistration");
 const contactRoutes = require("./routes/contact");
 
@@ -22,6 +24,8 @@ const contactRoutes = require("./routes/contact");
 app.use("/api/auth", authRoutes);
 app.use("/api/skills", skillsRoutes);
 app.use("/api/member-survey", memberSurveyRoutes);
+app.use("/api/presignup-survey", presignupSurveyRoutes);
+app.use("/api/assessments", assessmentRoutes);
 app.use("/api/hiring-partner-registration", hiringPartnerRegistrationRoutes);
 app.use("/api/contact", contactRoutes);
 
@@ -40,8 +44,57 @@ const swaggerDocument = {
       description: "Local development server",
     },
   ],
-  // No REST paths are documented yet for the Phase 1 automated-assessment scope.
-  paths: {},
+  // Pre-signup survey endpoints (public — used before an account exists).
+  paths: {
+    "/api/presignup-survey": {
+      post: {
+        summary: "Record a pre-signup survey response",
+        tags: ["Pre-signup Survey"],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                required: ["status", "challenge"],
+                properties: {
+                  anonymous_session_id: { type: "string" },
+                  status: { type: "string" },
+                  challenge: { type: "string" },
+                  referral_source: { type: "string" },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          201: { description: "Survey response recorded" },
+          400: { description: "Invalid request" },
+          500: { description: "Server error" },
+        },
+      },
+    },
+    "/api/presignup-survey/{anonymous_session_id}": {
+      get: {
+        summary: "Get a pre-signup survey response by anonymous session id",
+        tags: ["Pre-signup Survey"],
+        parameters: [
+          {
+            name: "anonymous_session_id",
+            in: "path",
+            required: true,
+            schema: { type: "string" },
+            description: "Anonymous session identifier",
+          },
+        ],
+        responses: {
+          200: { description: "Survey response retrieved" },
+          404: { description: "Survey response not found" },
+          500: { description: "Server error" },
+        },
+      },
+    },
+  },
 };
 
 // Swagger documentation endpoint
