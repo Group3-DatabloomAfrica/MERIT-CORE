@@ -1,16 +1,11 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import {
   Bell,
   Briefcase,
   ShieldCheck,
   CheckCircle2,
-  FileCheck,
-  Clock,
-  ArrowRight,
-  Check,
-  Trash2,
   ArrowLeft,
 } from "lucide-react";
 
@@ -20,17 +15,6 @@ export default function Notifications() {
   const [filter, setFilter] = useState("all"); // all | unread | verifications | matches
   const [notifications, setNotifications] = useState([
     {
-      id: 1,
-      type: "match",
-      title: "Hubtel Ghana Matched Your Verified React Skill",
-      message:
-        "Your certified Level 3 React & Node.js skills match 92% of Hubtel's Junior Full-Stack Engineer requirements.",
-      time: "10m ago",
-      section: "TODAY",
-      unread: true,
-      opportunityId: 1,
-    },
-    {
       id: 2,
       type: "verification",
       title: "KNUST Faculty Verification Certified",
@@ -39,29 +23,6 @@ export default function Notifications() {
       time: "2h ago",
       section: "TODAY",
       unread: true,
-      opportunityId: null,
-    },
-    {
-      id: 3,
-      type: "match",
-      title: "New Role Added by Zeepay Ghana",
-      message:
-        "Mobile Application Developer (Flutter & Dart) role is open with 1-click proof shortlisting.",
-      time: "5h ago",
-      section: "TODAY",
-      unread: false,
-      opportunityId: 2,
-    },
-    {
-      id: 4,
-      type: "application",
-      title: "Application Successfully Received",
-      message:
-        "mPharma Engineering has received your verified skills portfolio and project evidence for Junior Data Analyst.",
-      time: "Yesterday",
-      section: "YESTERDAY",
-      unread: false,
-      opportunityId: 3,
     },
     {
       id: 5,
@@ -72,7 +33,6 @@ export default function Notifications() {
       time: "2 days ago",
       section: "YESTERDAY",
       unread: false,
-      opportunityId: null,
     },
   ]);
 
@@ -216,9 +176,6 @@ export default function Notifications() {
                 key={item.id}
                 onClick={() => {
                   markSingleAsRead(item.id);
-                  if (item.opportunityId) {
-                    navigate(`/opportunities/${item.opportunityId}`);
-                  }
                 }}
                 style={{
                   background: item.unread ? "#f8faff" : "#ffffff",
@@ -306,21 +263,6 @@ export default function Notifications() {
                   >
                     {item.message}
                   </p>
-
-                  {item.opportunityId && (
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "4px",
-                        fontSize: "12px",
-                        fontWeight: "700",
-                        color: "#14325C",
-                      }}
-                    >
-                      View Role Details &rarr;
-                    </span>
-                  )}
                 </div>
               </div>
             ))

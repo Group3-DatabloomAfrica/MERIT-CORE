@@ -10,18 +10,10 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 
 import StudentDashboard from "./pages/StudentDashboard";
-import Opportunities from "./pages/Opportunities";
-import Saved from "./pages/Saved";
-import OpportunityDetails from "./pages/OpportunityDetails";
-import Applications from "./pages/Applications";
-import Reminders from "./pages/Reminders";
 import Notifications from "./pages/Notifications";
 import Profile from "./pages/Profile";
 
 import ProviderDashboard from "./pages/ProviderDashboard";
-import ProviderOpportunities from "./pages/ProviderOpportunities";
-import CreateOpportunity from "./pages/CreateOpportunity";
-import ProviderApplications from "./pages/ProviderApplications";
 import ProviderProfile from "./pages/ProviderProfile";
 
 import AdminDashboard from "./pages/AdminDashboard";
@@ -49,46 +41,6 @@ function App() {
         element={
           <ProtectedRoute allowedRoles={["member", "student", "graduate"]}>
             <StudentDashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/opportunities"
-        element={
-          <ProtectedRoute>
-            <Opportunities />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/opportunities/:id"
-        element={
-          <ProtectedRoute>
-            <OpportunityDetails />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/saved"
-        element={
-          <ProtectedRoute allowedRoles={["member", "student", "graduate"]}>
-            <Saved />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/applications"
-        element={
-          <ProtectedRoute allowedRoles={["member", "student", "graduate"]}>
-            <Applications />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/reminders"
-        element={
-          <ProtectedRoute allowedRoles={["member", "student", "graduate"]}>
-            <Reminders />
           </ProtectedRoute>
         }
       />
@@ -123,30 +75,6 @@ function App() {
         element={
           <ProtectedRoute allowedRoles={["hiring_partner", "employer", "company_admin"]}>
             <ProviderProfile />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/provider/applications"
-        element={
-          <ProtectedRoute allowedRoles={["hiring_partner", "employer", "company_admin"]}>
-            <ProviderApplications />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/provider/create-opportunity"
-        element={
-          <ProtectedRoute allowedRoles={["hiring_partner", "employer", "company_admin"]}>
-            <CreateOpportunity />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/provider/opportunities"
-        element={
-          <ProtectedRoute allowedRoles={["hiring_partner", "employer", "company_admin"]}>
-            <ProviderOpportunities />
           </ProtectedRoute>
         }
       />

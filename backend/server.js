@@ -12,27 +12,19 @@ app.use(cors());
 app.use(express.json());
 
 // Import route files
-const opportunitiesRoutes = require("./routes/opportunities");
-const savedOpportunitiesRoutes = require("./routes/savedOpportunities");
-const remindersRoutes = require("./routes/reminders");
 const studentProfilesRoutes = require("./routes/studentProfiles");
 const authRoutes = require("./routes/auth");
 const skillsRoutes = require("./routes/skills");
 const verificationsRoutes = require("./routes/verifications");
-const applicationsRoutes = require("./routes/applications");
 const memberSurveyRoutes = require("./routes/memberSurvey");
 const hiringPartnerRegistrationRoutes = require("./routes/hiringPartnerRegistration");
 const contactRoutes = require("./routes/contact");
 
 // Register API routes
-app.use("/api/opportunities", opportunitiesRoutes);
-app.use("/api/saved-opportunities", savedOpportunitiesRoutes);
-app.use("/api/reminders", remindersRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/student-profiles", studentProfilesRoutes);
 app.use("/api/skills", skillsRoutes);
 app.use("/api/verifications", verificationsRoutes);
-app.use("/api/applications", applicationsRoutes);
 app.use("/api/member-survey", memberSurveyRoutes);
 app.use("/api/hiring-partner-registration", hiringPartnerRegistrationRoutes);
 app.use("/api/contact", contactRoutes);
@@ -44,7 +36,7 @@ const swaggerDocument = {
     title: "MERIT-CORE API",
     version: "1.0.0",
     description:
-      "API for managing opportunities, saved opportunities, reminders, and student profiles.",
+      "API for managing accounts, student profiles, skills, verifications, and partner enquiries.",
   },
   servers: [
     {
@@ -53,201 +45,6 @@ const swaggerDocument = {
     },
   ],
   paths: {
-    "/api/opportunities": {
-      get: {
-        summary: "Get all opportunities",
-        tags: ["Opportunities"],
-        responses: {
-          200: { description: "List of opportunities" },
-          500: { description: "Server error" },
-        },
-      },
-      post: {
-        summary: "Create an opportunity",
-        tags: ["Opportunities"],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: {
-                type: "object",
-                properties: {
-                  title: { type: "string" },
-                  description: { type: "string" },
-                  organization_id: { type: "integer" },
-                  deadline: { type: "string", format: "date" },
-                  location: { type: "string" },
-                  type: { type: "string" },
-                  eligibility: { type: "string" },
-                  application_link: { type: "string" },
-                },
-              },
-            },
-          },
-        },
-        responses: {
-          201: { description: "Opportunity created" },
-          400: { description: "Invalid request" },
-          500: { description: "Server error" },
-        },
-      },
-    },
-    "/api/opportunities/{id}": {
-      parameters: [
-        {
-          name: "id",
-          in: "path",
-          required: true,
-          schema: { type: "integer" },
-          description: "Opportunity ID",
-        },
-      ],
-      get: {
-        summary: "Get an opportunity by ID",
-        tags: ["Opportunities"],
-        responses: {
-          200: { description: "Opportunity found" },
-          404: { description: "Opportunity not found" },
-          500: { description: "Server error" },
-        },
-      },
-      put: {
-        summary: "Update an opportunity",
-        tags: ["Opportunities"],
-        responses: {
-          200: { description: "Opportunity updated" },
-          404: { description: "Opportunity not found" },
-          500: { description: "Server error" },
-        },
-      },
-      delete: {
-        summary: "Delete an opportunity",
-        tags: ["Opportunities"],
-        responses: {
-          200: { description: "Opportunity deleted" },
-          404: { description: "Opportunity not found" },
-          500: { description: "Server error" },
-        },
-      },
-    },
-    "/api/saved-opportunities": {
-      get: {
-        summary: "Get saved opportunities",
-        tags: ["Saved Opportunities"],
-        responses: {
-          200: { description: "List of saved opportunities" },
-          500: { description: "Server error" },
-        },
-      },
-      post: {
-        summary: "Save an opportunity",
-        tags: ["Saved Opportunities"],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: {
-                type: "object",
-                required: ["user_id", "opportunity_id"],
-                properties: {
-                  user_id: { type: "integer" },
-                  opportunity_id: { type: "integer" },
-                },
-              },
-            },
-          },
-        },
-        responses: {
-          201: { description: "Opportunity saved" },
-          400: { description: "Invalid request" },
-          500: { description: "Server error" },
-        },
-      },
-    },
-    "/api/saved-opportunities/{id}": {
-      parameters: [
-        {
-          name: "id",
-          in: "path",
-          required: true,
-          schema: { type: "integer" },
-          description: "Saved opportunity ID",
-        },
-      ],
-      delete: {
-        summary: "Remove a saved opportunity",
-        tags: ["Saved Opportunities"],
-        responses: {
-          200: { description: "Saved opportunity removed" },
-          404: { description: "Saved opportunity not found" },
-          500: { description: "Server error" },
-        },
-      },
-    },
-    "/api/reminders": {
-      get: {
-        summary: "Get reminders",
-        tags: ["Reminders"],
-        responses: {
-          200: { description: "Get reminders" },
-          500: { description: "Server error" },
-        },
-      },
-      post: {
-        summary: "Create a reminder",
-        tags: ["Reminders"],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: {
-                type: "object",
-                properties: {
-                  user_id: { type: "integer" },
-                  opportunity_id: { type: "integer" },
-                  reminder_date: { type: "string", format: "date-time" },
-                  message: { type: "string" },
-                },
-              },
-            },
-          },
-        },
-        responses: {
-          201: { description: "Reminder created" },
-          400: { description: "Invalid request" },
-          500: { description: "Server error" },
-        },
-      },
-    },
-    "/api/reminders/{reminderId}": {
-      parameters: [
-        {
-          name: "reminderId",
-          in: "path",
-          required: true,
-          schema: { type: "integer" },
-          description: "Reminder ID",
-        },
-      ],
-      put: {
-        summary: "Update a reminder",
-        tags: ["Reminders"],
-        responses: {
-          200: { description: "Reminder updated" },
-          404: { description: "Reminder not found" },
-          500: { description: "Server error" },
-        },
-      },
-      delete: {
-        summary: "Delete a reminder",
-        tags: ["Reminders"],
-        responses: {
-          200: { description: "Reminder deleted" },
-          404: { description: "Reminder not found" },
-          500: { description: "Server error" },
-        },
-      },
-    },
     "/api/student-profiles/{userId}": {
       parameters: [
         {
@@ -360,9 +157,6 @@ app.get("/", (req, res) => {
         <ul>
           <li><a href="/api-docs">API documentation (Swagger)</a></li>
           <li><a href="/api/test-db">Test database connection</a></li>
-          <li><a href="/api/opportunities">Opportunities</a></li>
-          <li><a href="/api/saved-opportunities">Saved opportunities</a></li>
-          <li><a href="/api/reminders">Reminders</a></li>
         </ul>
       </body>
     </html>

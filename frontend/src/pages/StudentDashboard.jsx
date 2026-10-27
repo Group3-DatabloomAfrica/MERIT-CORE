@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { MapPin } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { getCurrentUser, apiFetch } from "../lib/api";
 
@@ -9,49 +8,20 @@ export default function StudentDashboard() {
   const firstName = user?.full_name ? user.full_name.split(" ")[0] : "Member";
 
   const [skills, setSkills] = useState([]);
-  const [opportunities, setOpportunities] = useState([]);
-  const [applications, setApplications] = useState([]);
-  const [savedCount, setSavedCount] = useState(0);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        setLoading(true);
         if (!user?.id) return;
 
-        const [skillsRes, oppsRes, appsRes, savedRes] = await Promise.all([
-          apiFetch(`/skills/member/${user.id}`),
-          apiFetch("/opportunities"),
-          apiFetch("/applications/my"),
-          apiFetch("/saved-opportunities")
-        ]);
+        const skillsRes = await apiFetch(`/skills/member/${user.id}`);
 
         if (skillsRes.ok) {
           const sData = await skillsRes.json();
           if (sData.success) setSkills(sData.skills || []);
         }
-
-        if (oppsRes.ok) {
-          const oData = await oppsRes.json();
-          setOpportunities(Array.isArray(oData) ? oData.slice(0, 4) : []);
-        }
-
-        if (appsRes.ok) {
-          const aData = await appsRes.json();
-          if (aData.success) setApplications(aData.applications || []);
-        }
-
-        if (savedRes.ok) {
-          const svData = await savedRes.json();
-          if (svData.success && Array.isArray(svData.opportunities)) {
-            setSavedCount(svData.opportunities.length);
-          }
-        }
       } catch (err) {
         console.error("Dashboard data load error:", err);
-      } finally {
-        setLoading(false);
       }
     };
 
@@ -101,7 +71,7 @@ export default function StudentDashboard() {
               Welcome back, {firstName}
             </h1>
             <p style={{ fontSize: "16px", color: "#EEF1F6", margin: 0, maxWidth: "600px", lineHeight: "1.5" }}>
-              Your verified skills are matched directly against live career roles at top Ghanaian employers like Hubtel, Zeepay, and mPharma.
+              Your verified skills are the core of your profile. Keep your evidence and university sign-offs up to date.
             </p>
           </div>
 
@@ -121,21 +91,6 @@ export default function StudentDashboard() {
             >
               + Submit Project Evidence
             </Link>
-            <Link
-              to="/opportunities"
-              style={{
-                background: "rgba(255, 255, 255, 0.15)",
-                color: "#ffffff",
-                textDecoration: "none",
-                padding: "12px 24px",
-                borderRadius: "9999px",
-                fontSize: "14px",
-                fontWeight: "700",
-                border: "1px solid rgba(255, 255, 255, 0.3)",
-              }}
-            >
-              Explore Roles &rarr;
-            </Link>
           </div>
         </section>
 
@@ -148,30 +103,26 @@ export default function StudentDashboard() {
             </div>
             <span style={{ fontSize: "12px", color: "#059669", fontWeight: "600" }}>University sign-off verified</span>
           </div>
+        </section>
 
-          <div style={{ background: "#ffffff", padding: "24px", borderRadius: "18px", border: "1px solid #e8ecf8", boxShadow: "0 4px 14px rgba(20, 50, 92, 0.04)" }}>
-            <span style={{ fontSize: "13px", fontWeight: "600", color: "#7882a4" }}>Active Applications</span>
-            <div style={{ fontSize: "32px", fontWeight: "800", color: "#0e1326", marginTop: "6px" }}>
-              {applications.length}
-            </div>
-            <span style={{ fontSize: "12px", color: "#7882a4" }}>Consent-based submissions</span>
-          </div>
-
-          <div style={{ background: "#ffffff", padding: "24px", borderRadius: "18px", border: "1px solid #e8ecf8", boxShadow: "0 4px 14px rgba(20, 50, 92, 0.04)" }}>
-            <span style={{ fontSize: "13px", fontWeight: "600", color: "#7882a4" }}>Saved Roles</span>
-            <div style={{ fontSize: "32px", fontWeight: "800", color: "#0e1326", marginTop: "6px" }}>
-              {savedCount}
-            </div>
-            <span style={{ fontSize: "12px", color: "#7882a4" }}>Bookmarked for review</span>
-          </div>
-
-          <div style={{ background: "#ffffff", padding: "24px", borderRadius: "18px", border: "1px solid #e8ecf8", boxShadow: "0 4px 14px rgba(20, 50, 92, 0.04)" }}>
-            <span style={{ fontSize: "13px", fontWeight: "600", color: "#7882a4" }}>Open Industry Roles</span>
-            <div style={{ fontSize: "32px", fontWeight: "800", color: "#F0AB00", marginTop: "6px" }}>
-              {opportunities.length}
-            </div>
-            <span style={{ fontSize: "12px", color: "#7882a4" }}>Accra & Remote Hybrid</span>
-          </div>
+        {/* Rebuild Notice */}
+        <section
+          style={{
+            background: "#ffffff",
+            borderRadius: "20px",
+            border: "1px solid #e8ecf8",
+            padding: "40px 28px",
+            textAlign: "center",
+            boxShadow: "0 8px 24px rgba(20, 50, 92, 0.04)",
+            marginBottom: "36px",
+          }}
+        >
+          <h2 style={{ fontSize: "20px", fontWeight: "800", color: "#0e1326", margin: "0 0 8px 0" }}>
+            Your dashboard is being rebuilt for the new skill-verification flow — coming soon
+          </h2>
+          <p style={{ fontSize: "14px", color: "#7882a4", margin: 0 }}>
+            Role matching and application tracking will return here once the verified-skill experience is complete.
+          </p>
         </section>
 
         {/* Verified Skills Showcase */}
@@ -263,112 +214,6 @@ export default function StudentDashboard() {
               ))}
             </div>
           )}
-        </section>
-
-        {/* Recommended Career Opportunities Section */}
-        <section
-          style={{
-            background: "#ffffff",
-            borderRadius: "20px",
-            border: "1px solid #e8ecf8",
-            padding: "28px",
-            boxShadow: "0 8px 24px rgba(20, 50, 92, 0.04)",
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
-            <div>
-              <h2 style={{ fontSize: "20px", fontWeight: "800", color: "#0e1326", margin: 0 }}>
-                Matched Career Roles at Ghana's Top Tech Firms
-              </h2>
-              <p style={{ fontSize: "14px", color: "#7882a4", margin: "4px 0 0" }}>
-                Jobs with structured skill requirements that match your certified profile.
-              </p>
-            </div>
-            <Link
-              to="/opportunities"
-              style={{ color: "#14325C", fontSize: "14px", fontWeight: "700", textDecoration: "none" }}
-            >
-              View All ({opportunities.length}) &rarr;
-            </Link>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "20px" }}>
-            {opportunities.map((opp) => (
-              <div
-                key={opp.id}
-                style={{
-                  border: "1px solid #e8ecf8",
-                  borderRadius: "16px",
-                  padding: "20px",
-                  background: "#ffffff",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  transition: "transform 150ms ease, box-shadow 150ms ease",
-                }}
-              >
-                <div>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "10px" }}>
-                    <span style={{ fontSize: "11px", fontWeight: "700", background: "#EEF1F6", color: "#14325C", padding: "3px 8px", borderRadius: "9999px" }}>
-                      {opp.opportunity_type}
-                    </span>
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "12px", color: "#7882a4" }}>
-                      <MapPin size={13} color="#7882a4" /> {opp.location}
-                    </span>
-                  </div>
-
-                  <h3 style={{ fontSize: "17px", fontWeight: "800", color: "#0e1326", margin: "0 0 6px 0" }}>
-                    {opp.title}
-                  </h3>
-
-                  <div style={{ fontSize: "14px", fontWeight: "700", color: "#14325C", marginBottom: "12px" }}>
-                    {opp.organization}
-                  </div>
-
-                  {Array.isArray(opp.required_skills) && opp.required_skills.length > 0 && (
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "16px" }}>
-                      {opp.required_skills.map((sk) => (
-                        <span
-                          key={sk.skill_id}
-                          style={{
-                            background: "#f8f9fe",
-                            color: "#2a324b",
-                            border: "1px solid #e8ecf8",
-                            fontSize: "11px",
-                            fontWeight: "600",
-                            padding: "2px 8px",
-                            borderRadius: "9999px",
-                          }}
-                        >
-                          {sk.skill_name} (L{sk.required_level})
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <div style={{ marginTop: "16px", paddingTop: "12px", borderTop: "1px solid #f1f4fa", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <Link
-                    to={`/opportunities/${opp.id}`}
-                    style={{
-                      background: "#14325C",
-                      color: "#ffffff",
-                      textDecoration: "none",
-                      padding: "8px 18px",
-                      borderRadius: "9999px",
-                      fontSize: "13px",
-                      fontWeight: "700",
-                      width: "100%",
-                      textAlign: "center",
-                      boxShadow: "0 4px 10px rgba(20, 50, 92, 0.2)",
-                    }}
-                  >
-                    View Match & Apply
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
         </section>
       </main>
     </div>

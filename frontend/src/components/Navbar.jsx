@@ -4,18 +4,10 @@ import { getCurrentUser, clearSession, saveSession, apiFetch } from "../lib/api"
 import Logo from "./Logo";
 import {
   LayoutDashboard,
-  Briefcase,
   ShieldCheck,
-  FileText,
-  Bookmark,
   Bell,
-  PlusCircle,
-  Users,
   FileCheck2,
-  TrendingUp,
   LogOut,
-  Sparkles,
-  Search,
   User,
   Home,
   Menu,
@@ -68,10 +60,6 @@ export default function Navbar() {
                   <Home size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
                   Home
                 </Link>
-                <Link to="/opportunities" className={`mc-nav-item ${isActive("/opportunities") ? "active" : ""}`}>
-                  <Briefcase size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
-                  Explore Jobs
-                </Link>
                 <Link to="/login" className={`mc-nav-item ${isActive("/login") ? "active" : ""}`}>
                   Log In
                 </Link>
@@ -82,21 +70,9 @@ export default function Navbar() {
                   <LayoutDashboard size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
                   Dashboard
                 </Link>
-                <Link to="/opportunities" className={`mc-nav-item ${isActive("/opportunities") ? "active" : ""}`}>
-                  <Briefcase size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
-                  Matched Jobs
-                </Link>
                 <Link to="/profile" className={`mc-nav-item ${isActive("/profile") ? "active" : ""}`}>
                   <ShieldCheck size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
                   Verified Skills
-                </Link>
-                <Link to="/applications" className={`mc-nav-item ${isActive("/applications") ? "active" : ""}`}>
-                  <FileText size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
-                  Applications
-                </Link>
-                <Link to="/saved" className={`mc-nav-item ${isActive("/saved") ? "active" : ""}`}>
-                  <Bookmark size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
-                  Saved
                 </Link>
               </>
             ) : isPartner ? (
@@ -105,18 +81,6 @@ export default function Navbar() {
                   <LayoutDashboard size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
                   Overview
                 </Link>
-                <Link to="/provider/create-opportunity" className={`mc-nav-item ${isActive("/provider/create-opportunity") ? "active" : ""}`}>
-                  <PlusCircle size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
-                  Post Role
-                </Link>
-                <Link to="/provider/opportunities" className={`mc-nav-item ${isActive("/provider/opportunities") ? "active" : ""}`}>
-                  <Briefcase size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
-                  Postings
-                </Link>
-                <Link to="/provider/applications" className={`mc-nav-item ${isActive("/provider/applications") ? "active" : ""}`}>
-                  <Users size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
-                  Shortlists
-                </Link>
               </>
             ) : isUniversity ? (
               <>
@@ -124,18 +88,11 @@ export default function Navbar() {
                   <FileCheck2 size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
                   Audit Queue
                 </Link>
-                <Link to="/opportunities" className={`mc-nav-item ${isActive("/opportunities") ? "active" : ""}`}>
-                  <TrendingUp size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
-                  Market Demand
-                </Link>
               </>
             ) : (
               <>
                 <Link to="/admin" className={`mc-nav-item ${isActive("/admin") ? "active" : ""}`}>
                   Admin Portal
-                </Link>
-                <Link to="/opportunities" className={`mc-nav-item ${isActive("/opportunities") ? "active" : ""}`}>
-                  All Roles
                 </Link>
               </>
             )}
@@ -261,54 +218,6 @@ export default function Navbar() {
         >
           <Home size={20} />
           <span>Home</span>
-        </Link>
-        <Link
-          to="/opportunities"
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            textDecoration: "none",
-            gap: "3px",
-            color: isActive("/opportunities") ? "#14325C" : "#7882a4",
-            fontSize: "11px",
-            fontWeight: "700",
-          }}
-        >
-          <Search size={20} />
-          <span>Explore</span>
-        </Link>
-        <Link
-          to="/saved"
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            textDecoration: "none",
-            gap: "3px",
-            color: isActive("/saved") ? "#14325C" : "#7882a4",
-            fontSize: "11px",
-            fontWeight: "700",
-          }}
-        >
-          <Bookmark size={20} />
-          <span>Saved</span>
-        </Link>
-        <Link
-          to={isPartner ? "/provider/applications" : "/applications"}
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            textDecoration: "none",
-            gap: "3px",
-            color: isActive("/applications") || isActive("/provider/applications") ? "#14325C" : "#7882a4",
-            fontSize: "11px",
-            fontWeight: "700",
-          }}
-        >
-          <FileText size={20} />
-          <span>Apps</span>
         </Link>
         <Link
           to={user ? "/profile" : "/login"}
