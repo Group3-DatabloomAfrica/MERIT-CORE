@@ -17,6 +17,9 @@ const skillsRoutes = require("./routes/skills");
 const memberSurveyRoutes = require("./routes/memberSurvey");
 const presignupSurveyRoutes = require("./routes/presignupSurvey");
 const assessmentRoutes = require("./routes/assessments");
+const roleArchetypeRoutes = require("./routes/roleArchetypes");
+const skillPassportRoutes = require("./routes/skillPassport");
+const consentRoutes = require("./routes/consent");
 const hiringPartnerRegistrationRoutes = require("./routes/hiringPartnerRegistration");
 const contactRoutes = require("./routes/contact");
 
@@ -26,6 +29,9 @@ app.use("/api/skills", skillsRoutes);
 app.use("/api/member-survey", memberSurveyRoutes);
 app.use("/api/presignup-survey", presignupSurveyRoutes);
 app.use("/api/assessments", assessmentRoutes);
+app.use("/api/role-archetypes", roleArchetypeRoutes);
+app.use("/api/passport", skillPassportRoutes);
+app.use("/api/consent", consentRoutes);
 app.use("/api/hiring-partner-registration", hiringPartnerRegistrationRoutes);
 app.use("/api/contact", contactRoutes);
 

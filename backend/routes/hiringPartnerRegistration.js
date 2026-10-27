@@ -28,7 +28,16 @@ router.use((req, res, next) => {
  */
 router.post("/", async (req, res) => {
   try {
-    const { company_name, registrant_name, email, location, website } = req.body;
+    const {
+      company_name,
+      registrant_name,
+      email,
+      location,
+      website,
+      industry,
+      company_size,
+      contact_title,
+    } = req.body;
 
     // Validate required fields
     const missing = [];
@@ -51,15 +60,21 @@ router.post("/", async (req, res) => {
         email,
         location,
         website,
+        industry,
+        company_size,
+        contact_title,
         updated_at
       )
-      VALUES ($1, $2, $3, $4, $5, $6, NOW())
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NOW())
       ON CONFLICT (user_id) DO UPDATE SET
         company_name = EXCLUDED.company_name,
         registrant_name = EXCLUDED.registrant_name,
         email = EXCLUDED.email,
         location = EXCLUDED.location,
         website = EXCLUDED.website,
+        industry = EXCLUDED.industry,
+        company_size = EXCLUDED.company_size,
+        contact_title = EXCLUDED.contact_title,
         updated_at = NOW()
       RETURNING *;
     `;
@@ -71,6 +86,9 @@ router.post("/", async (req, res) => {
       email.trim(),
       location ? location.trim() : null,
       website ? website.trim() : null,
+      industry ? industry.trim() : null,
+      company_size ? company_size.trim() : null,
+      contact_title ? contact_title.trim() : null,
     ];
 
     const result = await pool.query(query, values);
