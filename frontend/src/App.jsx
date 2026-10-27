@@ -20,7 +20,6 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AdminUsers from "./pages/AdminUsers";
 import AdminProviders from "./pages/AdminProviders";
 import AdminOpportunities from "./pages/AdminOpportunities";
-import UniversityDashboard from "./pages/UniversityDashboard";
 
 import ProtectedRoute from "./lib/ProtectedRoute";
 
@@ -75,16 +74,6 @@ function App() {
         element={
           <ProtectedRoute allowedRoles={["hiring_partner", "employer", "company_admin"]}>
             <ProviderProfile />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* University Admin / Institutional Verifier pages */}
-      <Route
-        path="/university"
-        element={
-          <ProtectedRoute allowedRoles={["university_admin", "platform_admin"]}>
-            <UniversityDashboard />
           </ProtectedRoute>
         }
       />

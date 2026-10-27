@@ -6,7 +6,6 @@ import {
   LayoutDashboard,
   ShieldCheck,
   Bell,
-  FileCheck2,
   LogOut,
   User,
   Home,
@@ -84,10 +83,7 @@ export default function Navbar() {
               </>
             ) : isUniversity ? (
               <>
-                <Link to="/university" className={`mc-nav-item ${isActive("/university") ? "active" : ""}`}>
-                  <FileCheck2 size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
-                  Audit Queue
-                </Link>
+                {/* University verification workflow removed for Phase 1 scope */}
               </>
             ) : (
               <>
@@ -204,14 +200,14 @@ export default function Navbar() {
         }}
       >
         <Link
-          to={isPartner ? "/provider" : isUniversity ? "/university" : "/dashboard"}
+          to={isPartner ? "/provider" : "/dashboard"}
           style={{
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             textDecoration: "none",
             gap: "3px",
-            color: isActive("/dashboard") || isActive("/provider") || isActive("/university") ? "#14325C" : "#7882a4",
+            color: isActive("/dashboard") || isActive("/provider") ? "#14325C" : "#7882a4",
             fontSize: "11px",
             fontWeight: "700",
           }}

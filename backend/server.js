@@ -12,19 +12,15 @@ app.use(cors());
 app.use(express.json());
 
 // Import route files
-const studentProfilesRoutes = require("./routes/studentProfiles");
 const authRoutes = require("./routes/auth");
 const skillsRoutes = require("./routes/skills");
-const verificationsRoutes = require("./routes/verifications");
 const memberSurveyRoutes = require("./routes/memberSurvey");
 const hiringPartnerRegistrationRoutes = require("./routes/hiringPartnerRegistration");
 const contactRoutes = require("./routes/contact");
 
 // Register API routes
 app.use("/api/auth", authRoutes);
-app.use("/api/student-profiles", studentProfilesRoutes);
 app.use("/api/skills", skillsRoutes);
-app.use("/api/verifications", verificationsRoutes);
 app.use("/api/member-survey", memberSurveyRoutes);
 app.use("/api/hiring-partner-registration", hiringPartnerRegistrationRoutes);
 app.use("/api/contact", contactRoutes);
@@ -36,7 +32,7 @@ const swaggerDocument = {
     title: "MERIT-CORE API",
     version: "1.0.0",
     description:
-      "API for managing accounts, student profiles, skills, verifications, and partner enquiries.",
+      "API for managing accounts, skills, automated assessments, and partner enquiries.",
   },
   servers: [
     {
@@ -44,88 +40,8 @@ const swaggerDocument = {
       description: "Local development server",
     },
   ],
-  paths: {
-    "/api/student-profiles/{userId}": {
-      parameters: [
-        {
-          name: "userId",
-          in: "path",
-          required: true,
-          schema: { type: "integer" },
-          description: "Student user ID",
-        },
-      ],
-      get: {
-        summary: "Get a student profile",
-        tags: ["Student Profiles"],
-        responses: {
-          200: { description: "Student profile retrieved" },
-          404: { description: "Student profile not found" },
-          500: { description: "Server error" },
-        },
-      },
-      put: {
-        summary: "Update a student profile",
-        tags: ["Student Profiles"],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: {
-                type: "object",
-                properties: {
-                  institution: { type: "string" },
-                  field_of_study: { type: "string" },
-                  study_level: { type: "string" },
-                  graduation_year: { type: "integer" },
-                  gpa: { type: "number" },
-                  skills: { type: "array", items: { type: "string" } },
-                  interests: { type: "array", items: { type: "string" } },
-                },
-              },
-            },
-          },
-        },
-        responses: {
-          200: { description: "Student profile updated" },
-          404: { description: "Student profile not found" },
-          500: { description: "Server error" },
-        },
-      },
-    },
-    "/api/student-profiles": {
-      post: {
-        summary: "Create a student profile",
-        tags: ["Student Profiles"],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: {
-                type: "object",
-                required: ["user_id"],
-                properties: {
-                  user_id: { type: "integer" },
-                  institution: { type: "string" },
-                  field_of_study: { type: "string" },
-                  study_level: { type: "string" },
-                  graduation_year: { type: "integer" },
-                  gpa: { type: "number" },
-                  skills: { type: "array", items: { type: "string" } },
-                  interests: { type: "array", items: { type: "string" } },
-                },
-              },
-            },
-          },
-        },
-        responses: {
-          201: { description: "Student profile created" },
-          400: { description: "Invalid request" },
-          500: { description: "Server error" },
-        },
-      },
-    },
-  },
+  // No REST paths are documented yet for the Phase 1 automated-assessment scope.
+  paths: {},
 };
 
 // Swagger documentation endpoint
