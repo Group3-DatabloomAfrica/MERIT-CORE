@@ -151,7 +151,7 @@ export default function LandingPage() {
               <div className="hero-button-row">
                 <span className="hero-cta-statement">Let&apos;s dive in</span>
                 <span className="hero-cta-arrow" aria-hidden="true">→</span>
-                <Link to="/signup" className="btn-primary-gold">
+                <Link to="/get-started" className="btn-primary-gold">
                   Perform a Survey
                 </Link>
               </div>
@@ -228,7 +228,7 @@ export default function LandingPage() {
                 Complete a short profile survey, submit real project evidence as Skill Proof,
                 and earn Verified Skill status to get discovered by Hiring Partners.
               </p>
-              <Link to="/signup" className="journey-path-link">
+              <Link to="/get-started" className="journey-path-link">
                 Get Started &rarr;
               </Link>
             </div>
@@ -344,7 +344,7 @@ export default function LandingPage() {
                 className="landing-register-card"
                 onClick={() => {
                   setRegisterModalOpen(false);
-                  navigate("/signup");
+                  navigate("/get-started");
                 }}
               >
                 <div className="landing-register-card-icon">

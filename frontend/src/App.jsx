@@ -8,6 +8,8 @@ import HowItWorks from "./pages/HowItWorks";
 import ContactUs from "./pages/ContactUs";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import PresignupSurvey from "./pages/PresignupSurvey";
+import ProfileSetup from "./pages/ProfileSetup";
 
 import StudentDashboard from "./pages/StudentDashboard";
 import Notifications from "./pages/Notifications";
@@ -33,8 +35,17 @@ function App() {
       <Route path="/contact" element={<ContactUs />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
+      <Route path="/get-started" element={<PresignupSurvey />} />
 
       {/* Member pages */}
+      <Route
+        path="/profile-setup"
+        element={
+          <ProtectedRoute allowedRoles={["member", "student", "graduate"]}>
+            <ProfileSetup />
+          </ProtectedRoute>
+        }
+      />
       <Route
         path="/dashboard"
         element={
