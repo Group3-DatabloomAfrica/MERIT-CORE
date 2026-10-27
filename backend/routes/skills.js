@@ -310,4 +310,34 @@ router.patch("/claim/:member_skill_id", authenticateToken, requireMember, async 
   }
 });
 
+// DELETE a member's skill claim (ownership-enforced). Member can remove any
+// of their own claims regardless of tier (declared or verified).
+router.delete("/claim/:member_skill_id", authenticateToken, requireMember, async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const claimId = req.params.member_skill_id;
+
+    const result = await pool.query(
+      `DELETE FROM member_skills WHERE id = $1 AND user_id = $2
+       RETURNING id`,
+      [claimId, userId]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Skill claim not found or not owned by you."
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Skill claim removed."
+    });
+  } catch (error) {
+    console.error("DELETE /skills/claim/:member_skill_id error:", error);
+    return res.status(500).json({ success: false, message: "Failed to remove skill claim." });
+  }
+});
+
 module.exports = router;

@@ -12,26 +12,53 @@ async function seedMeritCoreData() {
 
     // 1. Seed Skills Catalog
     const skillsList = [
-      { name: "React.js", slug: "reactjs", category: "Frontend Engineering", description: "Component-driven web development, state management, and modern hooks." },
-      { name: "Node.js", slug: "nodejs", category: "Backend Engineering", description: "Event-driven server runtime, REST APIs, and microservices." },
-      { name: "PostgreSQL", slug: "postgresql", category: "Database & Storage", description: "Relational database modeling, complex indexing, ACID compliance, and query optimization." },
-      { name: "Python", slug: "python", category: "Backend Engineering", description: "Object-oriented scripting, FastAPI/Django, and asynchronous data pipelines." },
-      { name: "Flutter & Dart", slug: "flutter-dart", category: "Mobile Engineering", description: "Cross-platform mobile UI development for Android and iOS." },
-      { name: "Docker & Containerization", slug: "docker", category: "DevOps & Cloud", description: "Containerized environments, multi-stage builds, and container orchestration." },
-      { name: "TypeScript", slug: "typescript", category: "Frontend Engineering", description: "Static type systems, strict compilation, and scalable full-stack codebases." },
-      { name: "FastAPI", slug: "fastapi", category: "Backend Engineering", description: "High-performance Python ASGI web framework with automatic OpenAPI documentation." },
-      { name: "Mobile Money & Payment APIs", slug: "momo-apis", category: "Fintech & Integrations", description: "GhIPSS, MTN MoMo, Telecel Cash, and Paystack webhook integrations." },
-      { name: "Data Analytics & SQL", slug: "data-analytics", category: "Data Science", description: "Exploratory data analysis, aggregation pipelines, and business intelligence dashboards." }
+      // Existing technical skills (unchanged)
+      { name: "React.js", slug: "reactjs", category: "Frontend Engineering", description: "Component-driven web development, state management, and modern hooks.", is_physical_skill: false },
+      { name: "Node.js", slug: "nodejs", category: "Backend Engineering", description: "Event-driven server runtime, REST APIs, and microservices.", is_physical_skill: false },
+      { name: "PostgreSQL", slug: "postgresql", category: "Database & Storage", description: "Relational database modeling, complex indexing, ACID compliance, and query optimization.", is_physical_skill: false },
+      { name: "Python", slug: "python", category: "Backend Engineering", description: "Object-oriented scripting, FastAPI/Django, and asynchronous data pipelines.", is_physical_skill: false },
+      { name: "Flutter & Dart", slug: "flutter-dart", category: "Mobile Engineering", description: "Cross-platform mobile UI development for Android and iOS.", is_physical_skill: false },
+      { name: "Docker & Containerization", slug: "docker", category: "DevOps & Cloud", description: "Containerized environments, multi-stage builds, and container orchestration.", is_physical_skill: false },
+      { name: "TypeScript", slug: "typescript", category: "Frontend Engineering", description: "Static type systems, strict compilation, and scalable full-stack codebases.", is_physical_skill: false },
+      { name: "FastAPI", slug: "fastapi", category: "Backend Engineering", description: "High-performance Python ASGI web framework with automatic OpenAPI documentation.", is_physical_skill: false },
+      { name: "Mobile Money & Payment APIs", slug: "momo-apis", category: "Fintech & Integrations", description: "GhIPSS, MTN MoMo, Telecel Cash, and Paystack webhook integrations.", is_physical_skill: false },
+      { name: "Data Analytics & SQL", slug: "data-analytics", category: "Data Science", description: "Exploratory data analysis, aggregation pipelines, and business intelligence dashboards.", is_physical_skill: false },
+      // Business & Administration
+      { name: "Bookkeeping", slug: "bookkeeping", category: "Business & Administration", description: "Financial record-keeping, ledger maintenance, and basic accounting for small businesses.", is_physical_skill: false },
+      { name: "Customer Service", slug: "customer-service", category: "Business & Administration", description: "Client-facing support, inquiry handling, and customer relationship management.", is_physical_skill: false },
+      { name: "Office Administration", slug: "office-administration", category: "Business & Administration", description: "Office operations, scheduling, documentation, and general administrative support.", is_physical_skill: false },
+      { name: "Sales", slug: "sales", category: "Business & Administration", description: "Sales techniques, lead generation, negotiation, and revenue growth.", is_physical_skill: false },
+      // Trades & Construction (physical)
+      { name: "Carpentry", slug: "carpentry", category: "Trades & Construction", description: "Woodworking, furniture making, and structural carpentry for buildings.", is_physical_skill: true },
+      { name: "Electrical Installation", slug: "electrical-installation", category: "Trades & Construction", description: "Electrical wiring, panel installation, and building electrical systems.", is_physical_skill: true },
+      { name: "Plumbing", slug: "plumbing", category: "Trades & Construction", description: "Pipe installation, water systems, and sanitation plumbing.", is_physical_skill: true },
+      { name: "Masonry", slug: "masonry", category: "Trades & Construction", description: "Bricklaying, block work, and concrete structure construction.", is_physical_skill: true },
+      // Hospitality & Services
+      { name: "Catering", slug: "catering", category: "Hospitality & Services", description: "Food preparation, event catering, and hospitality service management.", is_physical_skill: false },
+      { name: "Hairdressing & Barbering", slug: "hairdressing-barbering", category: "Hospitality & Services", description: "Hair cutting, styling, and barbering services.", is_physical_skill: false },
+      { name: "Housekeeping", slug: "housekeeping", category: "Hospitality & Services", description: "Cleaning, room maintenance, and hospitality housekeeping operations.", is_physical_skill: false },
+      // Agriculture
+      { name: "Crop Farming", slug: "crop-farming", category: "Agriculture", description: "Cultivation of food and cash crops, planting, and harvest management.", is_physical_skill: false },
+      { name: "Livestock Management", slug: "livestock-management", category: "Agriculture", description: "Animal husbandry, livestock rearing, and farm animal care.", is_physical_skill: false },
+      { name: "Agribusiness", slug: "agribusiness", category: "Agriculture", description: "Agricultural business operations, supply chain, and farm enterprise management.", is_physical_skill: false },
+      // Creative & Media
+      { name: "Graphic Design", slug: "graphic-design", category: "Creative & Media", description: "Visual design, branding, and digital/print media production.", is_physical_skill: false },
+      { name: "Photography", slug: "photography", category: "Creative & Media", description: "Still-image capture, photo editing, and visual storytelling.", is_physical_skill: false },
+      { name: "Content Writing", slug: "content-writing", category: "Creative & Media", description: "Article, blog, and copywriting for digital and print media.", is_physical_skill: false },
+      // Vocational/Technical Trades (physical)
+      { name: "Automotive Repair", slug: "automotive-repair", category: "Vocational/Technical Trades", description: "Vehicle maintenance, diagnostics, and automotive repair.", is_physical_skill: true },
+      { name: "Welding", slug: "welding", category: "Vocational/Technical Trades", description: "Metal joining, fabrication, and welding techniques.", is_physical_skill: true },
+      { name: "Tailoring & Dressmaking", slug: "tailoring-dressmaking", category: "Vocational/Technical Trades", description: "Garment construction, clothing alteration, and tailoring.", is_physical_skill: true }
     ];
 
     const skillMap = {};
     for (const sk of skillsList) {
       const res = await client.query(
-        `INSERT INTO skills (name, slug, category, description)
-         VALUES ($1, $2, $3, $4)
-         ON CONFLICT (name) DO UPDATE SET description = EXCLUDED.description, category = EXCLUDED.category
+        `INSERT INTO skills (name, slug, category, description, is_physical_skill)
+         VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (name) DO UPDATE SET description = EXCLUDED.description, category = EXCLUDED.category, is_physical_skill = EXCLUDED.is_physical_skill
          RETURNING id, name`,
-        [sk.name, sk.slug, sk.category, sk.description]
+        [sk.name, sk.slug, sk.category, sk.description, sk.is_physical_skill]
       );
       skillMap[sk.name] = res.rows[0].id;
     }

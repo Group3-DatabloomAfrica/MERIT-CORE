@@ -1,6 +1,6 @@
 
 import "./App.css";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
 import LandingPage from "./pages/LandingPage";
@@ -13,7 +13,6 @@ import ProfileSetup from "./pages/ProfileSetup";
 
 import StudentDashboard from "./pages/StudentDashboard";
 import Notifications from "./pages/Notifications";
-import Profile from "./pages/Profile";
 
 import ProviderDashboard from "./pages/ProviderDashboard";
 import ProviderProfile from "./pages/ProviderProfile";
@@ -65,9 +64,7 @@ function App() {
       <Route
         path="/profile"
         element={
-          <ProtectedRoute>
-            <Profile />
-          </ProtectedRoute>
+          <Navigate to="/dashboard" replace />
         }
       />
 

@@ -11,8 +11,7 @@
 -- no longer used by the application; it must be dropped in a future cleanup
 -- migration. It is intentionally left in place for now.
 --
--- NOTE: This file is not yet added to runMigration.js. Do not auto-run it until
--- it has been reviewed.
+-- NOTE: Reviewed and added to runMigration.js's auto-run list.
 
 -- 1. skills: physical-skill flag + verification label override
 ALTER TABLE skills

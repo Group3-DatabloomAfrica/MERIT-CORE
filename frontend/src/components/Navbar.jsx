@@ -69,7 +69,7 @@ export default function Navbar() {
                   <LayoutDashboard size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
                   Dashboard
                 </Link>
-                <Link to="/profile" className={`mc-nav-item ${isActive("/profile") ? "active" : ""}`}>
+                <Link to="/dashboard#claim-skill" className={`mc-nav-item ${isActive("/dashboard") ? "active" : ""}`}>
                   <ShieldCheck size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
                   Verified Skills
                 </Link>
@@ -216,14 +216,14 @@ export default function Navbar() {
           <span>Home</span>
         </Link>
         <Link
-          to={user ? "/profile" : "/login"}
+          to={user ? "/profile-setup" : "/login"}
           style={{
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             textDecoration: "none",
             gap: "3px",
-            color: isActive("/profile") ? "#14325C" : "#7882a4",
+            color: isActive("/profile-setup") ? "#14325C" : "#7882a4",
             fontSize: "11px",
             fontWeight: "700",
           }}
