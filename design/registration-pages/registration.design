@@ -1,0 +1,86 @@
+{
+  "name": "MERIT-CORE Registration",
+  "version": 1,
+  "description": "Registration pages for members and hiring partners.",
+  "data": [
+    {
+      "id": "page-member-registration",
+      "title": "Member Registration",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1729874400000,
+      "devMetadata": {
+        "htmlSrc": "pages/member-registration.html",
+        "interactions": []
+      },
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0
+      }
+    },
+    {
+      "id": "page-partner-registration",
+      "title": "Hiring Partner Registration",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1729874400001,
+      "devMetadata": {
+        "htmlSrc": "pages/partner-registration.html",
+        "interactions": []
+      },
+      "canvasData": {
+        "x": 1000,
+        "y": 0,
+        "group": 0
+      }
+    },
+    {
+      "id": "image-001",
+      "title": "Logo White",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1792947038673,
+      "devMetadata": {
+        "imageSrc": "assets/logo-white.png"
+      },
+      "canvasData": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "image-002",
+      "title": "Logo Standard",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1792947041337,
+      "devMetadata": {
+        "imageSrc": "assets/logo.png"
+      },
+      "canvasData": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "image-003",
+      "title": "Hero Background",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1792947043888,
+      "devMetadata": {
+        "imageSrc": "assets/ghana-developer-coding.jpg"
+      },
+      "canvasData": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "desktop",
+    "projectName": "MERIT-CORE Registration"
+  }
+}

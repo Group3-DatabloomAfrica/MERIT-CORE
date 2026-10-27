@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiring Partner Registration | MERIT-CORE</title>
+    <style id="theme-vars">
+:root {
+  /* Core Brand Colors */
+  --navy-primary: #081028;
+  --deep-royal-navy: #14325C;
+  --brand-gold: #F0AB00;
+  --background-tint: #EEF1F6;
+  --white: #FFFFFF;
+  --text-primary: #081028;
+  --text-secondary: #7882a4;
+  --border-light: #eef1f6;
+
+  /* Semantic Mappings for apply-html-head-contract.mjs (Prefix: navy) */
+  --navy-background: var(--background-tint);
+  --navy-foreground: var(--text-primary);
+  --navy-card: var(--white);
+  --navy-border: var(--border-light);
+  --navy-muted: var(--text-secondary);
+  --navy-radius-sm: 8px;
+  --navy-radius-md: 12px;
+  --navy-radius-lg: 16px;
+  --navy-radius-xl: 32px; /* For large rounded images */
+}
+
+@theme {
+  --color-primary: var(--navy-primary);
+  --color-secondary: var(--deep-royal-navy);
+  --color-accent: var(--brand-gold);
+  --color-bg-tint: var(--background-tint);
+  --color-foreground: var(--navy-foreground);
+  --color-muted: var(--navy-muted);
+  --color-border: var(--navy-border);
+  --radius-sm: var(--navy-radius-sm);
+  --radius-md: var(--navy-radius-md);
+  --radius-lg: var(--navy-radius-lg);
+  --radius-xl: var(--navy-radius-xl);
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--navy-foreground);
+    background-color: var(--navy-background);
+  }
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--navy-background);
+    --color-foreground: var(--navy-foreground);
+    --color-card: var(--navy-card);
+    --color-primary: var(--navy-primary);
+    --color-muted: var(--navy-muted);
+    --color-border: var(--navy-border);
+    --radius-sm: var(--navy-radius-sm);
+    --radius-md: var(--navy-radius-md);
+    --radius-lg: var(--navy-radius-lg);
+    --radius-xl: var(--navy-radius-xl);
+  }
+  @layer base {
+    body { background: var(--navy-background); color: var(--navy-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--navy-background); }
+      .text-background { color: var(--navy-background); }
+      .border-background { border-color: var(--navy-background); }
+      .ring-background { --tw-ring-color: var(--navy-background); }
+      .bg-foreground { background-color: var(--navy-foreground); }
+      .text-foreground { color: var(--navy-foreground); }
+      .border-foreground { border-color: var(--navy-foreground); }
+      .ring-foreground { --tw-ring-color: var(--navy-foreground); }
+      .bg-card { background-color: var(--navy-card); }
+      .text-card { color: var(--navy-card); }
+      .border-card { border-color: var(--navy-card); }
+      .ring-card { --tw-ring-color: var(--navy-card); }
+      .bg-primary { background-color: var(--navy-primary); }
+      .text-primary { color: var(--navy-primary); }
+      .border-primary { border-color: var(--navy-primary); }
+      .ring-primary { --tw-ring-color: var(--navy-primary); }
+      .bg-muted { background-color: var(--navy-muted); }
+      .text-muted { color: var(--navy-muted); }
+      .border-muted { border-color: var(--navy-muted); }
+      .ring-muted { --tw-ring-color: var(--navy-muted); }
+      .bg-border { background-color: var(--navy-border); }
+      .text-border { color: var(--navy-border); }
+      .border-border { border-color: var(--navy-border); }
+      .ring-border { --tw-ring-color: var(--navy-border); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="bg-[var(--background-tint)] overflow-x-hidden">
+    <div class="flex min-h-screen">
+        <!-- Left Side: Strategic Branding (45%) -->
+        <div class="hidden lg:flex lg:w-[45%] bg-[var(--deep-royal-navy)] relative overflow-hidden flex-col justify-between p-16">
+            <!-- Decorative Elements -->
+            <div class="absolute -top-20 -right-20 w-80 h-80 bg-[var(--brand-gold)] opacity-10 rounded-full blur-3xl"></div>
+            
+            <!-- Content -->
+            <div class="relative z-10">
+                <a href="/" class="inline-block mb-16">
+                    <img src="../assets/logo-white.png" alt="MERIT-CORE Logo" class="h-10">
+                </a>
+                
+                <div class="space-y-6 max-w-lg">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-[var(--brand-gold)] bg-opacity-20 text-[var(--brand-gold)] text-xs font-bold uppercase tracking-wider">For Hiring Partners</span>
+                    <h1 class="text-5xl font-extrabold text-[var(--white)] leading-[1.15]">
+                        Scale Your <span class="text-[var(--brand-gold)]">Engineering Team</span> with Precision.
+                    </h1>
+                    <p class="text-xl text-[var(--white)] opacity-80 leading-relaxed">
+                        Access a vetted pipeline of elite African developers. From individual contributors to entire squads, we bridge the global talent gap.
+                    </p>
+                </div>
+
+                <div class="mt-12 grid grid-cols-2 gap-8">
+                    <div class="bg-[var(--white)] bg-opacity-5 backdrop-blur-md border border-[var(--white)] border-opacity-10 p-6 rounded-2xl">
+                        <div class="text-[var(--brand-gold)] text-2xl font-bold mb-1">98%</div>
+                        <div class="text-[var(--white)] opacity-60 text-sm">Retention Rate</div>
+                    </div>
+                    <div class="bg-[var(--white)] bg-opacity-5 backdrop-blur-md border border-[var(--white)] border-opacity-10 p-6 rounded-2xl">
+                        <div class="text-[var(--brand-gold)] text-2xl font-bold mb-1">14 Days</div>
+                        <div class="text-[var(--white)] opacity-60 text-sm">Avg. Time to Hire</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative z-10">
+                <div class="flex items-center space-x-6">
+                    <div class="flex -space-x-3">
+                        <div class="w-12 h-12 rounded-full border-2 border-[var(--deep-royal-navy)] bg-[var(--text-secondary)] opacity-40"></div>
+                        <div class="w-12 h-12 rounded-full border-2 border-[var(--deep-royal-navy)] bg-[var(--text-secondary)] opacity-60"></div>
+                        <div class="w-12 h-12 rounded-full border-2 border-[var(--deep-royal-navy)] bg-[var(--text-secondary)] opacity-80"></div>
+                    </div>
+                    <div>
+                        <p class="text-[var(--white)] font-semibold">Trusted by Global Tech Leaders</p>
+                        <p class="text-[var(--white)] opacity-50 text-sm">Join 200+ partner companies</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Abstract Background Image -->
+            <div class="absolute inset-0 z-0 opacity-10">
+                <img src="../assets/ghana-developer-coding.jpg" alt="Background" class="w-full h-full object-cover mix-blend-overlay">
+            </div>
+        </div>
+
+        <!-- Right Side: Registration Form (55%) -->
+        <div class="w-full lg:w-[55%] flex items-center justify-center p-8 lg:p-20 bg-[var(--white)]">
+            <div class="w-full max-w-xl">
+                <!-- Mobile Logo -->
+                <div class="mb-12 lg:hidden">
+                    <img src="../assets/logo.png" alt="MERIT-CORE Logo" class="h-10">
+                </div>
+                
+                <div class="mb-10">
+                    <h2 class="text-4xl font-extrabold text-[var(--navy-primary)] tracking-tight mb-3">Partner with us</h2>
+                    <p class="text-[var(--text-secondary)] text-lg">Tell us about your organization to get started.</p>
+                </div>
+
+                <form action="#" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-2">
+                            <label for="company" class="text-sm font-bold text-[var(--navy-primary)] uppercase tracking-wider">Company Name</label>
+                            <input type="text" id="company" name="company" required
+                                class="w-full px-5 py-4 rounded-xl border-2 border-[var(--border-light)] bg-[var(--background-tint)] focus:bg-[var(--white)] focus:outline-none focus:border-[var(--brand-gold)] transition-all duration-300 placeholder:text-[var(--text-secondary)]"
+                                placeholder="Tech Solutions Inc.">
+                        </div>
+                        <div class="space-y-2">
+                            <label for="email" class="text-sm font-bold text-[var(--navy-primary)] uppercase tracking-wider">Business Email</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-5 py-4 rounded-xl border-2 border-[var(--border-light)] bg-[var(--background-tint)] focus:bg-[var(--white)] focus:outline-none focus:border-[var(--brand-gold)] transition-all duration-300 placeholder:text-[var(--text-secondary)]"
+                                placeholder="partnerships@company.com">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-2">
+                            <label for="industry" class="text-sm font-bold text-[var(--navy-primary)] uppercase tracking-wider">Industry</label>
+                            <div class="relative">
+                                <select id="industry" name="industry" required
+                                    class="w-full px-5 py-4 rounded-xl border-2 border-[var(--border-light)] bg-[var(--background-tint)] focus:bg-[var(--white)] focus:outline-none focus:border-[var(--brand-gold)] appearance-none transition-all duration-300">
+                                    <option value="" disabled selected>Select industry</option>
+                                    <option value="software">Software & Tech</option>
+                                    <option value="fintech">FinTech</option>
+                                    <option value="ecommerce">E-commerce</option>
+                                    <option value="healthtech">HealthTech</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[var(--text-secondary)]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="hiring-scale" class="text-sm font-bold text-[var(--navy-primary)] uppercase tracking-wider">Hiring Scale</label>
+                            <div class="relative">
+                                <select id="hiring-scale" name="hiring-scale" required
+                                    class="w-full px-5 py-4 rounded-xl border-2 border-[var(--border-light)] bg-[var(--background-tint)] focus:bg-[var(--white)] focus:outline-none focus:border-[var(--brand-gold)] appearance-none transition-all duration-300">
+                                    <option value="" disabled selected>Est. hires per year</option>
+                                    <option value="1-5">1-5 Developers</option>
+                                    <option value="6-20">6-20 Developers</option>
+                                    <option value="21-50">21-50 Developers</option>
+                                    <option value="50+">50+ Developers</option>
+                                </select>
+                                <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[var(--text-secondary)]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <div class="flex items-center h-5">
+                            <input type="checkbox" id="consent" name="consent" required
+                                class="h-5 w-5 text-[var(--brand-gold)] border-[var(--border-light)] rounded focus:ring-[var(--brand-gold)] transition duration-200">
+                        </div>
+                        <label for="consent" class="text-sm text-[var(--text-secondary)] leading-tight">
+                            I agree to MERIT-CORE's <a href="#" class="text-[var(--navy-primary)] font-bold hover:underline">Terms of Service</a> and consent to receiving communication regarding partnership opportunities.
+                        </label>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-[var(--navy-primary)] text-[var(--white)] font-bold py-5 rounded-xl hover:bg-opacity-90 transform active:scale-[0.98] transition-all duration-300 shadow-xl shadow-[var(--navy-primary)]/10 flex items-center justify-center group">
+                        <span class="text-lg">Register Organization</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-3 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </button>
+                </form>
+
+                <div class="mt-12 pt-8 border-t border-[var(--border-light)] flex items-center justify-between">
+                    <p class="text-sm text-[var(--text-secondary)]">
+                        Looking for a career? 
+                        <a href="member-registration.html" class="text-[var(--navy-primary)] font-bold hover:underline">Join as a Member</a>
+                    </p>
+                    <div class="flex space-x-4">
+                        <span class="w-2 h-2 rounded-full bg-[var(--success-color)] animate-pulse"></span>
+                        <span class="text-xs font-bold text-[var(--text-secondary)] opacity-50 uppercase tracking-widest">System Online</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

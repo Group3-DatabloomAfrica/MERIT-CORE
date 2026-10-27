@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Registration | MERIT-CORE</title>
+    <style id="theme-vars">
+:root {
+  /* Core Brand Colors */
+  --navy-primary: #081028;
+  --deep-royal-navy: #14325C;
+  --brand-gold: #F0AB00;
+  --background-tint: #EEF1F6;
+  --white: #FFFFFF;
+  --text-primary: #081028;
+  --text-secondary: #7882a4;
+  --border-light: #eef1f6;
+
+  /* Semantic Mappings for apply-html-head-contract.mjs (Prefix: navy) */
+  --navy-background: var(--background-tint);
+  --navy-foreground: var(--text-primary);
+  --navy-card: var(--white);
+  --navy-border: var(--border-light);
+  --navy-muted: var(--text-secondary);
+  --navy-radius-sm: 8px;
+  --navy-radius-md: 12px;
+  --navy-radius-lg: 16px;
+  --navy-radius-xl: 32px; /* For large rounded images */
+}
+
+@theme {
+  --color-primary: var(--navy-primary);
+  --color-secondary: var(--deep-royal-navy);
+  --color-accent: var(--brand-gold);
+  --color-bg-tint: var(--background-tint);
+  --color-foreground: var(--navy-foreground);
+  --color-muted: var(--navy-muted);
+  --color-border: var(--navy-border);
+  --radius-sm: var(--navy-radius-sm);
+  --radius-md: var(--navy-radius-md);
+  --radius-lg: var(--navy-radius-lg);
+  --radius-xl: var(--navy-radius-xl);
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--navy-foreground);
+    background-color: var(--navy-background);
+  }
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--navy-background);
+    --color-foreground: var(--navy-foreground);
+    --color-card: var(--navy-card);
+    --color-primary: var(--navy-primary);
+    --color-muted: var(--navy-muted);
+    --color-border: var(--navy-border);
+    --radius-sm: var(--navy-radius-sm);
+    --radius-md: var(--navy-radius-md);
+    --radius-lg: var(--navy-radius-lg);
+    --radius-xl: var(--navy-radius-xl);
+  }
+  @layer base {
+    body { background: var(--navy-background); color: var(--navy-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--navy-background); }
+      .text-background { color: var(--navy-background); }
+      .border-background { border-color: var(--navy-background); }
+      .ring-background { --tw-ring-color: var(--navy-background); }
+      .bg-foreground { background-color: var(--navy-foreground); }
+      .text-foreground { color: var(--navy-foreground); }
+      .border-foreground { border-color: var(--navy-foreground); }
+      .ring-foreground { --tw-ring-color: var(--navy-foreground); }
+      .bg-card { background-color: var(--navy-card); }
+      .text-card { color: var(--navy-card); }
+      .border-card { border-color: var(--navy-card); }
+      .ring-card { --tw-ring-color: var(--navy-card); }
+      .bg-primary { background-color: var(--navy-primary); }
+      .text-primary { color: var(--navy-primary); }
+      .border-primary { border-color: var(--navy-primary); }
+      .ring-primary { --tw-ring-color: var(--navy-primary); }
+      .bg-muted { background-color: var(--navy-muted); }
+      .text-muted { color: var(--navy-muted); }
+      .border-muted { border-color: var(--navy-muted); }
+      .ring-muted { --tw-ring-color: var(--navy-muted); }
+      .bg-border { background-color: var(--navy-border); }
+      .text-border { color: var(--navy-border); }
+      .border-border { border-color: var(--navy-border); }
+      .ring-border { --tw-ring-color: var(--navy-border); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="bg-[var(--background-tint)]">
+    <div class="flex min-h-screen">
+        <!-- Left Side: Branding (40%) -->
+        <div class="hidden lg:flex lg:w-2/5 bg-[var(--navy-primary)] relative overflow-hidden flex-col justify-between p-12">
+            <!-- Decorative Background Element -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-[var(--brand-gold)] opacity-10 rounded-full -mr-32 -mt-32"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-[var(--brand-gold)] opacity-5 rounded-full -ml-48 -mb-48"></div>
+            
+            <div class="relative z-10">
+                <img src="../assets/logo-white.png" alt="MERIT-CORE Logo" class="h-12 mb-8">
+                <h1 class="text-4xl font-bold text-[var(--white)] leading-tight">
+                    Empowering the <span class="text-[var(--brand-gold)]">Next Generation</span> of Global Talent
+                </h1>
+                <p class="mt-6 text-[var(--text-secondary)] text-lg max-w-md">
+                    Join a community of elite developers and professionals across Africa. Access exclusive opportunities, mentorship, and career growth.
+                </p>
+            </div>
+
+            <div class="relative z-10">
+                <div class="flex items-center space-x-4">
+                    <div class="flex -space-x-2">
+                        <div class="w-10 h-10 rounded-full border-2 border-[var(--navy-primary)] bg-[var(--text-secondary)] opacity-40"></div>
+                        <div class="w-10 h-10 rounded-full border-2 border-[var(--navy-primary)] bg-[var(--text-secondary)] opacity-60"></div>
+                        <div class="w-10 h-10 rounded-full border-2 border-[var(--navy-primary)] bg-[var(--text-secondary)] opacity-80"></div>
+                    </div>
+                    <span class="text-sm text-[var(--text-secondary)]">Joined by 5,000+ members</span>
+                </div>
+            </div>
+            
+            <!-- Background Image Overlay (Subtle) -->
+            <div class="absolute inset-0 opacity-20 pointer-events-none">
+                <img src="../assets/ghana-developer-coding.jpg" alt="Background" class="w-full h-full object-cover grayscale">
+            </div>
+        </div>
+
+        <!-- Right Side: Registration Form (60%) -->
+        <div class="w-full lg:w-3/5 flex items-center justify-center p-8 lg:p-24 bg-[var(--white)]">
+            <div class="w-full max-w-md">
+                <div class="mb-10 lg:hidden">
+                    <img src="../assets/logo.png" alt="MERIT-CORE Logo" class="h-10">
+                </div>
+                
+                <h2 class="text-3xl font-bold text-[var(--navy-primary)] mb-2">Create your account</h2>
+                <p class="text-[var(--text-secondary)] mb-8">Start your journey with MERIT-CORE today.</p>
+
+                <form action="#" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="first-name" class="block text-sm font-medium text-[var(--navy-primary)] mb-1">First Name</label>
+                            <input type="text" id="first-name" name="first-name" required
+                                class="w-full px-4 py-3 rounded-lg border border-[var(--border-light)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-gold)] focus:border-transparent transition duration-200"
+                                placeholder="John">
+                        </div>
+                        <div>
+                            <label for="last-name" class="block text-sm font-medium text-[var(--navy-primary)] mb-1">Last Name</label>
+                            <input type="text" id="last-name" name="last-name" required
+                                class="w-full px-4 py-3 rounded-lg border border-[var(--border-light)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-gold)] focus:border-transparent transition duration-200"
+                                placeholder="Doe">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-[var(--navy-primary)] mb-1">Email Address</label>
+                        <input type="email" id="email" name="email" required
+                            class="w-full px-4 py-3 rounded-lg border border-[var(--border-light)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-gold)] focus:border-transparent transition duration-200"
+                            placeholder="john@example.com">
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-[var(--navy-primary)] mb-1">Password</label>
+                        <input type="password" id="password" name="password" required
+                            class="w-full px-4 py-3 rounded-lg border border-[var(--border-light)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-gold)] focus:border-transparent transition duration-200"
+                            placeholder="••••••••">
+                        <p class="mt-1 text-xs text-[var(--text-secondary)]">Must be at least 8 characters.</p>
+                    </div>
+
+                    <div class="flex items-center">
+                        <input type="checkbox" id="terms" name="terms" required
+                            class="h-4 w-4 text-[var(--brand-gold)] border-[var(--border-light)] rounded focus:ring-[var(--brand-gold)]">
+                        <label for="terms" class="ml-2 block text-sm text-[var(--text-secondary)]">
+                            I agree to the <a href="#" class="text-[var(--navy-primary)] font-semibold hover:underline">Terms of Service</a> and <a href="#" class="text-[var(--navy-primary)] font-semibold hover:underline">Privacy Policy</a>.
+                        </label>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-[var(--navy-primary)] text-[var(--white)] font-bold py-4 rounded-lg hover:bg-opacity-90 transition duration-300 shadow-lg flex items-center justify-center group">
+                        <span>Register Now</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </button>
+                </form>
+
+                <p class="mt-8 text-center text-sm text-[var(--text-secondary)]">
+                    Already have an account? 
+                    <a href="#" class="text-[var(--navy-primary)] font-bold hover:underline">Sign in</a>
+                </p>
+                <p class="mt-4 text-center text-sm text-[var(--text-secondary)]">
+                    Hiring for your team? 
+                    <a href="partner-registration.html" class="text-[var(--navy-primary)] font-bold hover:underline">Register as a Partner</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -15,6 +15,7 @@
   background: #ffffff;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
+  overflow-x: hidden;   /* prevent any element from causing horizontal scroll */
 }
 
 .landing-page *,
@@ -168,19 +169,26 @@
 }
 
 .btn-login-ghost {
-  background: transparent;
+  background: #ffffff;
   color: #081028;
   font-size: 14px;
   font-weight: 800;
-  padding: 8px 14px;
+  padding: 9px 20px;
   border-radius: 9999px;
   text-decoration: none;
   transition: all 150ms ease;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(8, 16, 40, 0.15);
 }
 
 .btn-login-ghost:hover {
-  background: rgba(8, 16, 40, 0.08);
+  background: #081028;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(8, 16, 40, 0.25);
 }
 
 .btn-register-pill {
@@ -334,6 +342,22 @@
   align-items: center;
 }
 
+.hero-cta-statement {
+  font-size: 17px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.hero-cta-arrow {
+  font-size: 20px;
+  color: #F0AB00;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+
 .btn-primary-gold {
   background: #F0AB00;
   color: #081028;
@@ -376,20 +400,43 @@
   border-color: rgba(255, 255, 255, 0.6);
 }
 
-/* Hero Right Column: Floating Verified Skill Card */
+/* Hero Right Column: Photo + Floating Verified Skill Card Overlay */
 .hero-col-right {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  padding-bottom: 30px;       /* space so the overflowing card isn't clipped */
+}
+
+.hero-photo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: visible;
+  box-shadow: 0 20px 50px rgba(8, 16, 40, 0.25);
+}
+
+.hero-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 20px;
 }
 
 .hero-card-floating {
+  position: absolute;
+  bottom: -24px;
+  left: 24px;
+  max-width: 250px;
+  padding: 16px;
+  z-index: 2;
   background: #ffffff;
-  border-radius: 20px;
-  padding: 26px;
+  border-radius: 16px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
   width: 100%;
-  max-width: 360px;
   transform: rotate(-3deg);
   transition: transform 300ms ease, box-shadow 300ms ease;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -403,13 +450,13 @@
 .skill-card-badge-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 6px;
+  margin-bottom: 8px;
 }
 
 .skill-card-gold-icon {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: rgba(240, 171, 0, 0.15);
   color: #F0AB00;
@@ -419,7 +466,7 @@
 }
 
 .skill-card-badge-label {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -427,27 +474,27 @@
 }
 
 .skill-card-title {
-  font-size: 22px;
+  font-size: 17px;
   font-weight: 800;
   color: #081028;
-  margin: 0 0 16px;
+  margin: 0 0 8px;
 }
 
 .skill-card-level-section {
   background: #f8f9fe;
   border: 1px solid #e8ecf8;
-  border-radius: 12px;
-  padding: 12px 14px;
-  margin-bottom: 14px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
 }
 
 .skill-card-level-header {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 10.5px;
   color: #7882a4;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
 }
 
 .skill-card-level-header strong {
@@ -457,12 +504,12 @@
 
 .skill-card-bars {
   display: flex;
-  gap: 5px;
+  gap: 4px;
 }
 
 .skill-bar {
   flex: 1;
-  height: 7px;
+  height: 5px;
   border-radius: 9999px;
 }
 
@@ -476,29 +523,35 @@
 
 .skill-card-caption {
   display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 13px;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
   color: #7882a4;
-  line-height: 1.4;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
+  min-width: 0;
 }
 
 .skill-card-caption-icon {
   color: #14325C;
   flex-shrink: 0;
-  margin-top: 2px;
+}
+
+.skill-card-caption span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .skill-card-audit-tag {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: 5px;
+  font-size: 9.5px;
   font-weight: 700;
   color: #14325C;
   background: #EEF1F6;
-  padding: 6px 10px;
+  padding: 5px 8px;
   border-radius: 9999px;
   border: 1px solid #d6ddf3;
 }
@@ -634,6 +687,10 @@
     display: block;
   }
 
+  .edumon-nav-right-wedge {
+    display: none;
+  }
+
   .mobile-nav-drawer {
     display: flex;
   }
@@ -657,9 +714,139 @@
     justify-content: center;
   }
 
+  .hero-photo-frame {
+    aspect-ratio: auto;
+    max-width: 100%;
+  }
+
+  .hero-col-right {
+    flex-direction: column;    /* photo stacks above card cleanly */
+    align-items: center;
+    width: 100%;
+    overflow: hidden;          /* prevent card bleeding off-screen */
+    padding-bottom: 40px;      /* give space below card so it isn't cut off */
+  }
+
+  .hero-card-floating {
+    position: static;
+    margin: -40px auto 0;
+    max-width: 320px;
+    width: calc(100% - 48px);  /* never wider than viewport minus padding */
+    transform: rotate(0deg);
+  }
+
   .wewire-footer-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 40px;
+  }
+}
+
+/* ==========================================================================
+   TWO PATHS TEASER SECTION
+   ========================================================================== */
+
+.journey-teaser-section {
+  background: #ffffff;
+  padding: 70px 24px;
+}
+
+.journey-teaser-container {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.journey-teaser-heading {
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 800;
+  color: #081028;
+  margin: 0 0 40px;
+}
+
+.journey-teaser-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.journey-path-card {
+  background: #F8F9FE;
+  border: 1.5px solid #E8ECF8;
+  border-radius: 18px;
+  padding: 32px 28px;
+  text-align: left;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.journey-path-card:hover {
+  border-color: #14325C;
+  transform: translateY(-3px);
+}
+
+.journey-path-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #EEF1F6;
+  color: #14325C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.journey-path-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #081028;
+  margin: 0 0 10px;
+}
+
+.journey-path-desc {
+  font-size: 14.5px;
+  color: #525C76;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.journey-path-link {
+  font-size: 14px;
+  font-weight: 700;
+  color: #14325C;
+  text-decoration: none;
+}
+
+.journey-path-link:hover {
+  color: #F0AB00;
+}
+
+.journey-teaser-cta {
+  margin-top: 10px;
+}
+
+.journey-deeper-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #081028;
+  text-decoration: none;
+  padding: 12px 24px;
+  border: 1.5px solid #081028;
+  border-radius: 9999px;
+  transition: all 150ms ease;
+}
+
+.journey-deeper-link:hover {
+  background: #081028;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .journey-teaser-grid {
+    grid-template-columns: 1fr;
   }
 }
 

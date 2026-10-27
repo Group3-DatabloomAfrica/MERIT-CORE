@@ -5,11 +5,11 @@ import {
   CheckCircle2,
   ShieldCheck,
   Code2,
-  Mail,
   User,
   Building2,
   Menu,
   X,
+  ArrowRight,
 } from "lucide-react";
 import "./LandingPage.css";
 
@@ -47,13 +47,8 @@ export default function LandingPage() {
         {/* Right: Slanted Brand Gold Wedge */}
         <div className="edumon-nav-right-wedge">
           <div className="wedge-actions">
-            <Link
-              to="/contact"
-              className="wedge-action-icon"
-              title="Contact Us"
-              aria-label="Contact Us"
-            >
-              <Mail size={19} strokeWidth={2.4} />
+            <Link to="/contact" className="btn-login-ghost">
+              Contact Us
             </Link>
 
             <Link to="/login" className="btn-login-ghost">
@@ -154,59 +149,114 @@ export default function LandingPage() {
               </p>
 
               <div className="hero-button-row">
+                <span className="hero-cta-statement">Let&apos;s dive in</span>
+                <span className="hero-cta-arrow" aria-hidden="true">→</span>
                 <Link to="/signup" className="btn-primary-gold">
-                  Get Verified
-                </Link>
-                <Link to="/signup" className="btn-secondary-outline">
-                  I&apos;m Hiring Talent
+                  Perform a Survey
                 </Link>
               </div>
             </div>
 
-            {/* Right Column (45%) — Verified Skill Card Mockup */}
+            {/* Right Column (45%) — Photo + Verified Skill Card Overlay */}
             <div className="hero-col-right">
-              <div className="hero-card-floating">
-                {/* Top Badge */}
-                <div className="skill-card-badge-row">
-                  <div className="skill-card-gold-icon">
-                    <CheckCircle2 size={16} strokeWidth={2.6} />
+              <div className="hero-photo-frame">
+                <img
+                  src="/ghana-developer-coding.jpg"
+                  alt="Ghanaian developer working on a laptop"
+                  className="hero-photo-img"
+                />
+                {/* Verified Skill card — inside the frame so it anchors to the photo */}
+                <div className="hero-card-floating">
+                  {/* Top Badge */}
+                  <div className="skill-card-badge-row">
+                    <div className="skill-card-gold-icon">
+                      <CheckCircle2 size={16} strokeWidth={2.6} />
+                    </div>
+                    <span className="skill-card-badge-label">VERIFIED SKILL</span>
                   </div>
-                  <span className="skill-card-badge-label">VERIFIED SKILL</span>
-                </div>
 
-                {/* Skill Title */}
-                <h3 className="skill-card-title">React.js</h3>
+                  {/* Skill Title */}
+                  <h3 className="skill-card-title">React.js</h3>
 
-                {/* Level Indicator (3 of 4 filled) */}
-                <div className="skill-card-level-section">
-                  <div className="skill-card-level-header">
-                    <span>Level 3 of 4</span>
-                    <strong>Proficient</strong>
+                  {/* Level Indicator (3 of 4 filled) */}
+                  <div className="skill-card-level-section">
+                    <div className="skill-card-level-header">
+                      <span>Level 3 of 4</span>
+                      <strong>Proficient</strong>
+                    </div>
+                    <div className="skill-card-bars">
+                      <div className="skill-bar filled"></div>
+                      <div className="skill-bar filled"></div>
+                      <div className="skill-bar filled"></div>
+                      <div className="skill-bar unfilled"></div>
+                    </div>
                   </div>
-                  <div className="skill-card-bars">
-                    <div className="skill-bar filled"></div>
-                    <div className="skill-bar filled"></div>
-                    <div className="skill-bar filled"></div>
-                    <div className="skill-bar unfilled"></div>
+
+                  {/* Caption / Evidence details */}
+                  <div className="skill-card-caption">
+                    <Code2 size={15} className="skill-card-caption-icon" />
+                    <span>Ghana E-Commerce Merchant Dashboard (Capstone)</span>
                   </div>
-                </div>
 
-                {/* Caption / Evidence details */}
-                <div className="skill-card-caption">
-                  <Code2 size={15} className="skill-card-caption-icon" />
-                  <span>Ghana E-Commerce Merchant Dashboard (Capstone)</span>
-                </div>
-
-                {/* Subtle audit endorsement */}
-                <div className="skill-card-audit-tag">
-                  <ShieldCheck size={14} color="#14325C" />
-                  <span>Audited Evidence • Industry Validated</span>
+                  {/* Subtle audit endorsement */}
+                  <div className="skill-card-audit-tag">
+                    <ShieldCheck size={14} color="#14325C" />
+                    <span>Audited Evidence • Industry Validated</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* =========================================================================
+          TWO PATHS TEASER SECTION
+          ========================================================================= */}
+      <section className="journey-teaser-section">
+        <div className="journey-teaser-container">
+          <h2 className="journey-teaser-heading">Which brings you here today?</h2>
+
+          <div className="journey-teaser-grid">
+            {/* Path 1: Member / Talent */}
+            <div className="journey-path-card">
+              <div className="journey-path-icon">
+                <User size={26} />
+              </div>
+              <h3 className="journey-path-title">I&apos;m looking to get hired</h3>
+              <p className="journey-path-desc">
+                Complete a short profile survey, submit real project evidence as Skill Proof,
+                and earn Verified Skill status to get discovered by Hiring Partners.
+              </p>
+              <Link to="/signup" className="journey-path-link">
+                Get Started &rarr;
+              </Link>
+            </div>
+
+            {/* Path 2: Hiring Partner */}
+            <div className="journey-path-card">
+              <div className="journey-path-icon">
+                <Building2 size={26} />
+              </div>
+              <h3 className="journey-path-title">I&apos;m hiring talent</h3>
+              <p className="journey-path-desc">
+                Register your company and get early access to a growing pool of
+                verified, evidence-backed candidates as MERIT-CORE scales.
+              </p>
+              <Link to="/signup" className="journey-path-link">
+                Register Now &rarr;
+              </Link>
+            </div>
+          </div>
+
+          <div className="journey-teaser-cta">
+            <Link to="/how-it-works" className="journey-deeper-link">
+              Let&apos;s dive in deeper
+              <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* =========================================================================
           SECTION: FINAL CTA (Navy #081028)

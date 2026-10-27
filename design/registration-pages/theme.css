@@ -1,0 +1,46 @@
+:root {
+  /* Core Brand Colors */
+  --navy-primary: #081028;
+  --deep-royal-navy: #14325C;
+  --brand-gold: #F0AB00;
+  --background-tint: #EEF1F6;
+  --white: #FFFFFF;
+  --text-primary: #081028;
+  --text-secondary: #7882a4;
+  --border-light: #eef1f6;
+
+  /* Semantic Mappings for apply-html-head-contract.mjs (Prefix: navy) */
+  --navy-background: var(--background-tint);
+  --navy-foreground: var(--text-primary);
+  --navy-card: var(--white);
+  --navy-border: var(--border-light);
+  --navy-muted: var(--text-secondary);
+  --navy-radius-sm: 8px;
+  --navy-radius-md: 12px;
+  --navy-radius-lg: 16px;
+  --navy-radius-xl: 32px; /* For large rounded images */
+  --success-color: #22c55e;
+}
+
+@theme {
+  --color-primary: var(--navy-primary);
+  --color-secondary: var(--deep-royal-navy);
+  --color-accent: var(--brand-gold);
+  --color-bg-tint: var(--background-tint);
+  --color-foreground: var(--navy-foreground);
+  --color-muted: var(--navy-muted);
+  --color-border: var(--navy-border);
+  --color-success: var(--success-color);
+  --radius-sm: var(--navy-radius-sm);
+  --radius-md: var(--navy-radius-md);
+  --radius-lg: var(--navy-radius-lg);
+  --radius-xl: var(--navy-radius-xl);
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--navy-foreground);
+    background-color: var(--navy-background);
+  }
+}
