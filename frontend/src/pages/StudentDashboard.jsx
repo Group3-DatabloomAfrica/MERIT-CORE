@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
+import { InstallButton, IosInstallHint } from "../components/InstallPrompt";
 import { getCurrentUser, apiFetch } from "../lib/api";
 
 const cardStyle = {
@@ -284,8 +285,11 @@ export default function StudentDashboard() {
             >
               + Claim a Skill
             </a>
+            <InstallButton />
           </div>
         </section>
+
+        <IosInstallHint />
 
         {/* Metrics Row */}
         <section
