@@ -2821,8 +2821,191 @@ nav a:hover {
   color: white;
   border-color: #14325C;
 }
+
 /* MERIT-CORE homepage refinements */
 .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:8px 12px;border:1px solid #EEF1F6;border-radius:999px;background:#EEF1F6;color:#14325C;font-size:11px;font-weight:800;letter-spacing:1.1px}
+
+/* =========================================================
+   NAVBAR COMPONENT
+========================================================= */
+
+.mc-nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.mc-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mc-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mc-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  transition: all 150ms ease;
+  white-space: nowrap;
+}
+
+.mc-nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #EEF1F6;
+}
+
+.mc-nav-item.active {
+  background: #14325C;
+  color: #ffffff;
+}
+
+.mc-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.mc-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mc-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #14325C;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.mc-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mc-user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.mc-user-role-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.mc-logout-btn {
+  background: none;
+  border: none;
+  color: #e2e8f0;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 150ms ease;
+}
+
+.mc-logout-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.mc-auth-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.mc-btn-signup-pill {
+  background: #ffffff;
+  color: #14325C !important;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 150ms ease;
+}
+
+.mc-btn-signup-pill:hover {
+  background: #EEF1F6;
+}
+
+.mc-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.mc-hamburger:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Mobile: hide desktop nav links, show hamburger + bottom bar */
+@media (max-width: 768px) {
+  .mc-nav-links {
+    display: none;
+  }
+
+  .mc-hamburger {
+    display: block;
+  }
+
+  .mc-nav-links.mc-mobile-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    padding: 16px;
+    gap: 8px;
+    z-index: 50;
+  }
+
+  .mc-user-pill {
+    display: none;
+  }
+
+  .mc-auth-btns {
+    display: none;
+  }
+}
+
 .hero-trust-note{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:24px;margin-top:34px;color:#64748b;font-size:13px;font-weight:600}
 .hero-trust-note span{display:inline-flex;align-items:center;gap:8px}
 .category-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:18px;border-radius:12px;background:#EEF1F6;color:#14325C}

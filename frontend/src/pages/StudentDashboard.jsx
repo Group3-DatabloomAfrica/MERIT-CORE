@@ -78,6 +78,18 @@ export default function StudentDashboard() {
   const [editEvidenceValue, setEditEvidenceValue] = useState("");
   const [savingEdit, setSavingEdit] = useState(false);
 
+  // Assessment state
+  const [assessmentClaimId, setAssessmentClaimId] = useState(null);
+  const [currentQuestion, setCurrentQuestion] = useState(null);
+  const [assessing, setAssessing] = useState(false);
+  const [assessmentResult, setAssessmentResult] = useState(null);
+
+  // Skill Passport state
+  const [passport, setPassport] = useState(null);
+  const [generatingPassport, setGeneratingPassport] = useState(false);
+  const [visibleSkillIds, setVisibleSkillIds] = useState(new Set());
+  const [savingVisibility, setSavingVisibility] = useState(false);
+
   const loadClaims = async () => {
     const res = await apiFetch("/skills/my-claims");
     const data = await res.json();
@@ -210,6 +222,135 @@ export default function StudentDashboard() {
     } catch (err) {
       setError(err.message || "Could not remove skill claim.");
     }
+  };
+
+  const startAssessment = async (claim) => {
+    setError("");
+    setNotice("");
+    setAssessmentResult(null);
+    setAssessmentClaimId(claim.id);
+    setCurrentQuestion(null);
+    setAssessing(true);
+    try {
+      const res = await apiFetch(`/assessments/question/${claim.skill_id}`);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "No assessment question available for this skill.");
+      setCurrentQuestion(data.question || null);
+    } catch (err) {
+      setError(err.message || "Could not load assessment question.");
+      setAssessmentClaimId(null);
+    } finally {
+      setAssessing(false);
+    }
+  };
+
+  const cancelAssessment = () => {
+    setAssessmentClaimId(null);
+    setCurrentQuestion(null);
+    setAssessmentResult(null);
+    setError("");
+    setNotice("");
+  };
+
+  const submitAssessment = async (e) => {
+    e.preventDefault();
+    setError("");
+    setNotice("");
+    setAssessmentResult(null);
+    if (!currentQuestion || !assessmentClaimId) return;
+
+    setAssessing(true);
+    try {
+      const selectedOptionId = e.target.elements.selected_option.value;
+      const res = await apiFetch("/assessments/submit", {
+        method: "POST",
+        body: JSON.stringify({
+          member_skill_id: assessmentClaimId,
+          question_set_id: [currentQuestion.id],
+          submitted_answers: { [String(currentQuestion.id)]: selectedOptionId },
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "Assessment submission failed.");
+
+      setAssessmentResult({
+        passed: data.passed === true,
+        message: data.message || (data.passed === true ? "Assessment passed!" : "Assessment not passed."),
+      });
+
+      if (data.passed === true) {
+        setNotice("Assessment passed — skill marked as verified.");
+        await loadClaims();
+      }
+    } catch (err) {
+      setError(err.message || "Could not submit assessment.");
+    } finally {
+      setAssessing(false);
+    }
+  };
+
+  const normalizeOptions = (answerOptions) => {
+    if (!answerOptions) return [];
+    if (Array.isArray(answerOptions)) {
+      return answerOptions.map((opt, i) => {
+        if (typeof opt === "string") return { id: String(i), text: opt };
+        return {
+          id: String(opt.id ?? opt.option_id ?? i),
+          text: opt.text ?? opt.label ?? String(opt),
+        };
+      });
+    }
+    if (typeof answerOptions === "object") {
+      return Object.entries(answerOptions).map(([id, text]) => ({ id, text: String(text) }));
+    }
+    return [];
+  };
+
+  const generatePassport = async () => {
+    setError("");
+    setNotice("");
+    setGeneratingPassport(true);
+    try {
+      const res = await apiFetch("/passport/generate", { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "Failed to generate skill passport.");
+      setPassport(data.passport || null);
+      setNotice("Skill passport generated.");
+      // Initialize visible skills with all current claim ids
+      const ids = new Set((claims || []).map((c) => String(c.id)));
+      setVisibleSkillIds(ids);
+    } catch (err) {
+      setError(err.message || "Could not generate skill passport.");
+    } finally {
+      setGeneratingPassport(false);
+    }
+  };
+
+  const handleVisibilitySave = async () => {
+    setError("");
+    setNotice("");
+    setSavingVisibility(true);
+    try {
+      const res = await apiFetch("/passport/visibility", {
+        method: "PATCH",
+        body: JSON.stringify({ visible_skill_ids: Array.from(visibleSkillIds) }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "Failed to update passport visibility.");
+      setNotice("Passport visibility updated.");
+      setPassport(data.passport || passport);
+    } catch (err) {
+      setError(err.message || "Could not update passport visibility.");
+    } finally {
+      setSavingVisibility(false);
+    }
+  };
+
+  const toggleVisibleSkill = (skillId) => {
+    const next = new Set(visibleSkillIds);
+    if (next.has(skillId)) next.delete(skillId);
+    else next.add(skillId);
+    setVisibleSkillIds(next);
   };
 
   const totalClaims = claims.length;
@@ -486,6 +627,114 @@ export default function StudentDashboard() {
                         >
                           Remove
                         </button>
+                        {!isVerified && (
+                          <button
+                            type="button"
+                            onClick={() => startAssessment(claim)}
+                            disabled={assessing}
+                            style={{
+                              ...ghostButtonStyle,
+                              color: "#14325C",
+                              borderColor: "#14325C",
+                            }}
+                          >
+                            {assessing && assessmentClaimId === claim.id ? "Loading..." : "Take Assessment"}
+                          </button>
+                        )}
+                      </div>
+                    )}
+                    {assessmentClaimId === claim.id && (
+                      <div style={{ marginTop: "14px", padding: "12px", background: "#EEF1F6", borderRadius: "12px", border: "1px solid #e8ecf8" }}>
+                        {assessmentResult ? (
+                          <div>
+                            <div
+                              style={{
+                                fontSize: "14px",
+                                fontWeight: "700",
+                                marginBottom: "8px",
+                                color: assessmentResult.passed ? "#059669" : "#b91c1c",
+                              }}
+                            >
+                              {assessmentResult.message}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={cancelAssessment}
+                              style={{
+                                ...ghostButtonStyle,
+                                marginRight: "8px",
+                              }}
+                            >
+                              Close
+                            </button>
+                            {!assessmentResult.passed && (
+                              <button
+                                type="button"
+                                onClick={() => startAssessment(claim)}
+                                disabled={assessing}
+                                style={{ ...ghostButtonStyle }}
+                              >
+                                Retry Assessment
+                              </button>
+                            )}
+                          </div>
+                        ) : currentQuestion ? (
+                          <form onSubmit={submitAssessment}>
+                            <div style={{ fontSize: "14px", fontWeight: "700", marginBottom: "8px", color: "#0e1326" }}>
+                              Assessment Question
+                            </div>
+                            <div style={{ fontSize: "13px", color: "#7882a4", marginBottom: "12px" }}>
+                              {currentQuestion.scenario_text}
+                            </div>
+                            {normalizeOptions(currentQuestion.answer_options).map((opt) => (
+                              <label
+                                key={opt.id}
+                                style={{
+                                  display: "block",
+                                  padding: "8px 12px",
+                                  marginBottom: "8px",
+                                  background: "#ffffff",
+                                  border: "1px solid #d6ddf3",
+                                  borderRadius: "8px",
+                                  cursor: "pointer",
+                                  fontSize: "13px",
+                                }}
+                              >
+                                <input
+                                  type="radio"
+                                  name="selected_option"
+                                  value={opt.id}
+                                  required
+                                  style={{ marginRight: "8px" }}
+                                />
+                                {opt.text}
+                              </label>
+                            ))}
+                            <button
+                              type="submit"
+                              disabled={assessing}
+                              style={{
+                                ...primaryButtonStyle(assessing),
+                                marginTop: "10px",
+                              }}
+                            >
+                              {assessing ? "Submitting..." : "Submit Answer"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={cancelAssessment}
+                              style={{
+                                ...ghostButtonStyle,
+                                marginLeft: "8px",
+                                marginTop: "10px",
+                              }}
+                            >
+                              Cancel
+                            </button>
+                          </form>
+                        ) : (
+                          <div style={{ color: "#7882a4", fontSize: "13px" }}>Loading question...</div>
+                        )}
                       </div>
                     )}
                     </div>
@@ -544,6 +793,116 @@ export default function StudentDashboard() {
                 );
               })}
             </div>
+          )}
+        </section>
+
+        {/* Skill Passport */}
+        <section style={cardStyle}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px", flexWrap: "wrap", gap: "8px" }}>
+            <div>
+              <h2 style={{ fontSize: "20px", fontWeight: "800", color: "#0e1326", margin: 0 }}>
+                Skill Passport
+              </h2>
+              <p style={{ fontSize: "14px", color: "#7882a4", margin: "4px 0 0" }}>
+                Generate a shareable public link showing your verified skills. Control which
+                skills are visible to Hiring Partners.
+              </p>
+            </div>
+          </div>
+
+          {!passport ? (
+            <div style={{ padding: "24px", textAlign: "center", background: "#f8f9fe", borderRadius: "12px" }}>
+              <p style={{ margin: "0 0 16px", color: "#7882a4" }}>
+                You haven't generated a Skill Passport yet.
+              </p>
+              <button
+                type="button"
+                onClick={generatePassport}
+                disabled={generatingPassport}
+                style={{
+                  ...primaryButtonStyle(generatingPassport),
+                }}
+              >
+                {generatingPassport ? "Generating..." : "Generate my Skill Passport"}
+              </button>
+            </div>
+          ) : (
+            <>
+              <div style={{ marginBottom: "20px" }}>
+                <span style={{ fontSize: "13px", fontWeight: "600", color: "#7882a4", marginRight: "8px" }}>
+                  Public URL:
+                </span>
+                <span
+                  style={{
+                    fontSize: "13px",
+                    color: "#14325C",
+                    fontWeight: "700",
+                    wordBreak: "break-all",
+                  }}
+                >
+                  {`${window.location.origin}/passport/${passport.public_slug}`}
+                </span>
+              </div>
+
+              <div style={{ marginBottom: "20px" }}>
+                <h3 style={{ fontSize: "15px", fontWeight: "800", color: "#0e1326", margin: "0 0 12px" }}>
+                  Visible Skills
+                </h3>
+                <p style={{ fontSize: "13px", color: "#7882a4", margin: "0 0 12px" }}>
+                  Select which skills appear on your public passport page.
+                </p>
+                <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                  {claims.map((claim) => (
+                    <label
+                      key={claim.id}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        padding: "10px 14px",
+                        background: "#ffffff",
+                        border: "1px solid #e8ecf8",
+                        borderRadius: "12px",
+                        cursor: "pointer",
+                        fontSize: "13px",
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={visibleSkillIds.has(String(claim.id))}
+                        onChange={() => toggleVisibleSkill(String(claim.id))}
+                        style={{ width: "18px", height: "18px", margin: 0 }}
+                      />
+                      <div>
+                        <div style={{ fontWeight: "700", color: "#0e1326" }}>
+                          {claim.skill_name}
+                        </div>
+                        <div style={{ fontSize: "12px", color: "#7882a4" }}>
+                          {claim.skill_category || "Uncategorised"} &bull;
+                          {claim.display_label || (claim.tier === "verified" ? "Verified" : "Declared")}
+                        </div>
+                      </div>
+                    </label>
+                  ))}
+                  {claims.length === 0 && (
+                    <div style={{ padding: "12px", color: "#7882a4", fontSize: "13px" }}>
+                      No skills to display. Claim a skill first.
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleVisibilitySave}
+                disabled={savingVisibility}
+                style={{
+                  ...primaryButtonStyle(savingVisibility),
+                }}
+              >
+                {savingVisibility ? "Saving..." : "Save Visibility"}
+              </button>
+            </>
           )}
         </section>
       </main>

@@ -13,6 +13,8 @@ import ProfileSetup from "./pages/ProfileSetup";
 
 import StudentDashboard from "./pages/StudentDashboard";
 import Notifications from "./pages/Notifications";
+import SkillGap from "./pages/SkillGap";
+import PassportPublic from "./pages/PassportPublic";
 
 import ProviderDashboard from "./pages/ProviderDashboard";
 import ProviderProfile from "./pages/ProviderProfile";
@@ -62,10 +64,24 @@ function App() {
         }
       />
       <Route
+        path="/skill-gap"
+        element={
+          <ProtectedRoute allowedRoles={["member", "student", "graduate"]}>
+            <SkillGap />
+          </ProtectedRoute>
+        }
+      />
+      <Route
         path="/profile"
         element={
           <Navigate to="/dashboard" replace />
         }
+      />
+
+      {/* Public passport view (no auth) */}
+      <Route
+        path="/passport/:slug"
+        element={<PassportPublic />}
       />
 
       {/* Hiring Partner / Employer pages */}

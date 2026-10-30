@@ -5,6 +5,7 @@ import Logo from "./Logo";
 import {
   LayoutDashboard,
   ShieldCheck,
+  Target,
   Bell,
   LogOut,
   User,
@@ -48,7 +49,6 @@ export default function Navbar() {
           {/* Brand */}
           <div className="mc-nav-brand">
             <Logo height={44} href="/" />
-            <span className="mc-brand-tag">Proof-Based Hiring</span>
           </div>
 
           {/* Desktop Navigation Links */}
@@ -72,6 +72,10 @@ export default function Navbar() {
                 <Link to="/dashboard#claim-skill" className={`mc-nav-item ${isActive("/dashboard") ? "active" : ""}`}>
                   <ShieldCheck size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
                   Verified Skills
+                </Link>
+                <Link to="/skill-gap" className={`mc-nav-item ${isActive("/skill-gap") ? "active" : ""}`}>
+                  <Target size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
+                  Skill Gap
                 </Link>
               </>
             ) : isPartner ? (

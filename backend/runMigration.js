@@ -32,6 +32,7 @@ async function runMigration() {
     "004_product_pivot_schema.sql",
     "005_drop_legacy_jobboard_tables.sql",
     "006_phase1_scope_alignment.sql",
+    "007_claim_verification_and_deletion_audit.sql",
   ];
 
   try {

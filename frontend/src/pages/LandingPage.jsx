@@ -17,6 +17,7 @@ export default function LandingPage() {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [registerModalOpen, setRegisterModalOpen] = useState(false);
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
 
   return (
     <div className="landing-page">
@@ -51,9 +52,13 @@ export default function LandingPage() {
               Contact Us
             </Link>
 
-            <Link to="/login" className="btn-login-ghost">
+            <button
+              type="button"
+              className="btn-login-ghost"
+              onClick={() => setLoginModalOpen(true)}
+            >
               Login
-            </Link>
+            </button>
 
             <button
               type="button"
@@ -108,13 +113,16 @@ export default function LandingPage() {
             Contact Us
           </Link>
           <div className="mobile-drawer-footer">
-            <Link
-              to="/login"
-              onClick={() => setMobileMenuOpen(false)}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setLoginModalOpen(true);
+              }}
               className="mobile-login-btn"
             >
               Login
-            </Link>
+            </button>
             <button
               type="button"
               onClick={() => {
@@ -385,6 +393,105 @@ export default function LandingPage() {
               <Link to="/login" onClick={() => setRegisterModalOpen(false)}>
                 Sign In &rarr;
               </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* POPUP MODAL: LOGIN SELECTION (Member vs. Hiring Partner vs. University Admin) */}
+      {loginModalOpen && (
+        <div
+          className="landing-modal-overlay"
+          onClick={() => setLoginModalOpen(false)}
+        >
+          <div
+            className="landing-modal-dialog"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="login-modal-title"
+          >
+            <div className="landing-modal-header">
+              <div>
+                <h2 id="login-modal-title" className="landing-modal-title">
+                  Sign In
+                </h2>
+                <p className="landing-modal-subtitle">
+                  Choose your account type:
+                </p>
+              </div>
+              <button
+                type="button"
+                className="landing-modal-close"
+                onClick={() => setLoginModalOpen(false)}
+                aria-label="Close modal"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="landing-register-cards">
+              <button
+                type="button"
+                className="landing-register-card"
+                onClick={() => {
+                  setLoginModalOpen(false);
+                  navigate("/login?role=member");
+                }}
+              >
+                <div className="landing-register-card-icon">
+                  <User size={24} />
+                </div>
+                <div className="landing-register-card-text">
+                  <h3>Login as Member</h3>
+                  <p>
+                    Sign in as a candidate, student, or professional to access
+                    your verified skills dashboard.
+                  </p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                className="landing-register-card"
+                onClick={() => {
+                  setLoginModalOpen(false);
+                  navigate("/login?role=hiring_partner");
+                }}
+              >
+                <div className="landing-register-card-icon">
+                  <Building2 size={24} />
+                </div>
+                <div className="landing-register-card-text">
+                  <h3>Login as Hiring Partner</h3>
+                  <p>
+                    Sign in as an employer or recruiter to discover and hire
+                    verified talent.
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            <div className="landing-modal-footer">
+              <span>Don't have an account?</span>{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  setLoginModalOpen(false);
+                  setRegisterModalOpen(true);
+                }}
+                style={{
+                  background: "none",
+                  border: "none",
+                  color: "#14325C",
+                  fontWeight: "700",
+                  cursor: "pointer",
+                  padding: 0,
+                  textDecoration: "underline",
+                }}
+              >
+                Create an account &rarr;
+              </button>
             </div>
           </div>
         </div>

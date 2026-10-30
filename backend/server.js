@@ -11,6 +11,19 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Request logging: one line per request, including the status code.
+app.use((req, res, next) => {
+  const startedAt = Date.now();
+
+  res.on("finish", () => {
+    console.log(
+      `[${new Date().toISOString()}] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - startedAt}ms)`
+    );
+  });
+
+  next();
+});
+
 // Import route files
 const authRoutes = require("./routes/auth");
 const skillsRoutes = require("./routes/skills");
@@ -169,7 +182,17 @@ app.get("/api/test-db", async (req, res) => {
 // Start server
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`MERIT-CORE backend running on port ${PORT}`);
   console.log(`API documentation: http://localhost:${PORT}/api-docs`);
+});
+
+server.on("error", (error) => {
+  if (error.code === "EADDRINUSE") {
+    console.error(
+      `Cannot start: port ${PORT} is already in use. Stop the other process (or set PORT), then start again.`
+    );
+  } else {
+    console.error("Server failed to start:", error.message);
+  }
 });
