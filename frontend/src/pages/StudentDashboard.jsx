@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import { InstallButton, IosInstallHint } from "../components/InstallPrompt";
 import { getCurrentUser, apiFetch } from "../lib/api";
+import { Check, X } from "lucide-react";
 
 const cardStyle = {
   background: "#ffffff",
@@ -649,15 +650,33 @@ export default function StudentDashboard() {
                     {assessmentClaimId === claim.id && (
                       <div style={{ marginTop: "14px", padding: "12px", background: "#EEF1F6", borderRadius: "12px", border: "1px solid #e8ecf8" }}>
                         {assessmentResult ? (
-                          <div>
+                          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                             <div
                               style={{
-                                fontSize: "14px",
-                                fontWeight: "700",
-                                marginBottom: "8px",
-                                color: assessmentResult.passed ? "#059669" : "#b91c1c",
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: "6px",
+                                padding: "8px 14px",
+                                borderRadius: "10px",
+                                fontSize: "13px",
+                                fontWeight: "800",
+                                textTransform: "uppercase",
+                                letterSpacing: "0.4px",
+                                background: assessmentResult.passed ? "#ECFDF5" : "#FEF2F2",
+                                color: assessmentResult.passed ? "#065F46" : "#991B1B",
+                                border: "1px solid",
+                                borderColor: assessmentResult.passed ? "#BBF7D0" : "#FECACA",
+                                width: "fit-content",
                               }}
                             >
+                              {assessmentResult.passed ? (
+                                <Check size={14} strokeWidth={2.5} />
+                              ) : (
+                                <X size={14} strokeWidth={2.5} />
+                              )}
+                              {assessmentResult.passed ? "ASSESSMENT PASSED" : "ASSESSMENT NOT PASSED"}
+                            </div>
+                            <div style={{ fontSize: "13px", color: "#7882a4", marginBottom: "4px" }}>
                               {assessmentResult.message}
                             </div>
                             <button
