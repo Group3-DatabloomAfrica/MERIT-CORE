@@ -33,7 +33,7 @@ const labelStyle = {
 };
 
 const primaryButtonStyle = (disabled) => ({
-  minHeight: "48px",
+  minHeight: "44px",
   background: "#14325C",
   color: "#ffffff",
   border: "none",
@@ -595,15 +595,18 @@ export default function StudentDashboard() {
                           <strong style={{ fontSize: "15px", color: "#0e1326" }}>{claim.skill_name}</strong>
                           <span
                             style={{
-                              background: isVerified ? "#fff8e6" : "#f1f4fa",
-                              color: isVerified ? "#b45309" : "#5b6478",
+                              background: isVerified ? "#F0AB00" : "#F1F4FA",
+                              color: isVerified ? "#0E1326" : "#5B6478",
                               fontSize: "11px",
-                              fontWeight: "700",
+                              fontWeight: "800",
                               padding: "2px 8px",
                               borderRadius: "9999px",
+                              border: isVerified ? "none" : "1px solid #5B6478",
+                              textTransform: "uppercase",
+                              letterSpacing: "0.5px",
                             }}
                           >
-                            {claim.display_label || (isVerified ? "Verified" : "Declared")}
+                            {claim.display_label || (isVerified ? "VERIFIED" : "Declared")}
                           </span>
                         </div>
                         <span style={{ fontSize: "12px", color: "#7882a4", marginTop: "6px", display: "block" }}>
@@ -879,7 +882,7 @@ export default function StudentDashboard() {
                         </div>
                         <div style={{ fontSize: "12px", color: "#7882a4" }}>
                           {claim.skill_category || "Uncategorised"} &bull;
-                          {claim.display_label || (claim.tier === "verified" ? "Verified" : "Declared")}
+                          {claim.display_label || (claim.tier === "verified" ? "VERIFIED" : "Declared")}
                         </div>
                       </div>
                     </label>

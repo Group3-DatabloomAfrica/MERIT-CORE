@@ -10,8 +10,8 @@
 }
 
 .how-it-works-page .nav-item-link.active {
-  color: #F0AB00 !important;
-  border-bottom: 2px solid #F0AB00;
+  color: #14325C !important;
+  border-bottom: 2px solid #14325C;
   padding-bottom: 4px !important;
 }
 
@@ -33,7 +33,7 @@
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.5px;
-  color: #F0AB00;
+  color: #14325C;
   text-transform: uppercase;
   margin-bottom: 12px;
 }

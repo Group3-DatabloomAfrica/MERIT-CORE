@@ -71,7 +71,7 @@ export default function ProviderDashboard() {
 
           <div style={{ background: "#ffffff", padding: "24px", borderRadius: "18px", border: "1px solid #e8ecf8", boxShadow: "0 4px 14px rgba(20, 50, 92, 0.04)" }}>
             <span style={{ fontSize: "13px", fontWeight: "600", color: "#7882a4" }}>Hiring Time Reduction</span>
-            <div style={{ fontSize: "32px", fontWeight: "800", color: "#F0AB00", marginTop: "6px" }}>
+            <div style={{ fontSize: "32px", fontWeight: "800", color: "#0E1326", marginTop: "6px" }}>
               -65%
             </div>
             <span style={{ fontSize: "12px", color: "#7882a4" }}>Vs traditional CV filtering</span>

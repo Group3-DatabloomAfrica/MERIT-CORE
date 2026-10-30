@@ -46,9 +46,9 @@ const primaryButtonStyle = (disabled) => ({
 });
 
 const statusLabel = (status) => {
-  if (status === "met") return { text: "Met", color: "#b45309", bg: "#fff8e6" };
+  if (status === "met") return { text: "Met", color: "#059669", bg: "#ecfdf5" };
   if (status === "not_met") return { text: "Not Met", color: "#b91c1c", bg: "#fef2f2" };
-  return { text: "Not Claimed", color: "#5b6478", bg: "#f1f4fa" };
+  return { text: "Not Claimed", color: "#5B6478", bg: "#F1F4FA", border: "1px solid #5B6478" };
 };
 
 export default function SkillGap() {
@@ -304,18 +304,21 @@ export default function SkillGap() {
                         {g.self_level !== null ? `Level ${g.self_level}` : "—"}
                       </td>
                       <td style={{ padding: "12px" }}>
-                        <span
-                          style={{
-                            background: statusInfo.bg,
-                            color: statusInfo.color,
-                            fontSize: "11px",
-                            fontWeight: "700",
-                            padding: "2px 8px",
-                            borderRadius: "9999px",
-                          }}
-                        >
-                          {statusInfo.text}
-                        </span>
+                      <span
+                        style={{
+                          background: statusInfo.bg,
+                          color: statusInfo.color,
+                          fontSize: "11px",
+                          fontWeight: "700",
+                          padding: "2px 8px",
+                          borderRadius: "9999px",
+                          border: statusInfo.border || "none",
+                          textTransform: statusInfo.border ? "uppercase" : "none",
+                          letterSpacing: statusInfo.border ? "0.5px" : "normal",
+                        }}
+                      >
+                        {statusInfo.text}
+                      </span>
                       </td>
                     </tr>
                   );

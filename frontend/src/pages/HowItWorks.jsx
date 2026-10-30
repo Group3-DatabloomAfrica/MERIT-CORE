@@ -301,7 +301,7 @@ export default function HowItWorks() {
             Join MERIT-CORE today. Let your verifiable work open doors to top hiring partners.
           </p>
           <div style={{ display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap", marginTop: "24px" }}>
-            <Link to="/signup" className="btn-primary-gold">
+            <Link to="/signup" className="btn-primary">
               Create Candidate Account
             </Link>
             <Link to="/signup" className="btn-secondary-outline">

@@ -48,10 +48,10 @@ export default function PassportPublic() {
   }, [slug]);
 
   const statusLabel = (tier, labelOverride) => {
-  if (tier === "verified") {
-    return { text: labelOverride || "Verified", color: "#b45309", bg: "#fff8e6" };
+    if (tier === "verified") {
+      return { text: labelOverride || "VERIFIED", color: "#0E1326", bg: "#F0AB00" };
     }
-    return { text: "Declared", color: "#5b6478", bg: "#f1f4fa" };
+    return { text: "Declared", color: "#5B6478", bg: "#F1F4FA", border: "1px solid #5B6478" };
   };
 
   return (
@@ -153,6 +153,9 @@ export default function PassportPublic() {
                           fontWeight: "800",
                           padding: "4px 10px",
                           borderRadius: "9999px",
+                          border: statusInfo.border || "none",
+                          textTransform: statusInfo.border ? "uppercase" : "none",
+                          letterSpacing: statusInfo.border ? "0.5px" : "normal",
                         }}
                       >
                         {statusInfo.text}

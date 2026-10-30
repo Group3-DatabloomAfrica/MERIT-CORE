@@ -90,7 +90,7 @@
 .landing-page .edumon-nav-center button:hover,
 .nav-item-link:hover,
 .nav-item-btn:hover {
-  color: #F0AB00 !important;
+  color: #14325C !important;
 }
 
 .nav-chevron {
@@ -129,14 +129,14 @@
 
 .nav-sub-menu a:hover {
   background: #f7fafc !important;
-  color: #F0AB00 !important;
+  color: #14325C !important;
 }
 
-/* Right Section: Slanted Brand Gold Wedge */
+/* Right Section: Slanted Brand Navy Wedge */
 .edumon-nav-right-wedge {
   height: 74px;
-  background: #F0AB00;
-  background-image: linear-gradient(135deg, #F0AB00 0%, #e5a300 100%);
+  background: #14325C;
+  background-image: linear-gradient(135deg, #14325C 0%, #0e2a4e 100%);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 45px 100%);
   display: flex;
   align-items: center;
@@ -268,8 +268,8 @@
   flex: 1;
   display: block;
   text-align: center;
-  background: #F0AB00;
-  color: #081028;
+  background: #14325C;
+  color: #ffffff;
   padding: 12px 18px;
   border-radius: 9999px;
   border: none;
@@ -352,32 +352,33 @@
 
 .hero-cta-arrow {
   font-size: 20px;
-  color: #F0AB00;
+  color: #14325C;
   line-height: 1;
   display: flex;
   align-items: center;
 }
 
-.btn-primary-gold {
-  background: #F0AB00;
-  color: #081028;
+.btn-primary {
+  background: #14325C;
+  color: #ffffff;
   font-weight: 700;
   padding: 14px 28px;
   border-radius: 9999px;
   border: none;
-  box-shadow: 0 8px 20px rgba(240, 171, 0, 0.25);
+  box-shadow: 0 8px 20px rgba(20, 50, 92, 0.25);
   font-size: 15px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: all 150ms ease;
   cursor: pointer;
+  min-height: 44px;
 }
 
-.btn-primary-gold:hover {
-  background: #e5a300;
+.btn-primary:hover {
+  background: #0e2a4e;
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(240, 171, 0, 0.32);
+  box-shadow: 0 10px 24px rgba(20, 50, 92, 0.32);
 }
 
 .btn-secondary-outline {
@@ -459,7 +460,7 @@
   height: 18px;
   border-radius: 50%;
   background: rgba(240, 171, 0, 0.15);
-  color: #F0AB00;
+  color: #0E1326;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -470,7 +471,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #F0AB00;
+  color: #0E1326;
 }
 
 .skill-card-title {
@@ -655,7 +656,7 @@
 }
 
 .footer-col-links a:hover {
-  color: #F0AB00;
+  color: #14325C;
   transform: translateX(2px);
 }
 
@@ -818,7 +819,7 @@
 }
 
 .journey-path-link:hover {
-  color: #F0AB00;
+  color: #14325C;
 }
 
 .journey-teaser-cta {

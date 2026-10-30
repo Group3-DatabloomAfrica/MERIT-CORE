@@ -159,7 +159,7 @@ export default function LandingPage() {
               <div className="hero-button-row">
                 <span className="hero-cta-statement">Let&apos;s dive in</span>
                 <span className="hero-cta-arrow" aria-hidden="true">→</span>
-                <Link to="/get-started" className="btn-primary-gold">
+                <Link to="/get-started" className="btn-primary">
                   Perform a Survey
                 </Link>
               </div>
@@ -275,7 +275,7 @@ export default function LandingPage() {
           <p className="final-cta-subtext">
             Join MERIT-CORE and let your verified skills open doors.
           </p>
-          <Link to="/signup" className="btn-primary-gold">
+          <Link to="/signup" className="btn-primary">
             Create Your Free Account
           </Link>
         </div>

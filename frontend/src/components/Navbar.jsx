@@ -128,7 +128,7 @@ export default function Navbar() {
                     width: "8px",
                     height: "8px",
                     borderRadius: "50%",
-                    background: "#F0AB00",
+                    background: "#14325C",
                     border: "2px solid #ffffff",
                   }}
                 />

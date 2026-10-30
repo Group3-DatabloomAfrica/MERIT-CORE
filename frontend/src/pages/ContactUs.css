@@ -27,7 +27,7 @@
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
-  color: #F0AB00;
+  color: #14325C;
   text-transform: uppercase;
   margin-bottom: 12px;
 }
@@ -112,7 +112,7 @@
 }
 
 .contact-direct-link:hover {
-  color: #F0AB00;
+  color: #14325C;
 }
 
 /* Contact Form Card */
@@ -179,8 +179,8 @@
 }
 
 .contact-submit-btn {
-  background: #F0AB00;
-  color: #081028;
+  background: #14325C;
+  color: #ffffff;
   font-size: 15px;
   font-weight: 800;
   padding: 14px 28px;
@@ -188,15 +188,16 @@
   border: none;
   cursor: pointer;
   transition: all 160ms ease;
-  box-shadow: 0 4px 14px rgba(240, 171, 0, 0.35);
+  box-shadow: 0 4px 14px rgba(20, 50, 92, 0.35);
   margin-top: 6px;
   width: 100%;
+  min-height: 44px;
 }
 
 .contact-submit-btn:hover:not(:disabled) {
-  background: #e5a300;
+  background: #0e2a4e;
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(240, 171, 0, 0.45);
+  box-shadow: 0 6px 20px rgba(20, 50, 92, 0.45);
 }
 
 .contact-submit-btn:disabled {
@@ -295,7 +296,7 @@
 }
 
 .contact-faq-link:hover {
-  color: #F0AB00;
+  color: #14325C;
   text-decoration: underline;
 }
 
@@ -315,7 +316,7 @@
 .contact-footer-heading {
   font-size: 13px;
   font-weight: 800;
-  color: #F0AB00;
+  color: #14325C;
   text-transform: uppercase;
   letter-spacing: 1px;
   margin: 0 0 16px;
@@ -339,7 +340,7 @@
 }
 
 .contact-footer-link:hover {
-  color: #F0AB00;
+  color: #14325C;
 }
 
 @media (max-width: 768px) {
