@@ -4,7 +4,7 @@ const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const { OAuth2Client } = require("google-auth-library");
 const pool = require("../db");
-const { sendVerificationEmail } = require("../emailService");
+const { sendVerificationEmail, transporter } = require("../emailService");
 const authenticateToken = require("../middleware/authMiddleware");
 
 const router = express.Router();
@@ -197,7 +197,7 @@ router.get("/verify-email", async (req, res) => {
   }
 });
 
-// Log in
+// Log in — Step 1: validate credentials, send verification code to email
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -245,6 +245,95 @@ router.post("/login", async (req, res) => {
       });
     }
 
+    // Generate 6-digit verification code
+    const loginCode = Math.floor(100000 + Math.random() * 900000).toString();
+    const loginCodeExpiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
+
+    // Hash the code before storing
+    const codeHash = crypto.createHash("sha256").update(loginCode).digest("hex");
+
+    await pool.query(
+      `UPDATE users SET login_code = $1, login_code_expires_at = $2 WHERE id = $3`,
+      [codeHash, loginCodeExpiresAt, user.id]
+    );
+
+    // Send verification code via email
+    try {
+      await transporter.sendMail({
+        from: `"MERIT-CORE" <${process.env.EMAIL_USER}>`,
+        to: user.email,
+        subject: "Your MERIT-CORE sign-in verification code",
+        text: `Your verification code is ${loginCode}. It expires in 10 minutes.`,
+        html: `
+          <h2>MERIT-CORE Sign-In Code</h2>
+          <p>Your verification code is <strong>${loginCode}</strong>.</p>
+          <p>This code expires in 10 minutes.</p>
+          <p>If you did not request this, you can ignore this email.</p>
+        `,
+      });
+    } catch (mailErr) {
+      console.warn("Verification email not sent:", mailErr.message);
+      // Still return success so the flow isn't broken by email issues in dev
+    }
+
+    return res.status(200).json({
+      success: true,
+      requiresVerification: true,
+      email: user.email,
+      message: "A verification code has been sent to your email.",
+    });
+  } catch (error) {
+    console.error("Login failed:", error.message);
+    return res.status(500).json({ message: "Login failed due to a server error." });
+  }
+});
+
+// Log in — Step 2: verify code and return JWT
+router.post("/verify-login-code", async (req, res) => {
+  try {
+    const { email, code } = req.body;
+
+    if (!email || !code) {
+      return res.status(400).json({ message: "Email and verification code are required." });
+    }
+
+    const result = await pool.query(
+      `SELECT u.id, u.full_name, u.email, u.role, u.is_verified,
+              u.login_code, u.login_code_expires_at,
+              o.id AS organization_id, o.name AS organization_name
+       FROM users u
+       LEFT JOIN organization_memberships om ON u.id = om.user_id
+       LEFT JOIN organizations o ON om.organization_id = o.id
+       WHERE LOWER(u.email) = $1`,
+      [email.trim().toLowerCase()]
+    );
+
+    const user = result.rows[0];
+
+    if (!user) {
+      return res.status(401).json({ message: "Invalid email or verification code." });
+    }
+
+    if (!user.login_code || !user.login_code_expires_at) {
+      return res.status(401).json({ message: "No verification code was sent. Please log in again." });
+    }
+
+    if (new Date() > new Date(user.login_code_expires_at)) {
+      return res.status(401).json({ message: "Verification code has expired. Please log in again." });
+    }
+
+    const codeHash = crypto.createHash("sha256").update(code).digest("hex");
+
+    if (codeHash !== user.login_code) {
+      return res.status(401).json({ message: "Invalid verification code." });
+    }
+
+    // Clear the used code
+    await pool.query(
+      `UPDATE users SET login_code = NULL, login_code_expires_at = NULL WHERE id = $1`,
+      [user.id]
+    );
+
     const token = jwt.sign(
       { sub: String(user.id), role: user.role },
       JWT_SECRET,
@@ -265,8 +354,8 @@ router.post("/login", async (req, res) => {
       }
     });
   } catch (error) {
-    console.error("Login failed:", error.message);
-    return res.status(500).json({ message: "Login failed due to a server error." });
+    console.error("Verify login code failed:", error.message);
+    return res.status(500).json({ message: "Failed to verify login code." });
   }
 });
 
@@ -350,10 +439,20 @@ router.post("/google", async (req, res) => {
 
     let payload;
     try {
-      const ticket = await googleClient.verifyIdToken({
-        idToken,
-        audience: process.env.GOOGLE_CLIENT_ID,
-      });
+      // Verify against Google, but never let a stalled outbound request hang
+      // the sign-in forever (Google's cert lookup is a network round trip).
+      const ticket = await Promise.race([
+        googleClient.verifyIdToken({
+          idToken,
+          audience: process.env.GOOGLE_CLIENT_ID,
+        }),
+        new Promise((_, reject) =>
+          setTimeout(
+            () => reject(new Error("Google token verification timed out.")),
+            15000
+          )
+        ),
+      ]);
       payload = ticket.getPayload();
     } catch (verifyError) {
       console.error("Google ID token verification failed:", verifyError.message);

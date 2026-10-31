@@ -16,6 +16,9 @@ export default function Login() {
   const [forgotModalOpen, setForgotModalOpen] = useState(false);
   const [forgotEmail, setForgotEmail] = useState("");
   const [forgotMsg, setForgotMsg] = useState("");
+  const [verificationStep, setVerificationStep] = useState(false);
+  const [verificationEmail, setVerificationEmail] = useState("");
+  const [verificationCode, setVerificationCode] = useState("");
 
   const routeUserByRole = (role) => {
     if (role === "university_admin") {
@@ -34,14 +37,35 @@ export default function Login() {
     setError("");
     setLoading(true);
     try {
-      const response = await apiFetch("/auth/login", {
-        method: "POST",
-        body: JSON.stringify({ email, password }),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.message || "Unable to log in.");
-      saveSession(data);
-      routeUserByRole(data.user?.role);
+      if (verificationStep) {
+        // Step 2: verify the code
+        const response = await apiFetch("/auth/verify-login-code", {
+          method: "POST",
+          body: JSON.stringify({ email: verificationEmail, code: verificationCode }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || "Invalid verification code.");
+        saveSession(data);
+        routeUserByRole(data.user?.role);
+        setVerificationStep(false);
+        setVerificationCode("");
+        setVerificationEmail("");
+      } else {
+        // Step 1: validate credentials and request code
+        const response = await apiFetch("/auth/login", {
+          method: "POST",
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || "Unable to log in.");
+        if (data.requiresVerification) {
+          setVerificationEmail(email);
+          setVerificationStep(true);
+        } else {
+          saveSession(data);
+          routeUserByRole(data.user?.role);
+        }
+      }
     } catch (err) {
       setError(err.message || "Unable to connect to the server. Please try again.");
     } finally {
@@ -112,8 +136,96 @@ export default function Login() {
           </div>
         )}
 
-        {/* Regular Login Form */}
-        <form onSubmit={handleSubmit}>
+        {verificationStep ? (
+          <>
+            {/* Verification Code Form */}
+            <form onSubmit={handleSubmit}>
+              <div style={{ marginBottom: "16px" }}>
+                <label
+                  style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "#0e1326", marginBottom: "6px" }}
+                >
+                  Verification Code
+                </label>
+                <p style={{ fontSize: "13px", color: "#7882a4", marginBottom: "12px" }}>
+                  A 6-digit code has been sent to <strong>{verificationEmail}</strong>. Enter it below to sign in.
+                </p>
+                <input
+                  id="verification-code"
+                  type="text"
+                  maxLength="6"
+                  required
+                  value={verificationCode}
+                  onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, ""))}
+                  placeholder="000000"
+                  style={{
+                    width: "100%",
+                    padding: "12px 16px",
+                    borderRadius: "9999px",
+                    border: "1px solid #d6ddf3",
+                    fontSize: "18px",
+                    fontWeight: "700",
+                    letterSpacing: "4px",
+                    outline: "none",
+                    boxSizing: "border-box",
+                    background: "#fbfcfe",
+                    textAlign: "center",
+                    transition: "border-color 150ms ease",
+                  }}
+                  onFocus={(e) => (e.target.style.borderColor = "#14325C")}
+                  onBlur={(e) => (e.target.style.borderColor = "#d6ddf3")}
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                style={{
+                  width: "100%",
+                  background: "#14325C",
+                  color: "#ffffff",
+                  border: "none",
+                  padding: "14px",
+                  borderRadius: "9999px",
+                  fontSize: "15px",
+                  fontWeight: "700",
+                  cursor: "pointer",
+                  boxShadow: "0 6px 18px rgba(20, 50, 92, 0.35)",
+                  marginTop: "12px",
+                  transition: "transform 150ms ease, background 150ms ease",
+                }}
+              >
+                {loading ? "Verifying..." : "Verify Code & Sign In"}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setVerificationStep(false);
+                  setVerificationEmail("");
+                  setVerificationCode("");
+                }}
+                style={{
+                  width: "100%",
+                  marginTop: "10px",
+                  padding: "12px",
+                  background: "transparent",
+                  border: "1px solid #d6ddf3",
+                  borderRadius: "9999px",
+                  fontSize: "13px",
+                  fontWeight: "700",
+                  color: "#7882a4",
+                  cursor: "pointer",
+                  transition: "all 150ms ease",
+                }}
+              >
+                Use a different email
+              </button>
+            </form>
+          </>
+        ) : (
+          <>
+            {/* Regular Login Form */}
+            <form onSubmit={handleSubmit}>
           <div style={{ marginBottom: "16px" }}>
             <label
               htmlFor="email"
@@ -235,6 +347,8 @@ export default function Login() {
             {loading ? "Authenticating..." : "Sign In"}
           </button>
         </form>
+          </>
+        )}
 
         {/* Or sign in with social */}
         <div

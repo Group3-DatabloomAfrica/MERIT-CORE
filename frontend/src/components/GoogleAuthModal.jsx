@@ -21,6 +21,8 @@ export default function GoogleAuthModal({ isOpen, onClose, initialRole = "member
   if (!isOpen) return null;
 
   const handleGoogleSuccess = async (credentialResponse) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000);
     try {
       setLoading(true);
       setError("");
@@ -39,6 +41,9 @@ export default function GoogleAuthModal({ isOpen, onClose, initialRole = "member
       const res = await apiFetch("/auth/google", {
         method: "POST",
         body: JSON.stringify(payload),
+        signal: controller.signal,
+        // Show verification failures inside the modal instead of bouncing to /login.
+        skipAuthRedirect: true,
       });
 
       const data = await res.json();
@@ -67,8 +72,13 @@ export default function GoogleAuthModal({ isOpen, onClose, initialRole = "member
       onClose();
     } catch (err) {
       console.error("Google auth error:", err);
-      setError(err.message || "Failed to sign in with Google.");
+      if (err.name === "AbortError") {
+        setError("The server took too long to respond. Please try again.");
+      } else {
+        setError(err.message || "Failed to sign in with Google.");
+      }
     } finally {
+      clearTimeout(timeoutId);
       setLoading(false);
     }
   };

@@ -25,13 +25,18 @@ export function clearSession() {
 }
 
 export async function apiFetch(path, options = {}) {
-  const headers = new Headers(options.headers || {});
+  // Auth endpoints (e.g. Google sign-in) handle their own errors inline.
+  // They must not trigger the global "session expired" redirect on a 401,
+  // otherwise a rejected sign-in attempt silently bounces back to /login.
+  const { skipAuthRedirect = false, ...fetchOptions } = options;
+
+  const headers = new Headers(fetchOptions.headers || {});
   const token = getAuthToken();
   if (token) headers.set("Authorization", `Bearer ${token}`);
-  if (options.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+  if (fetchOptions.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
 
-  const response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
-  if (response.status === 401) {
+  const response = await fetch(`${API_BASE_URL}${path}`, { ...fetchOptions, headers });
+  if (response.status === 401 && !skipAuthRedirect) {
     clearSession();
     if (typeof window !== "undefined" && window.location.pathname !== "/login") {
       window.location.assign("/login");
