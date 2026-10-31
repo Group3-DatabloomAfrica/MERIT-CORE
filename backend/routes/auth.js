@@ -65,9 +65,7 @@ router.post("/register", async (req, res) => {
 
     const verificationTokenExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
 
-    // In dev / test mode, we verify the user automatically so they can demo immediately!
-    const autoVerify = process.env.NODE_ENV !== "production";
-
+    // Always create user unverified — signup code must be confirmed first
     const result = await pool.query(
       `INSERT INTO users
         (
@@ -86,7 +84,7 @@ router.post("/register", async (req, res) => {
         normalizedEmail,
         passwordHash,
         canonicalRole,
-        autoVerify,
+        false,
         verificationTokenHash,
         verificationTokenExpiresAt
       ]
@@ -121,31 +119,39 @@ router.post("/register", async (req, res) => {
       );
     }
 
-    // Try sending email if SMTP configured, but don't fail registration
-    try {
-      const appUrl = process.env.APP_URL || "http://localhost:5173";
-      const verificationUrl = `${appUrl}/verify-email?token=${verificationToken}`;
-      await sendVerificationEmail(normalizedEmail, verificationUrl);
-    } catch (mailErr) {
-      console.warn("Verification email not sent (SMTP not configured):", mailErr.message);
-    }
+    // Generate 6-digit signup verification code
+    const signupCode = Math.floor(100000 + Math.random() * 900000).toString();
+    const signupCodeExpiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
+    const signupCodeHash = crypto.createHash("sha256").update(signupCode).digest("hex");
 
-    // Return token if auto-verified
-    let token = null;
-    if (autoVerify) {
-      token = jwt.sign(
-        { sub: String(newUser.id), role: newUser.role },
-        JWT_SECRET,
-        { expiresIn: "7d" }
-      );
+    await pool.query(
+      `UPDATE users SET signup_code = $1, signup_code_expires_at = $2 WHERE id = $3`,
+      [signupCodeHash, signupCodeExpiresAt, newUser.id]
+    );
+
+    // Send signup verification code via email
+    try {
+      await transporter.sendMail({
+        from: `"MERIT-CORE" <${process.env.EMAIL_USER}>`,
+        to: newUser.email,
+        subject: "Your MERIT-CORE signup verification code",
+        text: `Your verification code is ${signupCode}. It expires in 10 minutes.`,
+        html: `
+          <h2>MERIT-CORE Signup Code</h2>
+          <p>Your verification code is <strong>${signupCode}</strong>.</p>
+          <p>This code expires in 10 minutes.</p>
+          <p>If you did not create this account, you can ignore this email.</p>
+        `,
+      });
+    } catch (mailErr) {
+      console.warn("Signup verification email not sent:", mailErr.message);
     }
 
     return res.status(201).json({
-      message: autoVerify
-        ? "Account created successfully! You are ready to explore MERIT-CORE."
-        : "Registration successful. Please check your email to verify your account.",
-      token,
-      user: newUser
+      success: true,
+      requiresVerification: true,
+      email: newUser.email,
+      message: "A verification code has been sent to your email. Please enter it to complete signup.",
     });
   } catch (error) {
     if (error.code === "23505") {
@@ -153,6 +159,77 @@ router.post("/register", async (req, res) => {
     }
     console.error("Registration failed:", error);
     return res.status(500).json({ message: "Registration failed due to a server error." });
+  }
+});
+
+// Verify signup code and complete registration
+router.post("/verify-signup-code", async (req, res) => {
+  try {
+    const { email, code } = req.body;
+
+    if (!email || !code) {
+      return res.status(400).json({ message: "Email and verification code are required." });
+    }
+
+    const result = await pool.query(
+      `SELECT u.id, u.full_name, u.email, u.role, u.is_verified,
+              u.signup_code, u.signup_code_expires_at,
+              o.id AS organization_id, o.name AS organization_name
+       FROM users u
+       LEFT JOIN organization_memberships om ON u.id = om.user_id
+       LEFT JOIN organizations o ON om.organization_id = o.id
+       WHERE LOWER(u.email) = $1`,
+      [email.trim().toLowerCase()]
+    );
+
+    const user = result.rows[0];
+
+    if (!user) {
+      return res.status(401).json({ message: "Invalid email or verification code." });
+    }
+
+    if (!user.signup_code || !user.signup_code_expires_at) {
+      return res.status(401).json({ message: "No verification code was sent. Please register again." });
+    }
+
+    if (new Date() > new Date(user.signup_code_expires_at)) {
+      return res.status(401).json({ message: "Verification code has expired. Please register again." });
+    }
+
+    const codeHash = crypto.createHash("sha256").update(code).digest("hex");
+
+    if (codeHash !== user.signup_code) {
+      return res.status(401).json({ message: "Invalid verification code." });
+    }
+
+    // Clear the used code and mark user as verified
+    await pool.query(
+      `UPDATE users SET signup_code = NULL, signup_code_expires_at = NULL, is_verified = TRUE WHERE id = $1`,
+      [user.id]
+    );
+
+    const token = jwt.sign(
+      { sub: String(user.id), role: user.role },
+      JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
+    return res.status(200).json({
+      message: "Account verified and created successfully.",
+      token,
+      user: {
+        id: user.id,
+        full_name: user.full_name,
+        email: user.email,
+        role: user.role,
+        is_verified: true,
+        organization_id: user.organization_id,
+        organization_name: user.organization_name
+      }
+    });
+  } catch (error) {
+    console.error("Verify signup code failed:", error.message);
+    return res.status(500).json({ message: "Failed to verify signup code." });
   }
 });
 

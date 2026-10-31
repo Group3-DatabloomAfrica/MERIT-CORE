@@ -19,6 +19,9 @@ export default function Signup() {
   const [error, setError] = useState("");
   const [googleModalOpen, setGoogleModalOpen] = useState(false);
   const [termsModalOpen, setTermsModalOpen] = useState(false);
+  const [signupVerificationStep, setSignupVerificationStep] = useState(false);
+  const [signupVerificationEmail, setSignupVerificationEmail] = useState("");
+  const [signupVerificationCode, setSignupVerificationCode] = useState("");
 
   const routeUserByRole = (targetRole) => {
     if (targetRole === "university_admin") {
@@ -40,6 +43,30 @@ export default function Signup() {
     e.preventDefault();
     setError("");
 
+    if (signupVerificationStep) {
+      // Step 2: verify the signup code
+      try {
+        setLoading(true);
+        const response = await apiFetch("/auth/verify-signup-code", {
+          method: "POST",
+          body: JSON.stringify({ email: signupVerificationEmail, code: signupVerificationCode }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || "Invalid verification code.");
+        saveSession(data);
+        routeUserByRole(data.user?.role || role);
+        setSignupVerificationStep(false);
+        setSignupVerificationCode("");
+        setSignupVerificationEmail("");
+      } catch (err) {
+        setError(err.message || "Failed to verify signup code.");
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
+    // Step 1: register and request verification code
     if (!agreeTerms) {
       setError("Please agree to the Terms & Conditions to create an account.");
       return;
@@ -68,18 +95,12 @@ export default function Signup() {
         throw new Error(data.message || "Registration failed. Please try again.");
       }
 
-      // Automatically sign in
-      const loginRes = await apiFetch("/auth/login", {
-        method: "POST",
-        body: JSON.stringify({ email: email.trim(), password }),
-      });
-      const loginData = await loginRes.json();
-
-      if (loginRes.ok && loginData.token) {
-        saveSession(loginData);
-        routeUserByRole(loginData.user?.role || role);
+      if (data.requiresVerification) {
+        setSignupVerificationEmail(email.trim());
+        setSignupVerificationStep(true);
       } else {
-        navigate("/login");
+        saveSession(data);
+        routeUserByRole(data.user?.role || role);
       }
     } catch (err) {
       console.error("Signup error:", err);
@@ -181,8 +202,96 @@ export default function Signup() {
           ))}
         </div>
 
-        {/* Signup Form */}
-        <form onSubmit={handleSubmit}>
+        {signupVerificationStep ? (
+          <>
+            {/* Verification Code Form */}
+            <form onSubmit={handleSubmit}>
+              <div style={{ marginBottom: "16px" }}>
+                <label
+                  style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "#0e1326", marginBottom: "6px" }}
+                >
+                  Verification Code
+                </label>
+                <p style={{ fontSize: "13px", color: "#7882a4", marginBottom: "12px" }}>
+                  A 6-digit code has been sent to <strong>{signupVerificationEmail}</strong>. Enter it below to complete your account.
+                </p>
+                <input
+                  id="verification-code"
+                  type="text"
+                  maxLength="6"
+                  required
+                  value={signupVerificationCode}
+                  onChange={(e) => setSignupVerificationCode(e.target.value.replace(/\D/g, ""))}
+                  placeholder="000000"
+                  style={{
+                    width: "100%",
+                    padding: "12px 16px",
+                    borderRadius: "9999px",
+                    border: "1px solid #d6ddf3",
+                    fontSize: "18px",
+                    fontWeight: "700",
+                    letterSpacing: "4px",
+                    outline: "none",
+                    boxSizing: "border-box",
+                    background: "#fbfcfe",
+                    textAlign: "center",
+                    transition: "border-color 150ms ease",
+                  }}
+                  onFocus={(e) => (e.target.style.borderColor = "#14325C")}
+                  onBlur={(e) => (e.target.style.borderColor = "#d6ddf3")}
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                style={{
+                  width: "100%",
+                  background: "#14325C",
+                  color: "#ffffff",
+                  border: "none",
+                  padding: "14px",
+                  borderRadius: "9999px",
+                  fontSize: "15px",
+                  fontWeight: "700",
+                  cursor: "pointer",
+                  boxShadow: "0 6px 18px rgba(20, 50, 92, 0.35)",
+                  marginTop: "12px",
+                  transition: "transform 150ms ease, background 150ms ease",
+                }}
+              >
+                {loading ? "Verifying..." : "Verify Code & Create Account"}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSignupVerificationStep(false);
+                  setSignupVerificationEmail("");
+                  setSignupVerificationCode("");
+                }}
+                style={{
+                  width: "100%",
+                  marginTop: "10px",
+                  padding: "12px",
+                  background: "transparent",
+                  border: "1px solid #d6ddf3",
+                  borderRadius: "9999px",
+                  fontSize: "13px",
+                  fontWeight: "700",
+                  color: "#7882a4",
+                  cursor: "pointer",
+                  transition: "all 150ms ease",
+                }}
+              >
+                Use a different email
+              </button>
+            </form>
+          </>
+        ) : (
+          <>
+            {/* Signup Form */}
+            <form onSubmit={handleSubmit}>
           <div style={{ marginBottom: "14px" }}>
             <label
               style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "#0e1326", marginBottom: "6px" }}
@@ -380,6 +489,8 @@ export default function Signup() {
             {loading ? "Creating Account..." : "Sign Up"}
           </button>
         </form>
+          </>
+        )}
 
         {/* Divider */}
         <div
