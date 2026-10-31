@@ -39,9 +39,6 @@ export default function ProtectedRoute({ children, allowedRoles }) {
       if (normalizedUserRole === "hiring_partner") {
         return <Navigate to="/provider" replace />;
       }
-      if (normalizedUserRole === "university_admin") {
-        return <Navigate to="/university" replace />;
-      }
       return <Navigate to="/dashboard" replace />;
     }
   }

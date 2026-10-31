@@ -29,11 +29,9 @@ export default function Navbar() {
   const role = user?.role;
   const isMember = role === "member" || role === "student" || role === "graduate";
   const isPartner = role === "hiring_partner" || role === "employer" || role === "company_admin";
-  const isUniversity = role === "university_admin";
   const isAdmin = role === "platform_admin";
 
   const getRoleBadge = () => {
-    if (isUniversity) return { text: "University Verifier", bg: "#EEF1F6", color: "#14325C" };
     if (isPartner) return { text: "Hiring Partner", bg: "#ecfdf5", color: "#059669" };
     if (isAdmin) return { text: "Platform Admin", bg: "#fef3c7", color: "#b45309" };
     return { text: "Member", bg: "#EEF1F6", color: "#14325C" };
@@ -84,10 +82,6 @@ export default function Navbar() {
                   <LayoutDashboard size={15} style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
                   Overview
                 </Link>
-              </>
-            ) : isUniversity ? (
-              <>
-                {/* University verification workflow removed for Phase 1 scope */}
               </>
             ) : (
               <>

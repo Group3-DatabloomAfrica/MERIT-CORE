@@ -21,9 +21,7 @@ export default function Login() {
   const [verificationCode, setVerificationCode] = useState("");
 
   const routeUserByRole = (role) => {
-    if (role === "university_admin") {
-      navigate("/university", { replace: true });
-    } else if (role === "hiring_partner" || role === "employer" || role === "company_admin") {
+    if (role === "hiring_partner" || role === "employer" || role === "company_admin") {
       navigate("/provider", { replace: true });
     } else if (role === "platform_admin") {
       navigate("/admin", { replace: true });

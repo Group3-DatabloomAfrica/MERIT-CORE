@@ -398,7 +398,7 @@ export default function LandingPage() {
         </div>
       )}
 
-      {/* POPUP MODAL: LOGIN SELECTION (Member vs. Hiring Partner vs. University Admin) */}
+      {/* POPUP MODAL: LOGIN SELECTION (Member vs. Hiring Partner) */}
       {loginModalOpen && (
         <div
           className="landing-modal-overlay"

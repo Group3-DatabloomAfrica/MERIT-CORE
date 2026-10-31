@@ -55,9 +55,7 @@ export default function GoogleAuthModal({ isOpen, onClose, initialRole = "member
 
       // Route by role
       const targetRole = data.user.role;
-      if (targetRole === "university_admin") {
-        navigate("/university", { replace: true });
-      } else if (
+      if (
         targetRole === "hiring_partner" ||
         targetRole === "employer" ||
         targetRole === "company_admin"

@@ -24,9 +24,7 @@ export default function Signup() {
   const [signupVerificationCode, setSignupVerificationCode] = useState("");
 
   const routeUserByRole = (targetRole) => {
-    if (targetRole === "university_admin") {
-      navigate("/university", { replace: true });
-    } else if (
+    if (
       targetRole === "hiring_partner" ||
       targetRole === "employer" ||
       targetRole === "company_admin"
@@ -178,7 +176,6 @@ export default function Signup() {
           {[
             { id: "member", label: "Member" },
             { id: "hiring_partner", label: "Hiring Partner" },
-            { id: "university_admin", label: "University Admin" },
           ].map((item) => (
             <button
               key={item.id}
@@ -322,16 +319,12 @@ export default function Signup() {
               <label
                 style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "#0e1326", marginBottom: "6px" }}
               >
-                {role === "university_admin" ? "University / Institution" : "Company / Organization"}
+                Company / Organization
               </label>
               <input
                 type="text"
                 required
-                placeholder={
-                  role === "university_admin"
-                    ? "e.g. Kwame Nkrumah University of Science and Technology"
-                    : "e.g. Hubtel Ghana or Zeepay"
-                }
+                placeholder="e.g. Hubtel Ghana or Zeepay"
                 value={organizationName}
                 onChange={(e) => setOrganizationName(e.target.value)}
                 style={{
