@@ -237,7 +237,7 @@ export default function ContactUs() {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    placeholder="Kwame Mensah"
+                    placeholder="Full Name"
                     className="contact-input"
                   />
                 </div>
@@ -255,7 +255,7 @@ export default function ContactUs() {
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    placeholder="kwame@example.com"
+                    placeholder="you@example.com"
                     className="contact-input"
                   />
                 </div>

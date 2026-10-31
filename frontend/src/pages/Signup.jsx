@@ -298,7 +298,7 @@ export default function Signup() {
             <input
               type="text"
               required
-              placeholder="e.g. Kwame Mensah"
+              placeholder="e.g. Full Name"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               style={{
@@ -350,7 +350,7 @@ export default function Signup() {
             <input
               type="email"
               required
-              placeholder="e.g. kwame@example.com"
+              placeholder="e.g. email@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               style={{
