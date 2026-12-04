@@ -6,25 +6,28 @@ const { OAuth2Client } = require("google-auth-library");
 const pool = require("../db");
 const { sendVerificationEmail, transporter } = require("../emailService");
 const authenticateToken = require("../middleware/authMiddleware");
+const rateLimit = require("../middleware/rateLimit");
+const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 30 });
 
 const router = express.Router();
+router.use(authLimiter);
 
-const JWT_SECRET = process.env.JWT_SECRET || "merit-core-jwt-secret-dev-2026";
+const JWT_SECRET = process.env.JWT_SECRET;
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
-// Map aliases to canonical roles
+// Map aliases to canonical roles.
+// Public signup may only create member or hiring_partner accounts.
+// Admin roles (platform_admin, university_admin) must be assigned server-side.
 function normalizeRole(role) {
   if (!role) return "member";
   const r = String(role).trim().toLowerCase();
-  if (r === "student" || r === "graduate" || r === "member") return "member";
   if (r === "employer" || r === "hiring_partner" || r === "company_admin") return "hiring_partner";
-  if (r === "university_admin") return "university_admin";
-  if (r === "platform_admin") return "platform_admin";
   return "member";
 }
 
 // Register a user with persona (member, hiring_partner, university_admin)
 router.post("/register", async (req, res) => {
+  const client = await pool.connect();
   try {
     const { full_name, email, password, role = "member", organization_name } = req.body;
 
@@ -37,6 +40,7 @@ router.post("/register", async (req, res) => {
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
       password.length < 8
     ) {
+      client.release();
       return res.status(400).json({
         message: "Full name, valid email, and password of at least 8 characters are required."
       });
@@ -45,12 +49,16 @@ router.post("/register", async (req, res) => {
     const canonicalRole = normalizeRole(role);
     const normalizedEmail = email.trim().toLowerCase();
 
-    const existingUser = await pool.query(
+    await client.query("BEGIN");
+
+    const existingUser = await client.query(
       "SELECT id FROM users WHERE LOWER(email) = $1",
       [normalizedEmail]
     );
 
     if (existingUser.rows.length > 0) {
+      await client.query("ROLLBACK");
+      client.release();
       return res.status(409).json({
         message: "An account with this email already exists."
       });
@@ -66,7 +74,7 @@ router.post("/register", async (req, res) => {
     const verificationTokenExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
 
     // Always create user unverified — signup code must be confirmed first
-    const result = await pool.query(
+    const result = await client.query(
       `INSERT INTO users
         (
           full_name,
@@ -95,13 +103,13 @@ router.post("/register", async (req, res) => {
     // If organization provided for partner or university, associate or create
     if (organization_name && organization_name.trim()) {
       const orgType = canonicalRole === "university_admin" ? "university" : "hiring_partner";
-      let orgRes = await pool.query(
+      let orgRes = await client.query(
         `SELECT id FROM organizations WHERE LOWER(name) = $1 LIMIT 1`,
         [organization_name.trim().toLowerCase()]
       );
       let orgId;
       if (orgRes.rows.length === 0) {
-        const createOrgRes = await pool.query(
+        const createOrgRes = await client.query(
           `INSERT INTO organizations (name, organization_type, is_verified)
            VALUES ($1, $2, true) RETURNING id`,
           [organization_name.trim(), orgType]
@@ -111,7 +119,7 @@ router.post("/register", async (req, res) => {
         orgId = orgRes.rows[0].id;
       }
 
-      await pool.query(
+      await client.query(
         `INSERT INTO organization_memberships (user_id, organization_id, role)
          VALUES ($1, $2, 'company_admin')
          ON CONFLICT DO NOTHING`,
@@ -124,10 +132,13 @@ router.post("/register", async (req, res) => {
     const signupCodeExpiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
     const signupCodeHash = crypto.createHash("sha256").update(signupCode).digest("hex");
 
-    await pool.query(
+    await client.query(
       `UPDATE users SET signup_code = $1, signup_code_expires_at = $2 WHERE id = $3`,
       [signupCodeHash, signupCodeExpiresAt, newUser.id]
     );
+
+    await client.query("COMMIT");
+    client.release();
 
     // Send signup verification code via email
     try {
@@ -154,6 +165,10 @@ router.post("/register", async (req, res) => {
       message: "A verification code has been sent to your email. Please enter it to complete signup.",
     });
   } catch (error) {
+    try {
+      if (client) await client.query("ROLLBACK");
+    } catch {}
+    if (client) client.release();
     if (error.code === "23505") {
       return res.status(409).json({ message: "An account with this email already exists." });
     }

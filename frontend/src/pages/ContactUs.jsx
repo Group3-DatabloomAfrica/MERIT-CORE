@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { apiFetch } from "../lib/api";
 import Logo from "../components/Logo";
 import {
   Mail,
@@ -37,12 +38,8 @@ export default function ContactUs() {
     setLoading(true);
 
     try {
-      // Backend /api/contact expects { name, email, message }
-      const res = await fetch("/api/contact", {
+      const res = await apiFetch("/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
         body: JSON.stringify({
           name: formData.name.trim(),
           email: formData.email.trim(),
@@ -64,7 +61,7 @@ export default function ContactUs() {
       } else {
         setError(data.message || "Failed to submit message. Please try again.");
       }
-    } catch (err) {
+    } catch {
       setError("Network error while sending message. Please check your connection.");
     } finally {
       setLoading(false);

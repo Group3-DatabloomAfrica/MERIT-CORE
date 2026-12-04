@@ -3,13 +3,47 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const helmet = require("helmet");
 const swaggerUi = require("swagger-ui-express");
 const pool = require("./db");
+const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
+app.set("trust proxy", 1);
 
-app.use(cors());
+app.use(helmet());
+
+const allowedOrigins = (process.env.CORS_ORIGINS || "http://localhost:5173")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+app.use(
+  cors({
+    origin: (origin, cb) => {
+      if (!origin) return cb(null, true);
+      if (allowedOrigins.includes(origin)) return cb(null, true);
+      if (/ngrok-free\.dev$/.test(origin) || /localhost:\d+$/.test(origin)) return cb(null, true);
+      return cb(new Error("Not allowed by CORS"));
+    },
+    credentials: true,
+  })
+);
 app.use(express.json());
+
+// Input sanitization: strip HTML/script tags from all string inputs to prevent stored XSS
+app.use((req, res, next) => {
+  if (req.body && typeof req.body === "object") {
+    for (const key of Object.keys(req.body)) {
+      if (typeof req.body[key] === "string") {
+        req.body[key] = req.body[key]
+          .replace(/<script[\s\S]*?<\/script>/gi, "")
+          .replace(/<[^>]+>/g, "")
+          .trim();
+      }
+    }
+  }
+  next();
+});
 
 // Request logging: one line per request, including the status code.
 app.use((req, res, next) => {
@@ -116,8 +150,9 @@ const swaggerDocument = {
   },
 };
 
-// Swagger documentation endpoint
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+if (process.env.NODE_ENV !== "production") {
+  app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+}
 
 // Homepage
 app.get("/", (req, res) => {
@@ -151,33 +186,38 @@ app.get("/", (req, res) => {
   `);
 });
 
-// Database connection test endpoint
-app.get("/api/test-db", async (req, res) => {
-  try {
-    const result = await pool.query(`
-      SELECT
-        current_database() AS database_name,
-        current_user AS database_user,
-        NOW() AS connected_at
-    `);
+if (process.env.NODE_ENV !== "production") {
+  // Database connection test endpoint
+  app.get("/api/test-db", async (req, res) => {
+    try {
+      const result = await pool.query(`
+        SELECT
+          current_database() AS database_name,
+          current_user AS database_user,
+          NOW() AS connected_at
+      `);
 
-    res.json({
-      success: true,
-      message: "Database connected successfully",
-      database: result.rows[0].database_name,
-      user: result.rows[0].database_user,
-      connectedAt: result.rows[0].connected_at,
-      environment: process.env.NODE_ENV,
-    });
-  } catch (error) {
-    console.error("Database connection test failed:", error.message);
+      res.json({
+        success: true,
+        message: "Database connected successfully",
+        database: result.rows[0].database_name,
+        user: result.rows[0].database_user,
+        connectedAt: result.rows[0].connected_at,
+        environment: process.env.NODE_ENV,
+      });
+    } catch (error) {
+      console.error("Database connection test failed:", error.message);
 
-    res.status(500).json({
-      success: false,
-      message: "Database connection failed",
-    });
-  }
-});
+      res.status(500).json({
+        success: false,
+        message: "Database connection failed",
+      });
+    }
+  });
+}
+
+// Centralized error handling middleware
+app.use(errorHandler);
 
 // Start server
 const PORT = process.env.PORT || 5000;

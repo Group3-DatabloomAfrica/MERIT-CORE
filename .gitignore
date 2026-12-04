@@ -31,3 +31,4 @@ secrets/
 # Frontend environment variants
 .env.*
 !.env.example
+.neon

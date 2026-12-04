@@ -1,80 +1,79 @@
 # MERIT-CORE
 
-## About the Project
+MERIT-CORE is an advanced professional skills verification, assessment, and talent marketplace platform. It empowers members, educational institutions (universities/training providers), and hiring partners with verifiable skill passports, automated assessments, and secure credential tracking.
 
-MERIT-CORE is a web application developed by Group 3 — Databloom Africa. This repository contains the frontend and backend components of the project.
+---
 
-## Project Structure
+## 🏗️ Architecture & Tech Stack
 
-- `frontend/` — Frontend application.
-- `backend/` — Backend server and API.
+- **Backend:** Node.js, Express 5, PostgreSQL (`pg`), Helmet, JWT Authentication, Nodemailer.
+- **Frontend:** React 19, Vite, Tailwind CSS, React Router v7.
+- **Database & Hosting:** Neon PostgreSQL (Lakebase Postgres) with transactional migrations, Render deployment support.
 
-## Technologies
+---
 
-The project uses the following technologies:
+## 🔒 Security & Reliability Features
 
-- **Frontend:** React
-- **Backend:** Node.js and Express
-- **Database:** PostgreSQL
+- **ACID Transactions:** Multi-step database operations (such as user registration and skill verification submissions) are wrapped in atomic transactions (`BEGIN`/`COMMIT`/`ROLLBACK`) to eliminate partial writes and orphaned records.
+- **Centralized Error Handling:** Standardized error-handling middleware ensuring clean, secure JSON responses across all routes.
+- **Proxy-Aware Rate Limiting:** Built-in rate limiting with automatic background bucket cleanup and Express `trust proxy` configuration for robust protection behind load balancers.
+- **Resilient Frontend Session Management:** API client utility (`apiFetch`) dispatches custom browser events (`merit:session-expired`) on `401 Unauthorized` responses for graceful UI handling.
 
-## Getting Started
+---
 
-### Prerequisites
+## 📂 Project Structure
 
-Before running the project, ensure you have installed:
-
-- Node.js and npm
-- PostgreSQL or access to the configured PostgreSQL database
-
-### Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/Group3-DatabloomAfrica/MERIT-CORE.git
-   cd MERIT-CORE
-   ```
-
-2. Install the backend dependencies:
-
-   ```bash
-   cd backend
-   npm install
-   ```
-
-3. Configure the backend environment variables in a local `.env` file using the project's required settings. **Do not commit secrets or credentials to GitHub.**
-
-4. Start the backend using the configured start script:
-
-   ```bash
-   npm start
-   ```
-
-5. Open a second terminal, navigate to the frontend directory, install its dependencies, and start it using the scripts defined in `frontend/package.json`.
-
-### Frontend API configuration
-
-The frontend defaults to `http://localhost:5000/api`. To use a different backend URL, create `frontend/.env.local` with:
-
-```env
-VITE_API_BASE_URL=http://localhost:5000/api
+```
+MERIT-CORE/
+├── backend/
+│   ├── middleware/        # Auth, organization access, rate limiting, error handling
+│   ├── migrations/        # SQL migration files
+│   ├── routes/            # API route controllers (auth, skills, assessments, etc.)
+│   ├── db.js              # PostgreSQL pool connection (Neon / Render)
+│   ├── server.js          # Express application entry point
+│   └── runMigration.js    # Migration runner script
+├── frontend/
+│   ├── src/
+│   │   ├── components/    # Reusable UI components & navigation
+│   │   ├── pages/         # Dashboard, authentication, profile & skill pages
+│   │   ├── lib/           # API fetch utility & protected routes
+│   │   ├── App.jsx        # Root component & routing
+│   │   └── main.jsx       # React entry point
+│   └── package.json
+└── specs/                 # Spec-driven development feature specifications & plans
 ```
 
-This variable is a public API base URL, not a secret. Keep backend credentials, JWT secrets, and mail-provider credentials in the backend `.env` only. Login stores the issued JWT in browser local storage and the shared API helper sends it as a Bearer token for protected requests. Registration requires email verification before login is allowed.
+---
 
-## Team
+## 🚀 Getting Started
 
-**Group 3 — Databloom Africa**
+### Prerequisites
+- Node.js (v18+)
+- PostgreSQL / Neon database connection string
 
-This project is maintained collaboratively by the members of Group 3.
+### 1. Backend Setup
+```bash
+cd backend
+npm install
+npm start
+```
 
-## Contributing
+### 2. Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-1. Create a branch for your changes.
-2. Make and test your changes.
-3. Commit and push your branch.
-4. Open a pull request for review when appropriate.
+---
 
-## License
+## 📜 Database Migrations
+To run database schema migrations against your Neon database:
+```bash
+node backend/runMigration.js
+```
 
-No license has been specified yet.
+---
+
+## 📄 License
+ISC

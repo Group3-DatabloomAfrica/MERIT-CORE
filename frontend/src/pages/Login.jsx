@@ -140,6 +140,7 @@ export default function Login() {
             <form onSubmit={handleSubmit}>
               <div style={{ marginBottom: "16px" }}>
                 <label
+                  htmlFor="verification-code"
                   style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "#0e1326", marginBottom: "6px" }}
                 >
                   Verification Code
@@ -198,6 +199,7 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() => {
+                  setError("");
                   setVerificationStep(false);
                   setVerificationEmail("");
                   setVerificationCode("");
@@ -482,22 +484,30 @@ export default function Login() {
               </div>
             )}
             <form onSubmit={handleForgotPassword}>
-              <input
-                type="email"
-                required
-                placeholder="Enter your email"
-                value={forgotEmail}
-                onChange={(e) => setForgotEmail(e.target.value)}
-                style={{
-                  width: "100%",
-                  padding: "11px 14px",
-                  borderRadius: "9999px",
-                  border: "1px solid #d6ddf3",
-                  fontSize: "14px",
-                  boxSizing: "border-box",
-                  marginBottom: "16px",
-                }}
-              />
+              <div style={{ marginBottom: "12px" }}>
+                <label
+                  htmlFor="forgot-email"
+                  style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "#0e1326", marginBottom: "6px" }}
+                >
+                  Email Address
+                </label>
+                <input
+                  id="forgot-email"
+                  type="email"
+                  required
+                  placeholder="Enter your email"
+                  value={forgotEmail}
+                  onChange={(e) => setForgotEmail(e.target.value)}
+                  style={{
+                    width: "100%",
+                    padding: "11px 14px",
+                    borderRadius: "9999px",
+                    border: "1px solid #d6ddf3",
+                    fontSize: "14px",
+                    boxSizing: "border-box",
+                  }}
+                />
+              </div>
               <div style={{ display: "flex", gap: "8px" }}>
                 <button
                   type="button"

@@ -155,7 +155,7 @@ export default function ProfileSetup() {
           {/* Student / Graduate */}
           <div style={{ marginBottom: "14px" }}>
             <label style={labelStyle}>Student or graduate?</label>
-            <div style={{ display: "flex", gap: "10px" }}>
+            <div role="group" aria-label="Student or graduate?" style={{ display: "flex", gap: "10px" }}>
               {STUDENT_OR_GRADUATE_OPTIONS.map((option) => (
                 <button
                   key={option.value}

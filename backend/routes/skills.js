@@ -17,9 +17,12 @@ router.get("/", async (req, res) => {
 });
 
 // GET skills for a member with verified evidence
-router.get("/member/:userId", async (req, res) => {
+router.get("/member/:userId", authenticateToken, async (req, res) => {
   try {
     const userId = req.params.userId;
+    if (String(req.user.id) !== String(userId)) {
+      return res.status(403).json({ success: false, message: "You can only view your own skills." });
+    }
     const result = await pool.query(
       `SELECT
         ms.id,
@@ -53,6 +56,7 @@ router.get("/member/:userId", async (req, res) => {
 
 // ADD or UPDATE a member's skill + verifiable project evidence
 router.post("/member", authenticateToken, async (req, res) => {
+  const client = await pool.connect();
   try {
     const userId = req.user.id;
     const {
@@ -65,14 +69,17 @@ router.post("/member", authenticateToken, async (req, res) => {
     } = req.body;
 
     if (!skill_id || !self_level || self_level < 1 || self_level > 4) {
+      client.release();
       return res.status(400).json({
         success: false,
         message: "Skill ID and proficiency level (1-4) are required."
       });
     }
 
+    await client.query("BEGIN");
+
     // Insert or update member_skills
-    const upsertRes = await pool.query(
+    const upsertRes = await client.query(
       `INSERT INTO member_skills
         (user_id, skill_id, self_level, evidence_url, evidence_title, evidence_type, verification_status, verified_by_org_id)
        VALUES ($1, $2, $3, $4, $5, $6, 'pending', $7)
@@ -92,7 +99,7 @@ router.post("/member", authenticateToken, async (req, res) => {
 
     // Enqueue verification request for university/training provider review
     if (evidence_url) {
-      await pool.query(
+      await client.query(
         `INSERT INTO skill_verifications (member_skill_id, assigned_org_id, status)
          VALUES ($1, $2, 'pending')
          ON CONFLICT DO NOTHING`,
@@ -100,12 +107,19 @@ router.post("/member", authenticateToken, async (req, res) => {
       );
     }
 
+    await client.query("COMMIT");
+    client.release();
+
     return res.status(201).json({
       success: true,
       message: "Skill and evidence submitted for verification.",
       skill: memberSkill
     });
   } catch (error) {
+    try {
+      if (client) await client.query("ROLLBACK");
+    } catch {}
+    if (client) client.release();
     console.error("POST /skills/member error:", error);
     return res.status(500).json({ success: false, message: "Failed to record skill." });
   }

@@ -31,15 +31,20 @@ export async function apiFetch(path, options = {}) {
   const { skipAuthRedirect = false, ...fetchOptions } = options;
 
   const headers = new Headers(fetchOptions.headers || {});
+  headers.set("ngrok-skip-browser-warning", "true");
   const token = getAuthToken();
   if (token) headers.set("Authorization", `Bearer ${token}`);
   if (fetchOptions.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
 
   const response = await fetch(`${API_BASE_URL}${path}`, { ...fetchOptions, headers });
+
   if (response.status === 401 && !skipAuthRedirect) {
     clearSession();
-    if (typeof window !== "undefined" && window.location.pathname !== "/login") {
-      window.location.assign("/login");
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("merit:session-expired"));
+      if (window.location.pathname !== "/login") {
+        window.location.assign("/login");
+      }
     }
   }
   return response;

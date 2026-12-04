@@ -205,6 +205,7 @@ export default function Signup() {
             <form onSubmit={handleSubmit}>
               <div style={{ marginBottom: "16px" }}>
                 <label
+                  htmlFor="verification-code"
                   style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "#0e1326", marginBottom: "6px" }}
                 >
                   Verification Code
@@ -263,6 +264,7 @@ export default function Signup() {
               <button
                 type="button"
                 onClick={() => {
+                  setError("");
                   setSignupVerificationStep(false);
                   setSignupVerificationEmail("");
                   setSignupVerificationCode("");
@@ -291,11 +293,13 @@ export default function Signup() {
             <form onSubmit={handleSubmit}>
           <div style={{ marginBottom: "14px" }}>
             <label
+              htmlFor="full-name"
               style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "#0e1326", marginBottom: "6px" }}
             >
               Full Name
             </label>
             <input
+              id="full-name"
               type="text"
               required
               placeholder="e.g. Full Name"
@@ -317,11 +321,13 @@ export default function Signup() {
           {role !== "member" && (
             <div style={{ marginBottom: "14px" }}>
               <label
+                htmlFor="organization-name"
                 style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "#0e1326", marginBottom: "6px" }}
               >
                 Company / Organization
               </label>
               <input
+                id="organization-name"
                 type="text"
                 required
                 placeholder="e.g. Hubtel Ghana or Zeepay"
@@ -343,11 +349,13 @@ export default function Signup() {
 
           <div style={{ marginBottom: "14px" }}>
             <label
+              htmlFor="email"
               style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "#0e1326", marginBottom: "6px" }}
             >
               Email Address
             </label>
             <input
+              id="email"
               type="email"
               required
               placeholder="e.g. email@example.com"
@@ -368,12 +376,14 @@ export default function Signup() {
 
           <div style={{ marginBottom: "16px" }}>
             <label
+              htmlFor="password"
               style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "#0e1326", marginBottom: "6px" }}
             >
               Password
             </label>
             <div style={{ position: "relative" }}>
               <input
+                id="password"
                 type={showPassword ? "text" : "password"}
                 required
                 placeholder="At least 8 characters"
@@ -406,6 +416,7 @@ export default function Signup() {
                   alignItems: "center",
                   padding: 0,
                 }}
+                aria-label="Toggle password visibility"
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>

@@ -33,6 +33,8 @@ async function runMigration() {
     "005_drop_legacy_jobboard_tables.sql",
     "006_phase1_scope_alignment.sql",
     "007_claim_verification_and_deletion_audit.sql",
+    "008_login_verification_code.sql",
+    "009_signup_verification_code.sql",
   ];
 
   try {
